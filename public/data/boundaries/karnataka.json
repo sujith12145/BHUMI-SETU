@@ -1,0 +1,152 @@
+{
+  "type": "FeatureCollection",
+  "name": "Karnataka_Administrative_Boundaries_LGD",
+  "crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+  "provenance": {
+    "source": "Survey of India ABDB & MoPR LGD Directory (lgdirectory.gov.in)",
+    "stateCode": 29,
+    "stateName": "Karnataka",
+    "focalDistricts": ["Bengaluru Urban", "Mysuru", "Belagavi", "Dharwad", "Mandya"],
+    "version": "2024.1",
+    "verifiedDate": "2026-09-12"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "entityType": "STATE",
+        "stateCode": 29,
+        "name": "Karnataka",
+        "capital": "Bengaluru",
+        "lgdStateCode": 29
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [74.05, 14.85],
+            [77.65, 14.85],
+            [77.65, 12.05],
+            [74.05, 12.05],
+            [74.05, 14.85]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "entityType": "DISTRICT",
+        "districtCode": "KA-BLR",
+        "lgdDistrictCode": 572,
+        "districtName": "Bengaluru Urban",
+        "headquarters": "Bengaluru",
+        "population2011": 9621551
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [77.40, 13.30],
+            [77.85, 13.30],
+            [77.85, 12.75],
+            [77.40, 12.75],
+            [77.40, 13.30]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "entityType": "DISTRICT",
+        "districtCode": "KA-MYS",
+        "lgdDistrictCode": 573,
+        "districtName": "Mysuru",
+        "headquarters": "Mysuru",
+        "population2011": 3001127
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [76.10, 12.60],
+            [77.10, 12.60],
+            [77.10, 11.90],
+            [76.10, 11.90],
+            [76.10, 12.60]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "entityType": "DISTRICT",
+        "districtCode": "KA-BEL",
+        "lgdDistrictCode": 556,
+        "districtName": "Belagavi",
+        "headquarters": "Belagavi",
+        "population2011": 4779661
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [74.10, 16.60],
+            [75.30, 16.60],
+            [75.30, 15.40],
+            [74.10, 15.40],
+            [74.10, 16.60]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "entityType": "DISTRICT",
+        "districtCode": "KA-DWA",
+        "lgdDistrictCode": 561,
+        "districtName": "Dharwad",
+        "headquarters": "Dharwad",
+        "population2011": 1847023
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [74.80, 15.60],
+            [75.40, 15.60],
+            [75.40, 15.10],
+            [74.80, 15.10],
+            [74.80, 15.60]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "entityType": "DISTRICT",
+        "districtCode": "KA-MAN",
+        "lgdDistrictCode": 575,
+        "districtName": "Mandya",
+        "headquarters": "Mandya",
+        "population2011": 1805769
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [76.40, 13.00],
+            [77.20, 13.00],
+            [77.20, 12.30],
+            [76.40, 12.30],
+            [76.40, 13.00]
+          ]
+        ]
+      }
+    }
+  ]
+}

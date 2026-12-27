@@ -1,0 +1,362 @@
+.bs-mis {
+  --mis-padding: clamp(16px, 1.7vw, 26px);
+  --mis-light: #e8f6ef;
+  --mis-acquired: #0a8968;
+  --mis-possessed: #6f98da;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap);
+  color: var(--ink);
+}
+.bs-mis .bs-cardtop {
+  flex-wrap: wrap;
+  gap: 9px;
+  padding-inline: var(--mis-padding);
+}
+.bs-mis .bs-cardtop h2 {
+  overflow-wrap: anywhere;
+}
+.bs-mis .bs-cardtop select {
+  max-width: min(240px, 100%);
+}
+.bs-mis .bs-btn:disabled {
+  opacity: .5;
+}
+.mis-controls form,
+.mis-presets,
+.mis-presets button,
+.mis-columns label,
+.mis-trend h2,
+.mis-trend > div:first-child span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.mis-controls form {
+  flex-wrap: wrap;
+  margin: 0 var(--mis-padding) 16px;
+}
+.mis-controls form small,
+.mis-message {
+  color: var(--muted);
+  font-size: 12px;
+}
+.mis-message {
+  margin: 0 var(--mis-padding) 16px;
+  color: var(--green);
+}
+.mis-message[role="alert"] { color: #993f29; }
+.bs-mis button:disabled { cursor: not-allowed; }
+.bs-mis .mis-results .bs-tablewrap td small {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+  margin-top: 4px;
+}
+.mis-controls form input {
+  height: 40px;
+  min-width: 0;
+  flex: 1 1 150px;
+  padding: 0 12px;
+  border: 1px solid var(--rule);
+  border-radius: 9px;
+}
+.mis-filters {
+  display: grid;
+  grid-template-columns: .9fr 1.3fr 1fr 1fr;
+  gap: 14px;
+  padding: 0 var(--mis-padding) 19px;
+}
+.mis-filters label {
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 530;
+  color: #516660;
+}
+.mis-filters .bs-selector {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  color: var(--ink);
+  text-overflow: ellipsis;
+}
+.mis-presets {
+  flex-wrap: wrap;
+  gap: 5px;
+  border-top: 1px solid var(--rule);
+  padding: 12px var(--mis-padding);
+}
+.mis-presets button {
+  padding: 8px 13px;
+  border-radius: 8px;
+  color: #536964;
+  font-size: 13px;
+  font-weight: 560;
+}
+.mis-presets button:last-child {
+  margin-left: auto;
+  border: 1px solid var(--rule);
+}
+.mis-presets button:hover {
+  background: #f3f7f5;
+}
+.mis-presets button[aria-pressed="true"],
+.mis-presets button[aria-expanded="true"] {
+  background: var(--mis-light);
+  color: var(--green);
+}
+.mis-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 2px 12px;
+  padding: 4px var(--mis-padding) var(--mis-padding);
+}
+.mis-columns label {
+  font-size: 13px;
+  padding: 6px 0;
+  cursor: pointer;
+}
+.mis-columns input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--green);
+}
+.mis-trend {
+  display: grid;
+  grid-template-columns: minmax(220px, 28%) 1fr;
+  gap: clamp(20px, 5vw, 82px);
+  padding: var(--mis-padding);
+}
+.mis-trend h2 {
+  font-size: 17px;
+  font-weight: 640;
+  letter-spacing: -.03em;
+}
+.mis-trend h2 svg {
+  color: var(--green);
+}
+.mis-trend p {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 4px 0 14px;
+}
+.mis-trend > div:first-child span {
+  font-size: 13px;
+  color: #49615a;
+  margin-top: 6px;
+}
+.mis-trend strong {
+  font-weight: 620;
+  color: var(--ink);
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+.mis-trend i {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  background: var(--mis-acquired);
+}
+.mis-trend > div:first-child span + span i,
+.mis-chart i + i {
+  background: var(--mis-possessed);
+}
+.mis-chart {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 3px;
+  background: repeating-linear-gradient(0deg, #edf2f0, #edf2f0 1px, transparent 1px, transparent 25%) bottom 23px left / 100% calc(100% - 30px) no-repeat;
+}
+.mis-chart button {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 5px 0 0;
+  min-height: 125px;
+  color: #5a706b;
+  font-size: 11.5px;
+  border-radius: 7px;
+}
+.mis-chart button:hover,
+.mis-chart button:focus-visible {
+  background: #ebf6f183;
+  color: var(--green);
+}
+.mis-chart button span {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  height: 100px;
+  gap: 3px;
+}
+.mis-chart i {
+  display: block;
+  width: min(21%, 24px);
+  border-radius: 4px 4px 0 0;
+}
+.mis-meta,
+.mis-caption {
+  color: #62756f;
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.mis-meta {
+  padding: 0 var(--mis-padding) 15px;
+}
+.mis-meta strong {
+  color: var(--ink);
+  font-weight: 610;
+}
+.mis-meta small {
+  display: block;
+  font-size: inherit;
+}
+.mis-caption {
+  padding: 14px var(--mis-padding);
+  border-top: 1px solid var(--rule);
+}
+.mis-results .bs-tablewrap:is(.mis-screen,.mis-print) :is(td, th) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.mis-results .bs-tablewrap:is(.mis-screen,.mis-print) :is(td, th):first-child {
+  text-align: left;
+}
+.mis-results .bs-tablewrap td button {
+  color: var(--green);
+  text-align: left;
+  font-weight: 580;
+}
+.mis-results .bs-tablewrap td button:hover {
+  text-decoration: underline;
+}
+.mis-results .bs-tablewrap .mis-total td {
+  background: var(--mis-light);
+  color: #12503e;
+  font-weight: 630;
+}
+.mis-results .bs-tablewrap tbody tr {
+  cursor: default;
+}
+.bs-mis .mis-print {
+  display: none;
+}
+@media screen {
+  .mis-results .bs-tablewrap.mis-screen {
+    max-height: min(580px, 68vh);
+    overflow: auto;
+  }
+  .mis-results .bs-tablewrap.mis-screen th {
+    position: sticky;
+    z-index: 2;
+    top: 0;
+    background: #f4f8f6;
+  }
+  .mis-results .bs-tablewrap.mis-screen :is(td, th):first-child {
+    position: sticky;
+    left: 0;
+    width: clamp(170px, 21vw, 330px);
+    min-width: 150px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    box-shadow: 1px 0 var(--rule);
+  }
+  .mis-results .bs-tablewrap.mis-screen tr:first-child th:first-child {
+    z-index: 3;
+  }
+  .mis-results .bs-tablewrap.mis-screen tr:not(.mis-total) td:first-child {
+    background: white;
+  }
+  .mis-results .bs-tablewrap.mis-screen tr:not(.mis-total):hover td {
+    background: #f4f9f6;
+  }
+}
+@media (max-width: 820px) {
+  .mis-filters { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .mis-trend { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .bs-mis .bs-cardtop h2 { width: 100%; }
+  .bs-mis .bs-cardtop .bs-selector { max-width: 150px; min-width: 60px; flex: 1; }
+  .mis-filters { column-gap: 8px; }
+  .mis-filters .bs-selector { padding-inline: 6px; }
+  .mis-presets { gap: 3px; }
+  .mis-presets button { padding: 8px; }
+  .mis-presets button:last-child { margin-left: 0; }
+  .mis-results .bs-tablewrap.mis-screen :is(td, th):first-child {
+    min-width: 115px;
+    width: 37vw;
+  }
+  .mis-results .bs-tablewrap.mis-screen th {
+    white-space: normal;
+    min-width: 94px;
+  }
+}
+@media print {
+  @page registerReport {
+    size: A4 landscape;
+    margin: 12mm;
+  }
+  body:has(.bs-mis), body:has(.bs-mis) #root, .bs:has(.bs-mis),
+  .bs:has(.bs-mis) :is(.bs-body, .bs-main, .bs-mis, .bs-card, .mis-sheet, .mis-print.bs-tablewrap) {
+    page: registerReport;
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    max-width: none !important;
+    max-height: none !important;
+    border: 0;
+    box-shadow: none;
+    background: white;
+    overflow: visible !important;
+    print-color-adjust: exact;
+  }
+  .bs:has(.bs-mis) :is(.bs-bar, .bs-side, .bs-shade, .bs-heading, .bs-filtered, .bs-toast, .bs-dialog),
+  .bs:has(.bs-mis) .bs-mis .mis-screen {
+    display: none !important;
+  }
+  .bs:has(.bs-mis) .bs-mis .mis-trend {
+    display: grid !important;
+    grid-template-columns: 28% 1fr;
+    break-inside: avoid;
+    padding-bottom: 4mm !important;
+  }
+  .bs-mis .bs-cardtop {
+    padding: 0 0 2mm;
+    min-height: 0;
+  }
+  .bs-mis .mis-meta, .bs-mis .mis-caption {
+    padding: 2mm 0;
+    font-size: 9pt;
+  }
+  .mis-sheet + .mis-sheet { break-before: page; }
+  .bs-mis .mis-sheet table {
+    width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+    border-collapse: collapse;
+  }
+  .bs-mis .mis-sheet thead { display: table-header-group; }
+  .bs-mis .mis-sheet tr { break-inside: avoid; }
+  .bs-mis .mis-sheet .bs-tablewrap :is(td, th, small) {
+    padding: 1.6mm 1.4mm;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    color: #183d33;
+    line-height: 1.3;
+    font-size: 9pt;
+  }
+  .bs-mis .mis-sheet .bs-tablewrap td small {
+    display: block;
+    padding: 0;
+    font-size: 8pt;
+  }
+  .bs-mis .mis-sheet .bs-tablewrap :is(th,td):first-child { width: 26%; }
+}

@@ -1,0 +1,6 @@
+# Use only with compose.yaml after verifying the checksums and loading the archive.
+services:
+  register:
+    build: !reset null
+    image: "${BHUMI_RELEASE_IMAGE:?Set the exact tag from the release manifest}"
+    pull_policy: never

@@ -1,0 +1,76 @@
+{
+  "description": "Simulated API Endpoints for State LRMS (Bhulekh/MeeBhoomi/Bhoomi) and GIS Cadastral Layers",
+  "endpoints": [
+    {
+      "endpoint": "/external/lrms/owner",
+      "method": "GET",
+      "description": "Fetch land record details from State Revenue Department (MeeBhoomi AP / Mahabhulekh MH / Bhoomi KA)",
+      "sampleQuery": "?survey_no=124/2A&village=Tadikonda&district=Guntur",
+      "mockResponse": {
+        "statusCode": 200,
+        "source": "MeeBhoomi-AP-DILRMP-Live-Proxy",
+        "data": {
+          "khataNumber": "KHATA-842",
+          "surveyNumber": "124/2A",
+          "pattadarName": "Ramesh Kumar S/o Satyanarayana",
+          "totalExtentAcres": 2.71,
+          "natureOfLand": "Patta Land (Wet)",
+          "isDisputed": false,
+          "encumbranceCertificateNo": "EC-GNT-2024-91823",
+          "lastMutationNumber": "MUT-GNT-2024-101",
+          "lastMutationDate": "2024-04-12",
+          "isAadhaarLinked": true,
+          "verificationHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "endpoint": "/external/gis/parcel",
+      "method": "GET",
+      "description": "Fetch cadastral boundary shape and spatial area from Bhuvan / NIC GIS portal",
+      "sampleQuery": "?survey_no=124/2A&village=Tadikonda",
+      "mockResponse": {
+        "statusCode": 200,
+        "source": "Bhuvan-ISRO-Cadastral-NIC-GIS",
+        "data": {
+          "ulpin": "AP-GNT-TAD-1242A-001",
+          "surveyNumber": "124/2A",
+          "gisCalculatedAreaAcres": 2.71,
+          "spatialGeometryType": "Polygon",
+          "centerCoordinates": {
+            "lat": 16.4182,
+            "lng": 80.4519
+          },
+          "overlapWithInfrastructureCorridor": true,
+          "corridorProject": "NH-48 Expressway Corridor Expansion",
+          "spatialConflictFlag": false,
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                80.4512,
+                16.4178
+              ],
+              [
+                80.4528,
+                16.4178
+              ],
+              [
+                80.4528,
+                16.4192
+              ],
+              [
+                80.4512,
+                16.4192
+              ],
+              [
+                80.4512,
+                16.4178
+              ]
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

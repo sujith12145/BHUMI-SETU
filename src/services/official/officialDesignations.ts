@@ -1,0 +1,208 @@
+import { GovDesignation } from './officialTypes';
+
+export const OFFICIAL_DESIGNATIONS: GovDesignation[] = [
+  // 1. Central Ministry
+  {
+    code: 'SEC_RD',
+    title: 'Secretary (Ministry of Rural Development / DoLR)',
+    category: 'CENTRAL_MINISTRY',
+    categoryLabel: 'Central Ministry',
+    mappedRole: 'CENTRAL_MINISTRY',
+    mappedRoleLabel: 'Central Ministry Administrator',
+    defaultJurisdictionLevel: 'NATIONAL',
+  },
+  {
+    code: 'JOINT_SEC',
+    title: 'Joint Secretary (Land Resources Division)',
+    category: 'CENTRAL_MINISTRY',
+    categoryLabel: 'Central Ministry',
+    mappedRole: 'CENTRAL_MINISTRY',
+    mappedRoleLabel: 'Central Ministry Administrator',
+    defaultJurisdictionLevel: 'NATIONAL',
+  },
+  {
+    code: 'DIR_LAND',
+    title: 'Director (National Land Governance Framework)',
+    category: 'CENTRAL_MINISTRY',
+    categoryLabel: 'Central Ministry',
+    mappedRole: 'CENTRAL_MINISTRY',
+    mappedRoleLabel: 'Central Ministry Administrator',
+    defaultJurisdictionLevel: 'NATIONAL',
+  },
+
+  // 2. State Government
+  {
+    code: 'PRINCIPAL_SEC_REV',
+    title: 'Principal Secretary (State Revenue Department)',
+    category: 'STATE_GOVERNMENT',
+    categoryLabel: 'State Government',
+    mappedRole: 'STATE_ADMIN',
+    mappedRoleLabel: 'State Administrator',
+    defaultJurisdictionLevel: 'STATE',
+  },
+  {
+    code: 'COMMISSIONER_REV',
+    title: 'Chief Commissioner of Land Administration (CCLA)',
+    category: 'STATE_GOVERNMENT',
+    categoryLabel: 'State Government',
+    mappedRole: 'STATE_ADMIN',
+    mappedRoleLabel: 'State Administrator',
+    defaultJurisdictionLevel: 'STATE',
+  },
+  {
+    code: 'SEC_LA',
+    title: 'State Secretary (Land Acquisition & R&R)',
+    category: 'STATE_GOVERNMENT',
+    categoryLabel: 'State Government',
+    mappedRole: 'STATE_ADMIN',
+    mappedRoleLabel: 'State Administrator',
+    defaultJurisdictionLevel: 'STATE',
+  },
+
+  // 3. District Administration
+  {
+    code: 'DISTRICT_COLLECTOR',
+    title: 'District Collector & District Magistrate (DM)',
+    category: 'DISTRICT_ADMINISTRATION',
+    categoryLabel: 'District Administration',
+    mappedRole: 'DISTRICT_AUTHORITY',
+    mappedRoleLabel: 'District Authority / Collector',
+    defaultJurisdictionLevel: 'DISTRICT',
+  },
+  {
+    code: 'ADDL_COLLECTOR',
+    title: 'Additional District Collector (Land & Revenue)',
+    category: 'DISTRICT_ADMINISTRATION',
+    categoryLabel: 'District Administration',
+    mappedRole: 'DISTRICT_AUTHORITY',
+    mappedRoleLabel: 'District Authority / Collector',
+    defaultJurisdictionLevel: 'DISTRICT',
+  },
+  {
+    code: 'SDM',
+    title: 'Sub-Divisional Magistrate (SDM) / Revenue Divisional Officer',
+    category: 'DISTRICT_ADMINISTRATION',
+    categoryLabel: 'District Administration',
+    mappedRole: 'DISTRICT_AUTHORITY',
+    mappedRoleLabel: 'District Authority / Collector',
+    defaultJurisdictionLevel: 'DISTRICT',
+  },
+  {
+    code: 'TAHSILDAR',
+    title: 'Tehsildar & Executive Magistrate',
+    category: 'DISTRICT_ADMINISTRATION',
+    categoryLabel: 'District Administration',
+    mappedRole: 'REVENUE_OFFICER',
+    mappedRoleLabel: 'Special Revenue Officer',
+    defaultJurisdictionLevel: 'DISTRICT',
+  },
+
+  // 4. Land Acquisition
+  {
+    code: 'LAO_OFFICER',
+    title: 'Special Land Acquisition Officer (LAO)',
+    category: 'LAND_ACQUISITION',
+    categoryLabel: 'Land Acquisition Authority',
+    mappedRole: 'LAO',
+    mappedRoleLabel: 'Land Acquisition Officer',
+    defaultJurisdictionLevel: 'DISTRICT',
+  },
+  {
+    code: 'COMPETENT_AUTHORITY',
+    title: 'Competent Authority Land Acquisition (CALA)',
+    category: 'LAND_ACQUISITION',
+    categoryLabel: 'Land Acquisition Authority',
+    mappedRole: 'LAO',
+    mappedRoleLabel: 'Land Acquisition Officer',
+    defaultJurisdictionLevel: 'DISTRICT',
+  },
+
+  // 5. Revenue & Survey
+  {
+    code: 'REVENUE_INSPECTOR',
+    title: 'Mandal Revenue Inspector (MRI)',
+    category: 'REVENUE',
+    categoryLabel: 'Revenue & Cadastral Cadre',
+    mappedRole: 'REVENUE_OFFICER',
+    mappedRoleLabel: 'Special Revenue Officer',
+    defaultJurisdictionLevel: 'DISTRICT',
+  },
+  {
+    code: 'PATWARI_LEKHPAL',
+    title: 'Village Revenue Officer (VRO) / Patwari / Lekhpal',
+    category: 'REVENUE',
+    categoryLabel: 'Revenue & Cadastral Cadre',
+    mappedRole: 'FIELD_OFFICER',
+    mappedRoleLabel: 'Field Survey Officer',
+    defaultJurisdictionLevel: 'PROJECT',
+  },
+  {
+    code: 'SURVEY_OFFICER',
+    title: 'District Inspector of Survey & Land Records (DISLR)',
+    category: 'REVENUE',
+    categoryLabel: 'Revenue & Cadastral Cadre',
+    mappedRole: 'FIELD_OFFICER',
+    mappedRoleLabel: 'Field Survey Officer',
+    defaultJurisdictionLevel: 'DISTRICT',
+  },
+
+  // 6. Rehabilitation & Resettlement
+  {
+    code: 'RR_COMMISSIONER',
+    title: 'Commissioner for Resettlement & Rehabilitation (R&R)',
+    category: 'REHABILITATION_AND_RESETTLEMENT',
+    categoryLabel: 'R&R Administration',
+    mappedRole: 'RR_OFFICER',
+    mappedRoleLabel: 'R&R Administrator',
+    defaultJurisdictionLevel: 'STATE',
+  },
+  {
+    code: 'RR_OFFICER',
+    title: 'District R&R Administrator & Social Officer',
+    category: 'REHABILITATION_AND_RESETTLEMENT',
+    categoryLabel: 'R&R Administration',
+    mappedRole: 'RR_OFFICER',
+    mappedRoleLabel: 'R&R Administrator',
+    defaultJurisdictionLevel: 'DISTRICT',
+  },
+
+  // 7. Finance & Treasury
+  {
+    code: 'FINANCE_CONTROLLER',
+    title: 'Financial Advisor & Joint Controller (Finance)',
+    category: 'FINANCE_AND_TREASURY',
+    categoryLabel: 'Finance & Accounts',
+    mappedRole: 'FINANCE_OFFICER',
+    mappedRoleLabel: 'Finance Controller',
+    defaultJurisdictionLevel: 'NATIONAL',
+  },
+  {
+    code: 'TREASURY_OFFICER',
+    title: 'District Treasury Officer (DTO) / Direct Credit Officer',
+    category: 'FINANCE_AND_TREASURY',
+    categoryLabel: 'Finance & Accounts',
+    mappedRole: 'FINANCE_OFFICER',
+    mappedRoleLabel: 'Finance Controller',
+    defaultJurisdictionLevel: 'DISTRICT',
+  },
+
+  // 8. Project Implementing Agency
+  {
+    code: 'PROJECT_DIRECTOR',
+    title: 'Project Director (NHAI / Indian Railways / MoRTH)',
+    category: 'PROJECT_IMPLEMENTING_AGENCY',
+    categoryLabel: 'Project Implementing Agency',
+    mappedRole: 'PROJECT_AGENCY',
+    mappedRoleLabel: 'Project Implementing Agency',
+    defaultJurisdictionLevel: 'PROJECT',
+  },
+  {
+    code: 'SITE_ENGINEER',
+    title: 'Land Corridor Engineer (Project Agency)',
+    category: 'PROJECT_IMPLEMENTING_AGENCY',
+    categoryLabel: 'Project Implementing Agency',
+    mappedRole: 'PROJECT_AGENCY',
+    mappedRoleLabel: 'Project Implementing Agency',
+    defaultJurisdictionLevel: 'PROJECT',
+  },
+];

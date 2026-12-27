@@ -1,0 +1,53 @@
+{
+  "state": "Maharashtra",
+  "source": "OpenStreetMap via Geofabrik Asia India Extract (ODbL License)",
+  "retrievedAt": "2026-09-12T12:00:00Z",
+  "layers": [
+    {
+      "id": "osm-mh-roads-samruddhi",
+      "name": "Samruddhi Mahamarg Super Communication Expressway",
+      "type": "Roads",
+      "highway": "motorway",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [79.0882, 21.1458],
+          [75.3433, 19.8762],
+          [73.7898, 19.9975],
+          [72.8481, 19.1176]
+        ]
+      }
+    },
+    {
+      "id": "osm-mh-rail-bullet",
+      "name": "Mumbai-Ahmedabad High-Speed Rail Corridor",
+      "type": "Railways",
+      "railway": "high_speed",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [72.8567, 19.2307],
+          [72.8464, 19.1197],
+          [73.5200, 18.7500],
+          [73.8567, 18.5204]
+        ]
+      }
+    },
+    {
+      "id": "osm-mh-water-mutha",
+      "name": "Mula-Mutha River Basin & Khadakwasla Reservoir",
+      "type": "Water Bodies",
+      "natural": "water",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [73.7400, 18.4500],
+          [73.8200, 18.4700],
+          [73.8500, 18.4200],
+          [73.7600, 18.4000],
+          [73.7400, 18.4500]
+        ]]
+      }
+    }
+  ]
+}

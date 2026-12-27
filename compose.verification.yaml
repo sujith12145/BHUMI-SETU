@@ -1,0 +1,6 @@
+# The role fixture is mounted only into an isolated disposable test project.
+services:
+  register:
+    volumes:
+      - ./scripts/test-nine-roles.mjs:/app/test-nine-roles.mjs:ro
+      - ./scripts/test-container.mjs:/app/test-container.mjs:ro

@@ -1,0 +1,65 @@
+{
+  "state": "Karnataka",
+  "source": "OpenStreetMap via Geofabrik Asia India Extract (ODbL)",
+  "retrievedAt": "2026-09-12T12:00:00Z",
+  "layers": [
+    {
+      "name": "NH-48 National Highway Corridor (Bengaluru - Belagavi)",
+      "type": "Roads",
+      "highway": "primary",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [77.5946, 12.9716],
+          [77.7124, 13.2458],
+          [76.8951, 13.8000],
+          [75.1240, 15.3647],
+          [74.4977, 15.8497]
+        ]
+      }
+    },
+    {
+      "name": "Bengaluru Suburban Railway Corridor (BSRP)",
+      "type": "Railways",
+      "railway": "suburban",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [77.5963, 13.1007],
+          [77.7124, 13.2458],
+          [77.7000, 12.9900]
+        ]
+      }
+    },
+    {
+      "name": "Cauvery River Basin & Irrigation Canals",
+      "type": "Water Bodies",
+      "natural": "water",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [76.6800, 12.4200],
+          [76.7200, 12.4300],
+          [76.7500, 12.4000],
+          [76.7000, 12.3800],
+          [76.6800, 12.4200]
+        ]]
+      }
+    },
+    {
+      "name": "Bannerghatta Reserve Forest Buffer",
+      "type": "Forests",
+      "boundary": "national_park",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [77.5400, 12.7800],
+          [77.6200, 12.7800],
+          [77.6200, 12.6500],
+          [77.5400, 12.6500],
+          [77.5400, 12.7800]
+        ]]
+      }
+    }
+  ]
+}

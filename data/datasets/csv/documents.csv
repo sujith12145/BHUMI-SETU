@@ -1,0 +1,61 @@
+id,state_code,district_code,document_type,file_title,uploaded_by,uploaded_at,status,language_hint
+DOC-AP-GNT-1001,AP,GNT,MUTATION,Guntur_Mangalagiri_Survey_101_2_MUTATION.jpg,Tahsildar Portal Integration,2026-07-17T07:06:35.953Z,needs_review,te
+DOC-MH-PUN-1002,MH,PUN,REGISTRATION,Pune_Baramati_Survey_102_3_REGISTRATION.jpg,LAO Field Office,2026-07-18T07:06:35.959Z,verified_auto,mr
+DOC-KA-TUM-1003,KA,TUM,CADASTRAL_MAP,Tumakuru_Koratagere_Survey_103_4_CADASTRAL_MAP.jpg,Tahsildar Portal Integration,2026-07-19T07:06:35.960Z,verified_auto,kn
+DOC-AP-KRI-1004,AP,KRI,RoR,Krishna_Vijayawada Rural_Survey_104_1_RoR.pdf,LAO Field Office,2026-07-20T07:06:35.960Z,verified_auto,te
+DOC-MH-NAG-1005,MH,NAG,MUTATION,Nagpur_Kamptee_Survey_105_2B_MUTATION.jpg,Tahsildar Portal Integration,2026-07-21T07:06:35.960Z,needs_review,mr
+DOC-KA-BLR-1006,KA,BLR,REGISTRATION,Bengaluru Rural_Hosakote_Survey_106_3_REGISTRATION.jpg,LAO Field Office,2026-07-22T07:06:35.961Z,verified,kn
+DOC-AP-GNT-1007,AP,GNT,CADASTRAL_MAP,Guntur_Amaravati_Survey_107_4A_CADASTRAL_MAP.jpg,Tahsildar Portal Integration,2026-07-23T07:06:35.961Z,needs_review,te
+DOC-MH-PUN-1008,MH,PUN,RoR,Pune_Haveli_Survey_108_1_RoR.pdf,LAO Field Office,2026-07-24T07:06:35.961Z,verified_auto,mr
+DOC-KA-TUM-1009,KA,TUM,MUTATION,Tumakuru_Sira_Survey_109_2_MUTATION.jpg,Tahsildar Portal Integration,2026-07-25T07:06:35.961Z,verified_auto,kn
+DOC-AP-KRI-1010,AP,KRI,REGISTRATION,Krishna_Gudivada_Survey_110_3B_REGISTRATION.jpg,LAO Field Office,2026-07-26T07:06:35.961Z,needs_review,te
+DOC-MH-NAG-1011,MH,NAG,CADASTRAL_MAP,Nagpur_Ramtek_Survey_111_4_CADASTRAL_MAP.jpg,Tahsildar Portal Integration,2026-07-27T07:06:35.962Z,verified_auto,mr
+DOC-KA-BLR-1012,KA,BLR,RoR,Bengaluru Rural_Devanahalli_Survey_112_1_RoR.pdf,LAO Field Office,2026-07-28T07:06:35.963Z,verified,kn
+DOC-AP-GNT-1013,AP,GNT,MUTATION,Guntur_Mangalagiri_Survey_113_2_MUTATION.jpg,Tahsildar Portal Integration,2026-07-29T07:06:35.963Z,verified_auto,te
+DOC-MH-PUN-1014,MH,PUN,REGISTRATION,Pune_Baramati_Survey_114_3A_REGISTRATION.jpg,LAO Field Office,2026-07-30T07:06:35.963Z,needs_review,mr
+DOC-KA-TUM-1015,KA,TUM,CADASTRAL_MAP,Tumakuru_Koratagere_Survey_115_4B_CADASTRAL_MAP.jpg,Tahsildar Portal Integration,2026-07-31T07:06:35.963Z,needs_review,kn
+DOC-AP-KRI-1016,AP,KRI,RoR,Krishna_Vijayawada Rural_Survey_116_1_RoR.pdf,LAO Field Office,2026-08-01T07:06:35.963Z,verified_auto,te
+DOC-MH-NAG-1017,MH,NAG,MUTATION,Nagpur_Kamptee_Survey_117_2_MUTATION.jpg,Tahsildar Portal Integration,2026-08-02T07:06:35.963Z,verified_auto,mr
+DOC-KA-BLR-1018,KA,BLR,REGISTRATION,Bengaluru Rural_Hosakote_Survey_118_3_REGISTRATION.jpg,LAO Field Office,2026-08-03T07:06:35.963Z,verified,kn
+DOC-AP-GNT-1019,AP,GNT,CADASTRAL_MAP,Guntur_Amaravati_Survey_119_4_CADASTRAL_MAP.jpg,Tahsildar Portal Integration,2026-08-04T07:06:35.963Z,verified_auto,te
+DOC-MH-PUN-1020,MH,PUN,RoR,Pune_Haveli_Survey_120_1B_RoR.pdf,LAO Field Office,2026-08-05T07:06:35.963Z,needs_review,mr
+DOC-KA-TUM-1021,KA,TUM,MUTATION,Tumakuru_Sira_Survey_121_2A_MUTATION.jpg,Tahsildar Portal Integration,2026-08-06T07:06:35.963Z,needs_review,kn
+DOC-AP-KRI-1022,AP,KRI,REGISTRATION,Krishna_Gudivada_Survey_122_3_REGISTRATION.jpg,LAO Field Office,2026-08-07T07:06:35.963Z,verified_auto,te
+DOC-MH-NAG-1023,MH,NAG,CADASTRAL_MAP,Nagpur_Ramtek_Survey_123_4_CADASTRAL_MAP.jpg,Tahsildar Portal Integration,2026-08-08T07:06:35.963Z,verified_auto,mr
+DOC-KA-BLR-1024,KA,BLR,RoR,Bengaluru Rural_Devanahalli_Survey_124_1_RoR.pdf,LAO Field Office,2026-08-09T07:06:35.963Z,verified,kn
+DOC-AP-GNT-1025,AP,GNT,MUTATION,Guntur_Mangalagiri_Survey_125_2B_MUTATION.jpg,Tahsildar Portal Integration,2026-08-10T07:06:35.963Z,needs_review,te
+DOC-MH-PUN-1026,MH,PUN,REGISTRATION,Pune_Baramati_Survey_126_3_REGISTRATION.jpg,LAO Field Office,2026-08-11T07:06:35.964Z,verified_auto,mr
+DOC-KA-TUM-1027,KA,TUM,CADASTRAL_MAP,Tumakuru_Koratagere_Survey_127_4_CADASTRAL_MAP.jpg,Tahsildar Portal Integration,2026-08-12T07:06:35.964Z,verified_auto,kn
+DOC-AP-KRI-1028,AP,KRI,RoR,Krishna_Vijayawada Rural_Survey_128_1A_RoR.pdf,LAO Field Office,2026-08-13T07:06:35.964Z,needs_review,te
+DOC-MH-NAG-1029,MH,NAG,MUTATION,Nagpur_Kamptee_Survey_129_2_MUTATION.jpg,Tahsildar Portal Integration,2026-08-14T07:06:35.964Z,verified_auto,mr
+DOC-KA-BLR-1030,KA,BLR,REGISTRATION,Bengaluru Rural_Hosakote_Survey_130_3B_REGISTRATION.jpg,LAO Field Office,2026-08-15T07:06:35.964Z,needs_review,kn
+DOC-AP-GNT-1031,AP,GNT,CADASTRAL_MAP,Guntur_Amaravati_Survey_131_4_CADASTRAL_MAP.jpg,Tahsildar Portal Integration,2026-08-16T07:06:35.964Z,verified_auto,te
+DOC-MH-PUN-1032,MH,PUN,RoR,Pune_Haveli_Survey_132_1_RoR.pdf,LAO Field Office,2026-08-17T07:06:35.964Z,verified_auto,mr
+DOC-KA-TUM-1033,KA,TUM,MUTATION,Tumakuru_Sira_Survey_133_2_MUTATION.jpg,Tahsildar Portal Integration,2026-08-18T07:06:35.964Z,verified_auto,kn
+DOC-AP-KRI-1034,AP,KRI,REGISTRATION,Krishna_Gudivada_Survey_134_3_REGISTRATION.jpg,LAO Field Office,2026-08-19T07:06:35.964Z,verified_auto,te
+DOC-MH-NAG-1035,MH,NAG,CADASTRAL_MAP,Nagpur_Ramtek_Survey_135_4A_CADASTRAL_MAP.jpg,Tahsildar Portal Integration,2026-08-20T07:06:35.964Z,needs_review,mr
+DOC-KA-BLR-1036,KA,BLR,RoR,Bengaluru Rural_Devanahalli_Survey_136_1_RoR.pdf,LAO Field Office,2026-08-21T07:06:35.964Z,verified,kn
+DOC-AP-GNT-1037,AP,GNT,MUTATION,Guntur_Mangalagiri_Survey_137_2_MUTATION.jpg,Tahsildar Portal Integration,2026-08-22T07:06:35.964Z,verified_auto,te
+DOC-MH-PUN-1038,MH,PUN,REGISTRATION,Pune_Baramati_Survey_138_3_REGISTRATION.jpg,LAO Field Office,2026-08-23T07:06:35.964Z,verified_auto,mr
+DOC-KA-TUM-1039,KA,TUM,CADASTRAL_MAP,Tumakuru_Koratagere_Survey_139_4_CADASTRAL_MAP.jpg,Tahsildar Portal Integration,2026-08-24T07:06:35.964Z,verified_auto,kn
+DOC-AP-KRI-1040,AP,KRI,RoR,Krishna_Vijayawada Rural_Survey_140_1B_RoR.pdf,LAO Field Office,2026-08-25T07:06:35.964Z,needs_review,te
+DOC-MH-NAG-1041,MH,NAG,MUTATION,Nagpur_Kamptee_Survey_141_2_MUTATION.jpg,Tahsildar Portal Integration,2026-08-26T07:06:35.964Z,verified_auto,mr
+DOC-KA-BLR-1042,KA,BLR,REGISTRATION,Bengaluru Rural_Hosakote_Survey_142_3A_REGISTRATION.jpg,LAO Field Office,2026-08-27T07:06:35.964Z,verified,kn
+DOC-AP-GNT-1043,AP,GNT,CADASTRAL_MAP,Guntur_Amaravati_Survey_143_4_CADASTRAL_MAP.jpg,Tahsildar Portal Integration,2026-08-28T07:06:35.964Z,verified_auto,te
+DOC-MH-PUN-1044,MH,PUN,RoR,Pune_Haveli_Survey_144_1_RoR.pdf,LAO Field Office,2026-08-29T07:06:35.964Z,verified_auto,mr
+DOC-KA-TUM-1045,KA,TUM,MUTATION,Tumakuru_Sira_Survey_145_2B_MUTATION.jpg,Tahsildar Portal Integration,2026-08-30T07:06:35.964Z,needs_review,kn
+DOC-AP-KRI-1046,AP,KRI,REGISTRATION,Krishna_Gudivada_Survey_146_3_REGISTRATION.jpg,LAO Field Office,2026-08-31T07:06:35.964Z,verified_auto,te
+DOC-MH-NAG-1047,MH,NAG,CADASTRAL_MAP,Nagpur_Ramtek_Survey_147_4_CADASTRAL_MAP.jpg,Tahsildar Portal Integration,2026-09-01T07:06:35.964Z,verified_auto,mr
+DOC-KA-BLR-1048,KA,BLR,RoR,Bengaluru Rural_Devanahalli_Survey_148_1_RoR.pdf,LAO Field Office,2026-09-02T07:06:35.964Z,verified,kn
+DOC-AP-GNT-1049,AP,GNT,MUTATION,Guntur_Mangalagiri_Survey_149_2A_MUTATION.jpg,Tahsildar Portal Integration,2026-09-03T07:06:35.964Z,verified_auto,te
+DOC-MH-PUN-1050,MH,PUN,REGISTRATION,Pune_Baramati_Survey_150_3B_REGISTRATION.jpg,LAO Field Office,2026-09-04T07:06:35.964Z,needs_review,mr
+DOC-KA-TUM-1051,KA,TUM,CADASTRAL_MAP,Tumakuru_Koratagere_Survey_151_4_CADASTRAL_MAP.jpg,Tahsildar Portal Integration,2026-09-05T07:06:35.964Z,verified_auto,kn
+DOC-AP-KRI-1052,AP,KRI,RoR,Krishna_Vijayawada Rural_Survey_152_1_RoR.pdf,LAO Field Office,2026-09-06T07:06:35.964Z,verified_auto,te
+DOC-MH-NAG-1053,MH,NAG,MUTATION,Nagpur_Kamptee_Survey_153_2_MUTATION.jpg,Tahsildar Portal Integration,2026-09-07T07:06:35.964Z,verified_auto,mr
+DOC-KA-BLR-1054,KA,BLR,REGISTRATION,Bengaluru Rural_Hosakote_Survey_154_3_REGISTRATION.jpg,LAO Field Office,2026-09-08T07:06:35.964Z,verified,kn
+DOC-AP-GNT-1055,AP,GNT,CADASTRAL_MAP,Guntur_Amaravati_Survey_155_4B_CADASTRAL_MAP.jpg,Tahsildar Portal Integration,2026-09-09T07:06:35.964Z,needs_review,te
+DOC-MH-PUN-1056,MH,PUN,RoR,Pune_Haveli_Survey_156_1A_RoR.pdf,LAO Field Office,2026-09-10T07:06:35.964Z,verified_auto,mr
+DOC-KA-TUM-1057,KA,TUM,MUTATION,Tumakuru_Sira_Survey_157_2_MUTATION.jpg,Tahsildar Portal Integration,2026-09-11T07:06:35.964Z,verified_auto,kn
+DOC-AP-KRI-1058,AP,KRI,REGISTRATION,Krishna_Gudivada_Survey_158_3_REGISTRATION.jpg,LAO Field Office,2026-09-12T07:06:35.964Z,verified_auto,te
+DOC-MH-NAG-1059,MH,NAG,CADASTRAL_MAP,Nagpur_Ramtek_Survey_159_4_CADASTRAL_MAP.jpg,Tahsildar Portal Integration,2026-09-13T07:06:35.965Z,verified_auto,mr
+DOC-KA-BLR-1060,KA,BLR,RoR,Bengaluru Rural_Devanahalli_Survey_160_1B_RoR.pdf,LAO Field Office,2026-09-14T07:06:35.965Z,needs_review,kn

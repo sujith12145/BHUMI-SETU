@@ -1,0 +1,22 @@
+{
+  "state": "Maharashtra",
+  "source": "MOSDAC / OpenStreetMap landuse=forest (ODbL License)",
+  "retrievedAt": "2026-09-12T12:00:00Z",
+  "features": [
+    {
+      "id": "forest-mh-sanjay-gandhi",
+      "name": "Sanjay Gandhi National Park Protected Forest Area",
+      "boundaryType": "Protected National Park",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [72.8600, 19.2800],
+          [72.9500, 19.2800],
+          [72.9500, 19.1600],
+          [72.8600, 19.1600],
+          [72.8600, 19.2800]
+        ]]
+      }
+    }
+  ]
+}

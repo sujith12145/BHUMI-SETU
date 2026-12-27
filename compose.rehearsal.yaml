@@ -1,0 +1,7 @@
+# Only used by scripts/docker-local.sh for a private localhost rehearsal.
+services:
+  register:
+    image: "${BHUMI_REHEARSAL_IMAGE:?Run scripts/docker-local.sh}"
+    pull_policy: never
+    environment:
+      NODE_EXTRA_CA_CERTS: /run/secrets/tls_chain

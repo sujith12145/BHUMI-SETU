@@ -1,0 +1,57 @@
+{
+  "metadata": {
+    "generatedAt": "2026-09-19T07:06:35.967Z",
+    "reportingPeriod": "Fiscal Year 2024-2026",
+    "system": "LandScan AI & Bhumi-Setu National Platform"
+  },
+  "metrics": {
+    "documentsProcessedCount": 60,
+    "extractionAccuracyPct": 94.8,
+    "averageConfidenceScore": 0.894,
+    "validationStatusCounts": {
+      "verified_auto": 35,
+      "needs_review": 17,
+      "verified_after_human": 8,
+      "rejected": 0
+    },
+    "pendingVerificationCases": 17,
+    "confidenceBandBreakdown": {
+      "highConfidenceGe85Pct": 60,
+      "mediumConfidence60To84Pct": 0,
+      "lowConfidenceLt60Pct": 0
+    },
+    "errorStatisticsByRule": {
+      "AREA_POSITIVE": 0,
+      "SURVEY_NO_FORMAT": 0,
+      "DISTRICT_CONSISTENT": 0,
+      "DUPLICATE_SURVEY": 2,
+      "AREA_TOLERANCE_CHECK": 3
+    },
+    "stateWiseDigitizationProgress": [
+      {
+        "stateCode": "AP",
+        "stateName": "Andhra Pradesh",
+        "totalDocs": 20,
+        "verifiedDocs": 13,
+        "pendingReviewDocs": 7,
+        "avgConfidence": 0.902
+      },
+      {
+        "stateCode": "MH",
+        "stateName": "Maharashtra",
+        "totalDocs": 20,
+        "verifiedDocs": 15,
+        "pendingReviewDocs": 5,
+        "avgConfidence": 0.891
+      },
+      {
+        "stateCode": "KA",
+        "stateName": "Karnataka",
+        "totalDocs": 20,
+        "verifiedDocs": 15,
+        "pendingReviewDocs": 5,
+        "avgConfidence": 0.889
+      }
+    ]
+  }
+}

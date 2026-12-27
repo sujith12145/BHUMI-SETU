@@ -1,0 +1,166 @@
+.india-atlas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  isolation: isolate;
+  container-type: inline-size;
+  overflow: hidden;
+  color: #203830;
+  background-color: #e5f1f5;
+  background-image: linear-gradient(155deg, #eaf5f8, #e0edf2);
+  font-size: 12px;
+}
+.india-atlas .ia-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.ia-neighbours path {
+  vector-effect: non-scaling-stroke;
+  fill: #f4f6f2;
+  stroke: #d9e2df;
+  stroke-width: .8;
+  stroke-linejoin: round;
+}
+.ia-neighbours text {
+  text-anchor: middle;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  font-weight: 550;
+  fill: #96a29e;
+}
+.ia-neighbours .ia-water {
+  fill: #849fae;
+  font-weight: 450;
+  font-style: italic;
+  text-transform: none;
+  letter-spacing: .05em;
+}
+.ia-region {
+  transition: opacity .14s, fill .14s;
+}
+.ia-region[aria-disabled="false"] { cursor: pointer; }
+.ia-region path, .ia-region circle, .ia-highlight {
+  vector-effect: non-scaling-stroke;
+  stroke: #fff;
+  stroke-width: .9;
+  stroke-linejoin: round;
+}
+.ia-region circle { stroke-width: 1.5; }
+.ia-region:focus, .ia-pin:focus { outline: none !important; box-shadow: none !important; }
+.ia-region:focus-visible path, .ia-region:focus-visible circle, .ia-highlight {
+  stroke: #073e34;
+  stroke-width: 1.8;
+}
+.ia-region:focus-visible circle { stroke-width: 3; }
+.ia-pin { cursor: pointer; }
+.ia-pin path {
+  fill: #f88436;
+  stroke: white;
+  stroke-width: 1.4;
+  filter: drop-shadow(0 2px 3px #0d383c60);
+}
+.ia-pin:hover path, .ia-pin[aria-pressed=true] path, .ia-pin:focus-visible path {
+  fill: #c64522;
+  stroke-width: 2;
+}
+.ia-zoom, .ia-about, .ia-key, .ia-credit {
+  position: absolute;
+  box-shadow: 0 1px 4px #163f4b12, 0 1px 2px #163f4b06;
+  background: #fffffffa;
+  border: 1px solid #d8e2df;
+  border-radius: 8px;
+}
+.ia-zoom {
+  top: 15px;
+  left: 15px;
+  display: grid;
+}
+.india-atlas .ia-zoom button, .india-atlas .ia-about {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  color: #2a4a45;
+  cursor: pointer;
+}
+.ia-zoom button + button { border-top: 1px solid #e3e9e7; }
+.india-atlas .ia-zoom button:disabled { color: #a4b2af; cursor: default; }
+.ia-zoom button:enabled:hover, .ia-about:hover { color: #058068; background-color: #e7f6ee; }
+.ia-key {
+  left: 14px;
+  bottom: 14px;
+  width: 170px;
+  padding: 8px 10px 9px;
+  pointer-events: none;
+}
+.ia-key > div { display: flex; justify-content: space-between; }
+.ia-key > div:first-child {
+  margin-bottom: 5px;
+  font-size: 9px;
+  line-height: 1;
+  color: #556460;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+}
+.ia-key > div:last-child { gap: 1px; border-radius: 2px; overflow: hidden; }
+.ia-key i { flex: 1; height: 6px; }
+.ia-tip {
+  position: absolute;
+  z-index: 1;
+  transform: translate(-50%, calc(-100% - 13px));
+  background: #0a352f;
+  color: #b8f4d8;
+  padding: 9px 13px;
+  width: max-content;
+  max-width: 178px;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.45;
+  box-shadow: 0 2px 8px #04241d30;
+  pointer-events: none;
+}
+.ia-tip.below { transform: translate(-50%, 13px); }
+.ia-tip strong { display: block; color: #fff; font-weight: 600; letter-spacing: 0; }
+.ia-tip::after {
+  content: '';
+  position: absolute;
+  left: calc(50% - 4px);
+  bottom: -4px;
+  width: 8px;
+  height: 8px;
+  background: inherit;
+  transform: rotate(45deg);
+}
+.ia-tip.below::after { top: -4px; }
+.india-atlas .ia-about {
+  right: 12px;
+  bottom: 12px;
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  color: #587779;
+}
+.ia-credit {
+  left: auto;
+  right: 12px;
+  bottom: 45px;
+  width: min(266px, calc(100% - 24px));
+  line-height: 1.5;
+  padding: 12px 15px;
+}
+.ia-credit strong { display: block; margin-bottom: 3px; }
+.ia-credit p { margin-top: 5px; }
+.ia-credit a { color: #056d59; text-decoration: underline; }
+@container (max-width: 450px) {
+  .ia-zoom { left: 9px; top: 9px; }
+  .ia-neighbours text { display: none; }
+  .ia-key { width: 90px; padding: 6px 7px; left: 8px; bottom: 8px; }
+  .ia-key span:not(:first-child, :last-child) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ia-region { transition: none; }
+}

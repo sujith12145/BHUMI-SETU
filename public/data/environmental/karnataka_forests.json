@@ -1,0 +1,22 @@
+{
+  "state": "Karnataka",
+  "source": "KSRSAC / OpenStreetMap landuse=forest (ODbL License)",
+  "retrievedAt": "2026-09-12T12:00:00Z",
+  "features": [
+    {
+      "id": "forest-ka-bannerghatta",
+      "name": "Bannerghatta National Park Protected Forest Buffer",
+      "boundaryType": "Reserve Forest",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [77.5400, 12.7800],
+          [77.6200, 12.7800],
+          [77.6200, 12.6500],
+          [77.5400, 12.6500],
+          [77.5400, 12.7800]
+        ]]
+      }
+    }
+  ]
+}

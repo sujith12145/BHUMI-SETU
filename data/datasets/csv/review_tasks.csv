@@ -1,0 +1,26 @@
+id,extraction_id,document_id,assigned_to,assigned_to_name,status,priority,remarks,completed_at
+REV-TASK-0001,EXTRACT-DOC-AP-GNT-1001,DOC-AP-GNT-1001,USR-VER-02,Priya K. Deshmukh,pending,HIGH,Area mismatch flagged against GIS cadastral map. Field inspection recommended.,
+REV-TASK-0002,EXTRACT-DOC-MH-NAG-1005,DOC-MH-NAG-1005,USR-VER-03,Naveen Kumar Gowda,pending,MEDIUM,Low confidence in character extraction of Pattadar name due to water smudge on scan.,
+REV-TASK-0003,EXTRACT-DOC-KA-BLR-1006,DOC-KA-BLR-1006,USR-VER-01,S. K. Ramanathan,completed,MEDIUM,Cross-verified with RoR physical register. Corrections verified and locked.,2026-08-26T07:06:35.961Z
+REV-TASK-0004,EXTRACT-DOC-AP-GNT-1007,DOC-AP-GNT-1007,USR-VER-02,Priya K. Deshmukh,pending,HIGH,Area mismatch flagged against GIS cadastral map. Field inspection recommended.,
+REV-TASK-0005,EXTRACT-DOC-AP-KRI-1010,DOC-AP-KRI-1010,USR-VER-02,Priya K. Deshmukh,pending,MEDIUM,Low confidence in character extraction of Pattadar name due to water smudge on scan.,
+REV-TASK-0006,EXTRACT-DOC-KA-BLR-1012,DOC-KA-BLR-1012,USR-VER-01,S. K. Ramanathan,completed,MEDIUM,Cross-verified with RoR physical register. Corrections verified and locked.,2026-09-01T07:06:35.963Z
+REV-TASK-0007,EXTRACT-DOC-MH-PUN-1014,DOC-MH-PUN-1014,USR-VER-03,Naveen Kumar Gowda,pending,HIGH,Low confidence in character extraction of Pattadar name due to water smudge on scan.,
+REV-TASK-0008,EXTRACT-DOC-KA-TUM-1015,DOC-KA-TUM-1015,USR-VER-01,S. K. Ramanathan,pending,MEDIUM,Low confidence in character extraction of Pattadar name due to water smudge on scan.,
+REV-TASK-0009,EXTRACT-DOC-KA-BLR-1018,DOC-KA-BLR-1018,USR-VER-01,S. K. Ramanathan,completed,MEDIUM,Cross-verified with RoR physical register. Corrections verified and locked.,2026-09-07T07:06:35.963Z
+REV-TASK-0010,EXTRACT-DOC-MH-PUN-1020,DOC-MH-PUN-1020,USR-VER-03,Naveen Kumar Gowda,pending,MEDIUM,Low confidence in character extraction of Pattadar name due to water smudge on scan.,
+REV-TASK-0011,EXTRACT-DOC-KA-TUM-1021,DOC-KA-TUM-1021,USR-VER-01,S. K. Ramanathan,pending,HIGH,Area mismatch flagged against GIS cadastral map. Field inspection recommended.,
+REV-TASK-0012,EXTRACT-DOC-KA-BLR-1024,DOC-KA-BLR-1024,USR-VER-01,S. K. Ramanathan,completed,MEDIUM,Cross-verified with RoR physical register. Corrections verified and locked.,2026-09-13T07:06:35.963Z
+REV-TASK-0013,EXTRACT-DOC-AP-GNT-1025,DOC-AP-GNT-1025,USR-VER-02,Priya K. Deshmukh,pending,MEDIUM,Low confidence in character extraction of Pattadar name due to water smudge on scan.,
+REV-TASK-0014,EXTRACT-DOC-AP-KRI-1028,DOC-AP-KRI-1028,USR-VER-02,Priya K. Deshmukh,pending,HIGH,Low confidence in character extraction of Pattadar name due to water smudge on scan.,
+REV-TASK-0015,EXTRACT-DOC-KA-BLR-1030,DOC-KA-BLR-1030,USR-VER-01,S. K. Ramanathan,pending,MEDIUM,Low confidence in character extraction of Pattadar name due to water smudge on scan.,
+REV-TASK-0016,EXTRACT-DOC-MH-NAG-1035,DOC-MH-NAG-1035,USR-VER-03,Naveen Kumar Gowda,pending,MEDIUM,Low confidence in character extraction of Pattadar name due to water smudge on scan.,
+REV-TASK-0017,EXTRACT-DOC-KA-BLR-1036,DOC-KA-BLR-1036,USR-VER-01,S. K. Ramanathan,completed,MEDIUM,Cross-verified with RoR physical register. Corrections verified and locked.,2026-08-31T07:06:35.964Z
+REV-TASK-0018,EXTRACT-DOC-AP-KRI-1040,DOC-AP-KRI-1040,USR-VER-02,Priya K. Deshmukh,pending,MEDIUM,Low confidence in character extraction of Pattadar name due to water smudge on scan.,
+REV-TASK-0019,EXTRACT-DOC-KA-BLR-1042,DOC-KA-BLR-1042,USR-VER-01,S. K. Ramanathan,completed,MEDIUM,Cross-verified with RoR physical register. Corrections verified and locked.,2026-09-06T07:06:35.964Z
+REV-TASK-0020,EXTRACT-DOC-KA-TUM-1045,DOC-KA-TUM-1045,USR-VER-01,S. K. Ramanathan,pending,MEDIUM,Low confidence in character extraction of Pattadar name due to water smudge on scan.,
+REV-TASK-0021,EXTRACT-DOC-KA-BLR-1048,DOC-KA-BLR-1048,USR-VER-01,S. K. Ramanathan,completed,MEDIUM,Cross-verified with RoR physical register. Corrections verified and locked.,2026-09-12T07:06:35.964Z
+REV-TASK-0022,EXTRACT-DOC-MH-PUN-1050,DOC-MH-PUN-1050,USR-VER-03,Naveen Kumar Gowda,pending,MEDIUM,Low confidence in character extraction of Pattadar name due to water smudge on scan.,
+REV-TASK-0023,EXTRACT-DOC-KA-BLR-1054,DOC-KA-BLR-1054,USR-VER-01,S. K. Ramanathan,completed,MEDIUM,Cross-verified with RoR physical register. Corrections verified and locked.,2026-08-24T07:06:35.964Z
+REV-TASK-0024,EXTRACT-DOC-AP-GNT-1055,DOC-AP-GNT-1055,USR-VER-02,Priya K. Deshmukh,pending,MEDIUM,Low confidence in character extraction of Pattadar name due to water smudge on scan.,
+REV-TASK-0025,EXTRACT-DOC-KA-BLR-1060,DOC-KA-BLR-1060,USR-VER-01,S. K. Ramanathan,pending,MEDIUM,Low confidence in character extraction of Pattadar name due to water smudge on scan.,

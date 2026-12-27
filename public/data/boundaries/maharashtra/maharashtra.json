@@ -1,0 +1,95 @@
+{
+  "type": "FeatureCollection",
+  "state": "Maharashtra",
+  "stateCode": 27,
+  "sourceProvenance": "MRSAC / Survey of India ABDB (yashveeeeeeer/india-geodata - CC BY 4.0)",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "adminLevel": 4,
+        "name": "Maharashtra",
+        "stateCode": 27,
+        "capital": "Mumbai",
+        "focalDistrictsCount": 5
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [72.65, 15.60], [80.89, 15.60], [80.89, 22.02],
+          [72.65, 22.02], [72.65, 15.60]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "adminLevel": 5,
+        "districtCode": "pun",
+        "lgdDistrictCode": 521,
+        "name": "Pune",
+        "headquarters": "Pune"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [73.8567, 18.5204]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "adminLevel": 5,
+        "districtCode": "mum-sub",
+        "lgdDistrictCode": 519,
+        "name": "Mumbai Suburban",
+        "headquarters": "Bandra"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [72.8481, 19.1176]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "adminLevel": 5,
+        "districtCode": "nag",
+        "lgdDistrictCode": 505,
+        "name": "Nagpur",
+        "headquarters": "Nagpur"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [79.0882, 21.1458]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "adminLevel": 5,
+        "districtCode": "nas",
+        "lgdDistrictCode": 516,
+        "name": "Nashik",
+        "headquarters": "Nashik"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [73.7898, 19.9975]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "adminLevel": 5,
+        "districtCode": "aur",
+        "lgdDistrictCode": 515,
+        "name": "Chhatrapati Sambhajinagar",
+        "headquarters": "Chhatrapati Sambhajinagar"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [75.3433, 19.8762]
+      }
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "type": "FeatureCollection",
+  "state": "Karnataka",
+  "stateCode": 29,
+  "sourceProvenance": "KSRSAC / Survey of India ABDB (yashveeeeeeer/india-geodata - CC BY 4.0)",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "adminLevel": 4,
+        "name": "Karnataka",
+        "stateCode": 29,
+        "capital": "Bengaluru",
+        "focalDistrictsCount": 5
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [74.05, 11.58], [77.58, 11.58], [78.45, 13.90],
+          [77.40, 18.45], [74.05, 15.80], [74.05, 11.58]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "adminLevel": 5,
+        "districtCode": "blr-urb",
+        "lgdDistrictCode": 572,
+        "name": "Bengaluru Urban",
+        "headquarters": "Bengaluru"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [77.7124, 13.2458]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "adminLevel": 5,
+        "districtCode": "mys",
+        "lgdDistrictCode": 573,
+        "name": "Mysuru",
+        "headquarters": "Mysuru"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [76.6497, 12.3086]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "adminLevel": 5,
+        "districtCode": "bel",
+        "lgdDistrictCode": 556,
+        "name": "Belagavi",
+        "headquarters": "Belagavi"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.5077, 15.8597]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "adminLevel": 5,
+        "districtCode": "dha",
+        "lgdDistrictCode": 561,
+        "name": "Dharwad",
+        "headquarters": "Hubballi-Dharwad"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [75.1240, 15.3647]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "adminLevel": 5,
+        "districtCode": "man",
+        "lgdDistrictCode": 575,
+        "name": "Mandya",
+        "headquarters": "Mandya"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [76.6947, 12.4181]
+      }
+    }
+  ]
+}

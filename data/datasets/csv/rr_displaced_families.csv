@@ -1,0 +1,41 @@
+id,projectId,headOfFamily,familyMembersCount,displacedStatus,housingStatus,resettlementColonyName,subsistenceAllowanceRs,livelihoodStatus,totalRREntitlementValueRs,overallRRPct
+RRF-1001,proj-nh48-expansion,Koteswara Rao S/o Satyanarayana,4,ECONOMICALLY_DISPLACED,UNDER_CONSTRUCTION,"Navuluru Model Resettlement Colony Phase-1, Guntur",36000,SANCTIONED_IN_TRAINING,665000,55
+RRF-1002,proj-nh48-expansion,Venkateswara Rao S/o Ramaiah,5,PHYSICALLY_DISPLACED,ALLOTTED,"Tadikonda Highway Rehabilitation Enclave, Guntur",36000,SANCTIONED_IN_TRAINING,680000,85
+RRF-1003,proj-nh48-expansion,Srinivasa Reddy S/o Anji Reddy,6,ECONOMICALLY_DISPLACED,UNDER_CONSTRUCTION,"Navuluru Model Resettlement Colony Phase-1, Guntur",36000,DISBURSED_AND_VERIFIED,695000,100
+RRF-1004,proj-nh48-expansion,Lakshmi Devi W/o Koteswara Rao,7,PHYSICALLY_DISPLACED,ALLOTTED,"Tadikonda Highway Rehabilitation Enclave, Guntur",36000,SANCTIONED_IN_TRAINING,710000,85
+RRF-1005,proj-nh48-expansion,Subba Rao S/o Sambasiva Rao,3,ECONOMICALLY_DISPLACED,UNDER_CONSTRUCTION,"Navuluru Model Resettlement Colony Phase-1, Guntur",36000,SANCTIONED_IN_TRAINING,725000,55
+RRF-1006,proj-nh48-expansion,Narasimha Murthy S/o Raghavaiah,4,PHYSICALLY_DISPLACED,ALLOTTED,"Tadikonda Highway Rehabilitation Enclave, Guntur",36000,DISBURSED_AND_VERIFIED,740000,100
+RRF-1007,proj-nh48-expansion,Anjamma W/o Venkataramaiah,5,ECONOMICALLY_DISPLACED,UNDER_CONSTRUCTION,"Navuluru Model Resettlement Colony Phase-1, Guntur",36000,SANCTIONED_IN_TRAINING,755000,55
+RRF-1008,proj-nh48-expansion,Babu Rao S/o Govindaiah,6,PHYSICALLY_DISPLACED,ALLOTTED,"Tadikonda Highway Rehabilitation Enclave, Guntur",36000,SANCTIONED_IN_TRAINING,770000,85
+RRF-1009,proj-nh48-expansion,Jagan Mohan Rao S/o Narayana,7,ECONOMICALLY_DISPLACED,UNDER_CONSTRUCTION,"Navuluru Model Resettlement Colony Phase-1, Guntur",36000,DISBURSED_AND_VERIFIED,785000,100
+RRF-1010,proj-nh48-expansion,Satyavathi Devi W/o Narasa Reddy,3,PHYSICALLY_DISPLACED,ALLOTTED,"Tadikonda Highway Rehabilitation Enclave, Guntur",36000,SANCTIONED_IN_TRAINING,800000,85
+RRF-1011,proj-nh48-expansion,Koteswara Rao S/o Satyanarayana,4,ECONOMICALLY_DISPLACED,UNDER_CONSTRUCTION,"Navuluru Model Resettlement Colony Phase-1, Guntur",36000,SANCTIONED_IN_TRAINING,815000,55
+RRF-1012,proj-nh48-expansion,Venkateswara Rao S/o Ramaiah,5,PHYSICALLY_DISPLACED,ALLOTTED,"Tadikonda Highway Rehabilitation Enclave, Guntur",36000,DISBURSED_AND_VERIFIED,830000,100
+RRF-1013,proj-nh48-expansion,Srinivasa Reddy S/o Anji Reddy,6,ECONOMICALLY_DISPLACED,UNDER_CONSTRUCTION,"Navuluru Model Resettlement Colony Phase-1, Guntur",36000,SANCTIONED_IN_TRAINING,845000,55
+RRF-1014,proj-nh48-expansion,Lakshmi Devi W/o Koteswara Rao,7,PHYSICALLY_DISPLACED,ALLOTTED,"Tadikonda Highway Rehabilitation Enclave, Guntur",36000,SANCTIONED_IN_TRAINING,660000,85
+RRF-1015,proj-nh48-expansion,Subba Rao S/o Sambasiva Rao,3,ECONOMICALLY_DISPLACED,UNDER_CONSTRUCTION,"Navuluru Model Resettlement Colony Phase-1, Guntur",36000,DISBURSED_AND_VERIFIED,675000,100
+RRF-1016,proj-nh48-expansion,Narasimha Murthy S/o Raghavaiah,4,PHYSICALLY_DISPLACED,ALLOTTED,"Tadikonda Highway Rehabilitation Enclave, Guntur",36000,SANCTIONED_IN_TRAINING,690000,85
+RRF-1017,proj-nh48-expansion,Anjamma W/o Venkataramaiah,5,ECONOMICALLY_DISPLACED,UNDER_CONSTRUCTION,"Navuluru Model Resettlement Colony Phase-1, Guntur",36000,SANCTIONED_IN_TRAINING,705000,55
+RRF-1018,proj-nh48-expansion,Babu Rao S/o Govindaiah,6,PHYSICALLY_DISPLACED,ALLOTTED,"Tadikonda Highway Rehabilitation Enclave, Guntur",36000,DISBURSED_AND_VERIFIED,720000,100
+RRF-1019,proj-nh48-expansion,Jagan Mohan Rao S/o Narayana,7,ECONOMICALLY_DISPLACED,UNDER_CONSTRUCTION,"Navuluru Model Resettlement Colony Phase-1, Guntur",36000,SANCTIONED_IN_TRAINING,735000,55
+RRF-1020,proj-nh48-expansion,Satyavathi Devi W/o Narasa Reddy,3,PHYSICALLY_DISPLACED,ALLOTTED,"Tadikonda Highway Rehabilitation Enclave, Guntur",36000,SANCTIONED_IN_TRAINING,750000,85
+RRF-1021,proj-nh48-expansion,Koteswara Rao S/o Satyanarayana,4,ECONOMICALLY_DISPLACED,UNDER_CONSTRUCTION,"Navuluru Model Resettlement Colony Phase-1, Guntur",36000,DISBURSED_AND_VERIFIED,765000,100
+RRF-1022,proj-nh48-expansion,Venkateswara Rao S/o Ramaiah,5,PHYSICALLY_DISPLACED,ALLOTTED,"Tadikonda Highway Rehabilitation Enclave, Guntur",36000,SANCTIONED_IN_TRAINING,780000,85
+RRF-1023,proj-solar-pavagada-kurnool,Renukamma W/o Veerabhadrappa,6,ECONOMICALLY_DISPLACED,UNDER_CONSTRUCTION,"Pavagada Green Solar Resettlement Layout, Tumakuru",36000,SANCTIONED_IN_TRAINING,795000,55
+RRF-1024,proj-solar-pavagada-kurnool,Manjunatha Hegde S/o Ramachandra,7,PHYSICALLY_DISPLACED,ALLOTTED,"Orvakal Renewable Livelihood Township, Kurnool",36000,DISBURSED_AND_VERIFIED,810000,100
+RRF-1025,proj-solar-pavagada-kurnool,Kumara Swamy S/o Mallikarjuna,3,ECONOMICALLY_DISPLACED,UNDER_CONSTRUCTION,"Pavagada Green Solar Resettlement Layout, Tumakuru",36000,SANCTIONED_IN_TRAINING,825000,55
+RRF-1026,proj-solar-pavagada-kurnool,Girijamma W/o Thimmegowda,4,PHYSICALLY_DISPLACED,ALLOTTED,"Orvakal Renewable Livelihood Township, Kurnool",36000,SANCTIONED_IN_TRAINING,840000,85
+RRF-1027,proj-solar-pavagada-kurnool,Chandrashekhar S/o Revanna,5,ECONOMICALLY_DISPLACED,UNDER_CONSTRUCTION,"Pavagada Green Solar Resettlement Layout, Tumakuru",36000,DISBURSED_AND_VERIFIED,655000,100
+RRF-1028,proj-solar-pavagada-kurnool,Lakshminarayana S/o Venkataswamy,6,PHYSICALLY_DISPLACED,ALLOTTED,"Orvakal Renewable Livelihood Township, Kurnool",36000,SANCTIONED_IN_TRAINING,670000,85
+RRF-1029,proj-solar-pavagada-kurnool,Shantha Kumari W/o Shankarappa,7,ECONOMICALLY_DISPLACED,UNDER_CONSTRUCTION,"Pavagada Green Solar Resettlement Layout, Tumakuru",36000,SANCTIONED_IN_TRAINING,685000,55
+RRF-1030,proj-solar-pavagada-kurnool,Nagendrappa S/o Kenchappa,3,PHYSICALLY_DISPLACED,ALLOTTED,"Orvakal Renewable Livelihood Township, Kurnool",36000,DISBURSED_AND_VERIFIED,700000,100
+RRF-1031,proj-solar-pavagada-kurnool,Shivanna Gowda S/o Ningappa,4,ECONOMICALLY_DISPLACED,UNDER_CONSTRUCTION,"Pavagada Green Solar Resettlement Layout, Tumakuru",36000,SANCTIONED_IN_TRAINING,715000,55
+RRF-1032,proj-solar-pavagada-kurnool,Basavaraju S/o Channabasappa,5,PHYSICALLY_DISPLACED,ALLOTTED,"Orvakal Renewable Livelihood Township, Kurnool",36000,SANCTIONED_IN_TRAINING,730000,85
+RRF-1033,proj-solar-pavagada-kurnool,Renukamma W/o Veerabhadrappa,6,ECONOMICALLY_DISPLACED,UNDER_CONSTRUCTION,"Pavagada Green Solar Resettlement Layout, Tumakuru",36000,DISBURSED_AND_VERIFIED,745000,100
+RRF-1034,proj-solar-pavagada-kurnool,Manjunatha Hegde S/o Ramachandra,7,PHYSICALLY_DISPLACED,ALLOTTED,"Orvakal Renewable Livelihood Township, Kurnool",36000,SANCTIONED_IN_TRAINING,760000,85
+RRF-1035,proj-solar-pavagada-kurnool,Kumara Swamy S/o Mallikarjuna,3,ECONOMICALLY_DISPLACED,UNDER_CONSTRUCTION,"Pavagada Green Solar Resettlement Layout, Tumakuru",36000,SANCTIONED_IN_TRAINING,775000,55
+RRF-1036,proj-solar-pavagada-kurnool,Girijamma W/o Thimmegowda,4,PHYSICALLY_DISPLACED,ALLOTTED,"Orvakal Renewable Livelihood Township, Kurnool",36000,DISBURSED_AND_VERIFIED,790000,100
+RRF-1037,proj-solar-pavagada-kurnool,Chandrashekhar S/o Revanna,5,ECONOMICALLY_DISPLACED,UNDER_CONSTRUCTION,"Pavagada Green Solar Resettlement Layout, Tumakuru",36000,SANCTIONED_IN_TRAINING,805000,55
+RRF-1038,proj-solar-pavagada-kurnool,Lakshminarayana S/o Venkataswamy,6,PHYSICALLY_DISPLACED,ALLOTTED,"Orvakal Renewable Livelihood Township, Kurnool",36000,SANCTIONED_IN_TRAINING,820000,85
+RRF-1039,proj-solar-pavagada-kurnool,Shantha Kumari W/o Shankarappa,7,ECONOMICALLY_DISPLACED,UNDER_CONSTRUCTION,"Pavagada Green Solar Resettlement Layout, Tumakuru",36000,DISBURSED_AND_VERIFIED,835000,100
+RRF-1040,proj-solar-pavagada-kurnool,Nagendrappa S/o Kenchappa,3,PHYSICALLY_DISPLACED,ALLOTTED,"Orvakal Renewable Livelihood Township, Kurnool",36000,SANCTIONED_IN_TRAINING,650000,85

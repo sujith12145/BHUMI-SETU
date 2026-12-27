@@ -1,0 +1,41 @@
+parcelId,ulpin,surveyNo,projectId,state,district,village,areaAcres,status,ownerName,assessedCompensationRs,paidCompensationRs,pfmsTxnId,possessionDate
+PARCEL-AP-5001,AP-GUN-0101-001,121/2,proj-nh48-expansion,Andhra Pradesh,Guntur,Tadikonda,1.73,NOTIFIED,Koteswara Rao S/o Satyanarayana,4525680,0,,
+PARCEL-AP-5002,AP-GUN-0102-001,122/3,proj-nh48-expansion,Andhra Pradesh,Guntur,Tadikonda,1.96,AWARDED,Venkateswara Rao S/o Ramaiah,5127360,0,,
+PARCEL-AP-5003,AP-GUN-0103-001,123/1,proj-nh48-expansion,Andhra Pradesh,Guntur,Tadikonda,2.19,COMPENSATION_PENDING,Srinivasa Reddy S/o Anji Reddy,5729040,0,,
+PARCEL-AP-5004,AP-GUN-0104-001,124/2,proj-nh48-expansion,Andhra Pradesh,Guntur,Tadikonda,2.42,POSSESSION_PENDING,Lakshmi Devi W/o Koteswara Rao,6330720,6330720,,
+PARCEL-AP-5005,AP-GUN-0105-001,125/3,proj-nh48-expansion,Andhra Pradesh,Guntur,Tadikonda,2.65,ACQUIRED,Subba Rao S/o Sambasiva Rao,6932400,6932400,PFMS-2024-AP-800005,2024-10-02
+PARCEL-AP-5006,AP-GUN-0106-001,126/1,proj-nh48-expansion,Andhra Pradesh,Guntur,Tadikonda,2.88,NOTIFIED,Narasimha Murthy S/o Raghavaiah,7534080,0,,
+PARCEL-AP-5007,AP-GUN-0107-001,127/2,proj-nh48-expansion,Andhra Pradesh,Guntur,Tadikonda,3.11,AWARDED,Anjamma W/o Venkataramaiah,8135760,0,,
+PARCEL-AP-5008,AP-GUN-0108-001,128/3,proj-nh48-expansion,Andhra Pradesh,Guntur,Tadikonda,3.34,COMPENSATION_PENDING,Babu Rao S/o Govindaiah,8737440,0,,
+PARCEL-AP-5009,AP-GUN-0109-001,129/1,proj-nh48-expansion,Andhra Pradesh,Guntur,Tadikonda,3.57,POSSESSION_PENDING,Jagan Mohan Rao S/o Narayana,9339120,9339120,,
+PARCEL-AP-5010,AP-GUN-0110-001,130/2,proj-nh48-expansion,Andhra Pradesh,Guntur,Tadikonda,3.8,ACQUIRED,Satyavathi Devi W/o Narasa Reddy,9940800,9940800,PFMS-2024-AP-800010,2024-10-02
+PARCEL-AP-5011,AP-GUN-0111-001,131/3,proj-nh48-expansion,Andhra Pradesh,Guntur,Tadikonda,4.03,NOTIFIED,Koteswara Rao S/o Satyanarayana,10542480,0,,
+PARCEL-AP-5012,AP-GUN-0112-001,132/1,proj-nh48-expansion,Andhra Pradesh,Guntur,Tadikonda,4.26,AWARDED,Venkateswara Rao S/o Ramaiah,11144160,0,,
+PARCEL-AP-5013,AP-GUN-0113-001,133/2,proj-nh48-expansion,Andhra Pradesh,Guntur,Tadikonda,1.69,COMPENSATION_PENDING,Srinivasa Reddy S/o Anji Reddy,4421040,0,,
+PARCEL-AP-5014,AP-GUN-0114-001,134/3,proj-nh48-expansion,Andhra Pradesh,Guntur,Tadikonda,1.92,POSSESSION_PENDING,Lakshmi Devi W/o Koteswara Rao,5022720,5022720,,
+PARCEL-AP-5015,AP-GUN-0115-001,135/1,proj-nh48-expansion,Andhra Pradesh,Guntur,Tadikonda,2.15,ACQUIRED,Subba Rao S/o Sambasiva Rao,5624400,5624400,PFMS-2024-AP-800015,2024-10-02
+PARCEL-AP-5016,AP-GUN-0116-001,136/2,proj-nh48-expansion,Andhra Pradesh,Guntur,Tadikonda,2.38,NOTIFIED,Narasimha Murthy S/o Raghavaiah,6226080,0,,
+PARCEL-AP-5017,AP-GUN-0117-001,137/3,proj-nh48-expansion,Andhra Pradesh,Guntur,Tadikonda,2.61,AWARDED,Anjamma W/o Venkataramaiah,6827760,0,,
+PARCEL-AP-5018,AP-GUN-0118-001,138/1,proj-nh48-expansion,Andhra Pradesh,Guntur,Tadikonda,2.84,COMPENSATION_PENDING,Babu Rao S/o Govindaiah,7429440,0,,
+PARCEL-AP-5019,AP-GUN-0119-001,139/2,proj-nh48-expansion,Andhra Pradesh,Guntur,Tadikonda,3.07,POSSESSION_PENDING,Jagan Mohan Rao S/o Narayana,8031120,8031120,,
+PARCEL-AP-5020,AP-GUN-0120-001,140/3,proj-nh48-expansion,Andhra Pradesh,Guntur,Tadikonda,3.3,ACQUIRED,Satyavathi Devi W/o Narasa Reddy,8632800,8632800,PFMS-2024-AP-800020,2024-10-02
+PARCEL-KA-5021,KA-TUM-0121-001,141/1,proj-solar-pavagada-kurnool,Karnataka,Tumakuru,Pavagada Sector-4,3.53,NOTIFIED,Shivanna Gowda S/o Ningappa,9234480,0,,
+PARCEL-KA-5022,KA-TUM-0122-001,142/2,proj-solar-pavagada-kurnool,Karnataka,Tumakuru,Pavagada Sector-4,3.76,AWARDED,Basavaraju S/o Channabasappa,9836160,0,,
+PARCEL-KA-5023,KA-TUM-0123-001,143/3,proj-solar-pavagada-kurnool,Karnataka,Tumakuru,Pavagada Sector-4,3.99,COMPENSATION_PENDING,Renukamma W/o Veerabhadrappa,10437840,0,,
+PARCEL-KA-5024,KA-TUM-0124-001,144/1,proj-solar-pavagada-kurnool,Karnataka,Tumakuru,Pavagada Sector-4,4.22,POSSESSION_PENDING,Manjunatha Hegde S/o Ramachandra,11039520,11039520,,
+PARCEL-KA-5025,KA-TUM-0125-001,145/2,proj-solar-pavagada-kurnool,Karnataka,Tumakuru,Pavagada Sector-4,1.65,ACQUIRED,Kumara Swamy S/o Mallikarjuna,4316400,4316400,PFMS-2024-KA-800025,2024-10-02
+PARCEL-KA-5026,KA-TUM-0126-001,146/3,proj-solar-pavagada-kurnool,Karnataka,Tumakuru,Pavagada Sector-4,1.88,NOTIFIED,Girijamma W/o Thimmegowda,4918080,0,,
+PARCEL-KA-5027,KA-TUM-0127-001,147/1,proj-solar-pavagada-kurnool,Karnataka,Tumakuru,Pavagada Sector-4,2.11,AWARDED,Chandrashekhar S/o Revanna,5519760,0,,
+PARCEL-KA-5028,KA-TUM-0128-001,148/2,proj-solar-pavagada-kurnool,Karnataka,Tumakuru,Pavagada Sector-4,2.34,COMPENSATION_PENDING,Lakshminarayana S/o Venkataswamy,6121440,0,,
+PARCEL-KA-5029,KA-TUM-0129-001,149/3,proj-solar-pavagada-kurnool,Karnataka,Tumakuru,Pavagada Sector-4,2.57,POSSESSION_PENDING,Shantha Kumari W/o Shankarappa,6723120,6723120,,
+PARCEL-KA-5030,KA-TUM-0130-001,150/1,proj-solar-pavagada-kurnool,Karnataka,Tumakuru,Pavagada Sector-4,2.8,ACQUIRED,Nagendrappa S/o Kenchappa,7324800,7324800,PFMS-2024-KA-800030,2024-10-02
+PARCEL-KA-5031,KA-TUM-0131-001,151/2,proj-solar-pavagada-kurnool,Karnataka,Tumakuru,Pavagada Sector-4,3.03,NOTIFIED,Shivanna Gowda S/o Ningappa,7926480,0,,
+PARCEL-KA-5032,KA-TUM-0132-001,152/3,proj-solar-pavagada-kurnool,Karnataka,Tumakuru,Pavagada Sector-4,3.26,AWARDED,Basavaraju S/o Channabasappa,8528160,0,,
+PARCEL-KA-5033,KA-TUM-0133-001,153/1,proj-solar-pavagada-kurnool,Karnataka,Tumakuru,Pavagada Sector-4,3.49,COMPENSATION_PENDING,Renukamma W/o Veerabhadrappa,9129840,0,,
+PARCEL-KA-5034,KA-TUM-0134-001,154/2,proj-solar-pavagada-kurnool,Karnataka,Tumakuru,Pavagada Sector-4,3.72,POSSESSION_PENDING,Manjunatha Hegde S/o Ramachandra,9731520,9731520,,
+PARCEL-KA-5035,KA-TUM-0135-001,155/3,proj-solar-pavagada-kurnool,Karnataka,Tumakuru,Pavagada Sector-4,3.95,ACQUIRED,Kumara Swamy S/o Mallikarjuna,10333200,10333200,PFMS-2024-KA-800035,2024-10-02
+PARCEL-KA-5036,KA-TUM-0136-001,156/1,proj-solar-pavagada-kurnool,Karnataka,Tumakuru,Pavagada Sector-4,4.18,NOTIFIED,Girijamma W/o Thimmegowda,10934880,0,,
+PARCEL-KA-5037,KA-TUM-0137-001,157/2,proj-solar-pavagada-kurnool,Karnataka,Tumakuru,Pavagada Sector-4,1.61,AWARDED,Chandrashekhar S/o Revanna,4211760,0,,
+PARCEL-KA-5038,KA-TUM-0138-001,158/3,proj-solar-pavagada-kurnool,Karnataka,Tumakuru,Pavagada Sector-4,1.84,COMPENSATION_PENDING,Lakshminarayana S/o Venkataswamy,4813440,0,,
+PARCEL-KA-5039,KA-TUM-0139-001,159/1,proj-solar-pavagada-kurnool,Karnataka,Tumakuru,Pavagada Sector-4,2.07,POSSESSION_PENDING,Shantha Kumari W/o Shankarappa,5415120,5415120,,
+PARCEL-KA-5040,KA-TUM-0140-001,160/2,proj-solar-pavagada-kurnool,Karnataka,Tumakuru,Pavagada Sector-4,2.3,ACQUIRED,Nagendrappa S/o Kenchappa,6016800,6016800,PFMS-2024-KA-800040,2024-10-02

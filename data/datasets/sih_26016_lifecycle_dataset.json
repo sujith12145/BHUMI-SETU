@@ -1,0 +1,3222 @@
+{
+  "metadata": {
+    "title": "SIH 26016 - National Land Acquisition Lifecycle Platform Dataset",
+    "description": "Complete lifecycle dataset covering proposal, notification, award, compensation disbursement, displaced families R&R tracking, and possession handover for 2 project types across 3 states.",
+    "version": "1.0.0",
+    "statutoryFramework": "Right to Fair Compensation and Transparency in Land Acquisition, Rehabilitation and Resettlement Act, 2013 (RFCTLARR Act 2013)"
+  },
+  "projects": [
+    {
+      "id": "proj-nh48-expansion",
+      "code": "NHAI-HQ-2024-NH48",
+      "name": "NH-48 6-Lane Access-Controlled Expressway Corridor Expansion",
+      "type": "Highways",
+      "sector": "Ministry of Road Transport & Highways (MoRTH)",
+      "states": [
+        "Andhra Pradesh",
+        "Karnataka"
+      ],
+      "districts": [
+        "Guntur",
+        "Tumakuru"
+      ],
+      "agency": "National Highways Authority of India (NHAI)",
+      "progressPct": 68,
+      "landAcquiredPct": 74.5,
+      "compPaidPct": 78.2,
+      "rrPct": 82,
+      "possessionPct": 71,
+      "totalBudgetCr": 4850,
+      "disbursedCr": 3792.7,
+      "totalAcres": 420.5,
+      "acquiredAcres": 313.3,
+      "totalParcelsCount": 180,
+      "acquiredParcelsCount": 134,
+      "disputedParcelsCount": 14,
+      "affectedFamiliesCount": 320,
+      "currentStage": "07 Statutory Compensation Disbursement & R&R Handover",
+      "startDate": "2023-08-15",
+      "targetDate": "2026-12-31"
+    },
+    {
+      "id": "proj-solar-pavagada-kurnool",
+      "code": "MNRE-SEC-2024-SOLAR1000",
+      "name": "Pavagada & Kurnool 1,000 MW Ultra Mega Solar Renewable Energy Park",
+      "type": "Solar/Energy",
+      "sector": "Ministry of New & Renewable Energy (MNRE)",
+      "states": [
+        "Karnataka",
+        "Andhra Pradesh"
+      ],
+      "districts": [
+        "Tumakuru",
+        "Kurnool"
+      ],
+      "agency": "Solar Energy Corporation of India (SECI) / KREDL",
+      "progressPct": 84,
+      "landAcquiredPct": 89,
+      "compPaidPct": 91.5,
+      "rrPct": 94,
+      "possessionPct": 87.5,
+      "totalBudgetCr": 3600,
+      "disbursedCr": 3294,
+      "totalAcres": 1250,
+      "acquiredAcres": 1112.5,
+      "totalParcelsCount": 240,
+      "acquiredParcelsCount": 214,
+      "disputedParcelsCount": 8,
+      "affectedFamiliesCount": 450,
+      "currentStage": "08 Physical Demarcation & SPPD Possession Enclave",
+      "startDate": "2022-04-10",
+      "targetDate": "2025-11-30"
+    }
+  ],
+  "statutory_notifications": [
+    {
+      "id": "NOTIF-NH48-SEC11",
+      "projectId": "proj-nh48-expansion",
+      "section": "Section 11(1) RFCTLARR Act 2013",
+      "title": "Preliminary Notification for Acquisition of Land for NH-48 6-Lane Expressway",
+      "gazetteRef": "Gazette of India Extraordinary Part II Sec 3(ii) No. 1842",
+      "issueDate": "2023-11-10",
+      "statutoryValidityMonths": 12,
+      "villagesCovered": [
+        "Tadikonda",
+        "Mangalagiri Rural",
+        "Thullur",
+        "Pavagada North"
+      ],
+      "totalNotifiedAcres": 420.5,
+      "competentAuthority": "Competent Authority for Land Acquisition (CALA) & Joint Collector Guntur",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "NOTIF-NH48-SEC19",
+      "projectId": "proj-nh48-expansion",
+      "section": "Section 19(1) RFCTLARR Act 2013",
+      "title": "Declaration of Acquisition of Land along NH-48 Corridor for Public Purpose",
+      "gazetteRef": "Gazette of India Extraordinary Part II Sec 3(ii) No. 2401",
+      "issueDate": "2024-06-25",
+      "statutoryValidityMonths": 12,
+      "villagesCovered": [
+        "Tadikonda",
+        "Mangalagiri Rural",
+        "Thullur",
+        "Pavagada North"
+      ],
+      "totalNotifiedAcres": 420.5,
+      "competentAuthority": "Ministry of Road Transport & Highways, Government of India",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "NOTIF-SOLAR-SEC11",
+      "projectId": "proj-solar-pavagada-kurnool",
+      "section": "Section 11(1) RFCTLARR Act 2013",
+      "title": "Preliminary Notification for 1,000 MW Solar Energy Park Enclave",
+      "gazetteRef": "State Gazette Notification No. SECI-KREDL-SLR-981",
+      "issueDate": "2022-06-18",
+      "statutoryValidityMonths": 12,
+      "villagesCovered": [
+        "Kyathaganacharlu",
+        "Balasamudra",
+        "Orvakal Sector-3"
+      ],
+      "totalNotifiedAcres": 1250,
+      "competentAuthority": "Special Land Acquisition Officer (Solar), Tumakuru & Kurnool",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "NOTIF-SOLAR-SEC19",
+      "projectId": "proj-solar-pavagada-kurnool",
+      "section": "Section 19(1) RFCTLARR Act 2013",
+      "title": "Final Declaration for Renewable Energy Zone Acquisition",
+      "gazetteRef": "State Gazette Notification No. SECI-KREDL-SLR-1140",
+      "issueDate": "2023-01-14",
+      "statutoryValidityMonths": 12,
+      "villagesCovered": [
+        "Kyathaganacharlu",
+        "Balasamudra",
+        "Orvakal Sector-3"
+      ],
+      "totalNotifiedAcres": 1250,
+      "competentAuthority": "State Energy & Revenue Department",
+      "status": "COMPLETED"
+    }
+  ],
+  "awards": [
+    {
+      "id": "AWD-NH48-GNT-01",
+      "projectId": "proj-nh48-expansion",
+      "awardNumber": "CALA/GNT/NH48/AWARD/2024/01",
+      "awardDate": "2024-09-05",
+      "section": "Section 23 & 30 RFCTLARR Act 2013",
+      "competentOfficer": "Special Land Acquisition Officer & Revenue Divisional Officer, Guntur",
+      "parcelsCoveredCount": 42,
+      "baseLandMarketValueRs": 485000000,
+      "solatium100PctRs": 485000000,
+      "additionalStatutoryInterest12PctRs": 58200000,
+      "structureAndAssetValueRs": 42000000,
+      "totalCompensationAwardedRs": 1070200000,
+      "status": "SANCTIONED_AND_DISBURSING"
+    },
+    {
+      "id": "AWD-SOLAR-TUM-01",
+      "projectId": "proj-solar-pavagada-kurnool",
+      "awardNumber": "SLAO/TUM/SOLAR/AWARD/2023/04",
+      "awardDate": "2023-08-20",
+      "section": "Section 23 & 30 RFCTLARR Act 2013",
+      "competentOfficer": "Special Deputy Commissioner (Land Acquisition), Tumakuru",
+      "parcelsCoveredCount": 110,
+      "baseLandMarketValueRs": 620000000,
+      "solatium100PctRs": 620000000,
+      "additionalStatutoryInterest12PctRs": 74400000,
+      "structureAndAssetValueRs": 18000000,
+      "totalCompensationAwardedRs": 1332400000,
+      "status": "FULLY_DISBURSED"
+    }
+  ],
+  "rr_displaced_families": [
+    {
+      "id": "RRF-1001",
+      "projectId": "proj-nh48-expansion",
+      "projectName": "NH-48 6-Lane Access-Controlled Expressway Corridor Expansion",
+      "headOfFamily": "Koteswara Rao S/o Satyanarayana",
+      "familyMembersCount": 4,
+      "vulnerableCategory": "General Agricultural Family",
+      "displacedStatus": "ECONOMICALLY_DISPLACED",
+      "entitlements": {
+        "housingOption": "CONSTRUCTED_HOUSE_IN_COLONY",
+        "housingStatus": "UNDER_CONSTRUCTION",
+        "resettlementColonyName": "Navuluru Model Resettlement Colony Phase-1, Guntur",
+        "allotmentPlotNumber": "PLOT-SEC2-21",
+        "subsistenceAllowanceRs": 36000,
+        "subsistenceDisbursed": true,
+        "resettlementGrantRs": 50000,
+        "resettlementDisbursed": true,
+        "cattleShedGrantRs": 0,
+        "livelihoodSupportOption": "SOLAR_SKILL_TRAINING_JOB",
+        "livelihoodStatus": "SANCTIONED_IN_TRAINING"
+      },
+      "totalRREntitlementValueRs": 665000,
+      "grievancesCount": 0,
+      "overallRRPct": 55,
+      "auditVerificationHash": "0xSHA256-1b89c3f91d8e7a6b2c4"
+    },
+    {
+      "id": "RRF-1002",
+      "projectId": "proj-nh48-expansion",
+      "projectName": "NH-48 6-Lane Access-Controlled Expressway Corridor Expansion",
+      "headOfFamily": "Venkateswara Rao S/o Ramaiah",
+      "familyMembersCount": 5,
+      "vulnerableCategory": "General Agricultural Family",
+      "displacedStatus": "PHYSICALLY_DISPLACED",
+      "entitlements": {
+        "housingOption": "CONSTRUCTED_HOUSE_IN_COLONY",
+        "housingStatus": "ALLOTTED",
+        "resettlementColonyName": "Tadikonda Highway Rehabilitation Enclave, Guntur",
+        "allotmentPlotNumber": "PLOT-SEC3-22",
+        "subsistenceAllowanceRs": 36000,
+        "subsistenceDisbursed": true,
+        "resettlementGrantRs": 50000,
+        "resettlementDisbursed": true,
+        "cattleShedGrantRs": 0,
+        "livelihoodSupportOption": "ONE_TIME_LIVELIHOOD_GRANT",
+        "livelihoodStatus": "SANCTIONED_IN_TRAINING"
+      },
+      "totalRREntitlementValueRs": 680000,
+      "grievancesCount": 0,
+      "overallRRPct": 85,
+      "auditVerificationHash": "0xSHA256-2b89c3f91d8e7a6b2c4"
+    },
+    {
+      "id": "RRF-1003",
+      "projectId": "proj-nh48-expansion",
+      "projectName": "NH-48 6-Lane Access-Controlled Expressway Corridor Expansion",
+      "headOfFamily": "Srinivasa Reddy S/o Anji Reddy",
+      "familyMembersCount": 6,
+      "vulnerableCategory": "General Agricultural Family",
+      "displacedStatus": "ECONOMICALLY_DISPLACED",
+      "entitlements": {
+        "housingOption": "CONSTRUCTED_HOUSE_IN_COLONY",
+        "housingStatus": "UNDER_CONSTRUCTION",
+        "resettlementColonyName": "Navuluru Model Resettlement Colony Phase-1, Guntur",
+        "allotmentPlotNumber": "PLOT-SEC4-23",
+        "subsistenceAllowanceRs": 36000,
+        "subsistenceDisbursed": true,
+        "resettlementGrantRs": 50000,
+        "resettlementDisbursed": true,
+        "cattleShedGrantRs": 25000,
+        "livelihoodSupportOption": "SOLAR_SKILL_TRAINING_JOB",
+        "livelihoodStatus": "DISBURSED_AND_VERIFIED"
+      },
+      "totalRREntitlementValueRs": 695000,
+      "grievancesCount": 0,
+      "overallRRPct": 100,
+      "auditVerificationHash": "0xSHA256-3b89c3f91d8e7a6b2c4"
+    },
+    {
+      "id": "RRF-1004",
+      "projectId": "proj-nh48-expansion",
+      "projectName": "NH-48 6-Lane Access-Controlled Expressway Corridor Expansion",
+      "headOfFamily": "Lakshmi Devi W/o Koteswara Rao",
+      "familyMembersCount": 7,
+      "vulnerableCategory": "Small / Marginal Farmer",
+      "displacedStatus": "PHYSICALLY_DISPLACED",
+      "entitlements": {
+        "housingOption": "CONSTRUCTED_HOUSE_IN_COLONY",
+        "housingStatus": "ALLOTTED",
+        "resettlementColonyName": "Tadikonda Highway Rehabilitation Enclave, Guntur",
+        "allotmentPlotNumber": "PLOT-SEC1-24",
+        "subsistenceAllowanceRs": 36000,
+        "subsistenceDisbursed": true,
+        "resettlementGrantRs": 50000,
+        "resettlementDisbursed": true,
+        "cattleShedGrantRs": 0,
+        "livelihoodSupportOption": "ONE_TIME_LIVELIHOOD_GRANT",
+        "livelihoodStatus": "SANCTIONED_IN_TRAINING"
+      },
+      "totalRREntitlementValueRs": 710000,
+      "grievancesCount": 0,
+      "overallRRPct": 85,
+      "auditVerificationHash": "0xSHA256-4b89c3f91d8e7a6b2c4"
+    },
+    {
+      "id": "RRF-1005",
+      "projectId": "proj-nh48-expansion",
+      "projectName": "NH-48 6-Lane Access-Controlled Expressway Corridor Expansion",
+      "headOfFamily": "Subba Rao S/o Sambasiva Rao",
+      "familyMembersCount": 3,
+      "vulnerableCategory": "General Agricultural Family",
+      "displacedStatus": "ECONOMICALLY_DISPLACED",
+      "entitlements": {
+        "housingOption": "CONSTRUCTED_HOUSE_IN_COLONY",
+        "housingStatus": "UNDER_CONSTRUCTION",
+        "resettlementColonyName": "Navuluru Model Resettlement Colony Phase-1, Guntur",
+        "allotmentPlotNumber": "PLOT-SEC2-25",
+        "subsistenceAllowanceRs": 36000,
+        "subsistenceDisbursed": true,
+        "resettlementGrantRs": 50000,
+        "resettlementDisbursed": true,
+        "cattleShedGrantRs": 0,
+        "livelihoodSupportOption": "SOLAR_SKILL_TRAINING_JOB",
+        "livelihoodStatus": "SANCTIONED_IN_TRAINING"
+      },
+      "totalRREntitlementValueRs": 725000,
+      "grievancesCount": 0,
+      "overallRRPct": 55,
+      "auditVerificationHash": "0xSHA256-5b89c3f91d8e7a6b2c4"
+    },
+    {
+      "id": "RRF-1006",
+      "projectId": "proj-nh48-expansion",
+      "projectName": "NH-48 6-Lane Access-Controlled Expressway Corridor Expansion",
+      "headOfFamily": "Narasimha Murthy S/o Raghavaiah",
+      "familyMembersCount": 4,
+      "vulnerableCategory": "General Agricultural Family",
+      "displacedStatus": "PHYSICALLY_DISPLACED",
+      "entitlements": {
+        "housingOption": "CONSTRUCTED_HOUSE_IN_COLONY",
+        "housingStatus": "ALLOTTED",
+        "resettlementColonyName": "Tadikonda Highway Rehabilitation Enclave, Guntur",
+        "allotmentPlotNumber": "PLOT-SEC3-26",
+        "subsistenceAllowanceRs": 36000,
+        "subsistenceDisbursed": true,
+        "resettlementGrantRs": 50000,
+        "resettlementDisbursed": true,
+        "cattleShedGrantRs": 25000,
+        "livelihoodSupportOption": "ONE_TIME_LIVELIHOOD_GRANT",
+        "livelihoodStatus": "DISBURSED_AND_VERIFIED"
+      },
+      "totalRREntitlementValueRs": 740000,
+      "grievancesCount": 0,
+      "overallRRPct": 100,
+      "auditVerificationHash": "0xSHA256-6b89c3f91d8e7a6b2c4"
+    },
+    {
+      "id": "RRF-1007",
+      "projectId": "proj-nh48-expansion",
+      "projectName": "NH-48 6-Lane Access-Controlled Expressway Corridor Expansion",
+      "headOfFamily": "Anjamma W/o Venkataramaiah",
+      "familyMembersCount": 5,
+      "vulnerableCategory": "Scheduled Caste / Tribal",
+      "displacedStatus": "ECONOMICALLY_DISPLACED",
+      "entitlements": {
+        "housingOption": "CONSTRUCTED_HOUSE_IN_COLONY",
+        "housingStatus": "UNDER_CONSTRUCTION",
+        "resettlementColonyName": "Navuluru Model Resettlement Colony Phase-1, Guntur",
+        "allotmentPlotNumber": "PLOT-SEC4-27",
+        "subsistenceAllowanceRs": 36000,
+        "subsistenceDisbursed": true,
+        "resettlementGrantRs": 50000,
+        "resettlementDisbursed": true,
+        "cattleShedGrantRs": 0,
+        "livelihoodSupportOption": "SOLAR_SKILL_TRAINING_JOB",
+        "livelihoodStatus": "SANCTIONED_IN_TRAINING"
+      },
+      "totalRREntitlementValueRs": 755000,
+      "grievancesCount": 0,
+      "overallRRPct": 55,
+      "auditVerificationHash": "0xSHA256-7b89c3f91d8e7a6b2c4"
+    },
+    {
+      "id": "RRF-1008",
+      "projectId": "proj-nh48-expansion",
+      "projectName": "NH-48 6-Lane Access-Controlled Expressway Corridor Expansion",
+      "headOfFamily": "Babu Rao S/o Govindaiah",
+      "familyMembersCount": 6,
+      "vulnerableCategory": "Small / Marginal Farmer",
+      "displacedStatus": "PHYSICALLY_DISPLACED",
+      "entitlements": {
+        "housingOption": "CONSTRUCTED_HOUSE_IN_COLONY",
+        "housingStatus": "ALLOTTED",
+        "resettlementColonyName": "Tadikonda Highway Rehabilitation Enclave, Guntur",
+        "allotmentPlotNumber": "PLOT-SEC1-28",
+        "subsistenceAllowanceRs": 36000,
+        "subsistenceDisbursed": true,
+        "resettlementGrantRs": 50000,
+        "resettlementDisbursed": true,
+        "cattleShedGrantRs": 0,
+        "livelihoodSupportOption": "ONE_TIME_LIVELIHOOD_GRANT",
+        "livelihoodStatus": "SANCTIONED_IN_TRAINING"
+      },
+      "totalRREntitlementValueRs": 770000,
+      "grievancesCount": 1,
+      "overallRRPct": 85,
+      "auditVerificationHash": "0xSHA256-8b89c3f91d8e7a6b2c4"
+    },
+    {
+      "id": "RRF-1009",
+      "projectId": "proj-nh48-expansion",
+      "projectName": "NH-48 6-Lane Access-Controlled Expressway Corridor Expansion",
+      "headOfFamily": "Jagan Mohan Rao S/o Narayana",
+      "familyMembersCount": 7,
+      "vulnerableCategory": "General Agricultural Family",
+      "displacedStatus": "ECONOMICALLY_DISPLACED",
+      "entitlements": {
+        "housingOption": "CONSTRUCTED_HOUSE_IN_COLONY",
+        "housingStatus": "UNDER_CONSTRUCTION",
+        "resettlementColonyName": "Navuluru Model Resettlement Colony Phase-1, Guntur",
+        "allotmentPlotNumber": "PLOT-SEC2-29",
+        "subsistenceAllowanceRs": 36000,
+        "subsistenceDisbursed": true,
+        "resettlementGrantRs": 50000,
+        "resettlementDisbursed": true,
+        "cattleShedGrantRs": 25000,
+        "livelihoodSupportOption": "SOLAR_SKILL_TRAINING_JOB",
+        "livelihoodStatus": "DISBURSED_AND_VERIFIED"
+      },
+      "totalRREntitlementValueRs": 785000,
+      "grievancesCount": 0,
+      "overallRRPct": 100,
+      "auditVerificationHash": "0xSHA256-9b89c3f91d8e7a6b2c4"
+    },
+    {
+      "id": "RRF-1010",
+      "projectId": "proj-nh48-expansion",
+      "projectName": "NH-48 6-Lane Access-Controlled Expressway Corridor Expansion",
+      "headOfFamily": "Satyavathi Devi W/o Narasa Reddy",
+      "familyMembersCount": 3,
+      "vulnerableCategory": "General Agricultural Family",
+      "displacedStatus": "PHYSICALLY_DISPLACED",
+      "entitlements": {
+        "housingOption": "CONSTRUCTED_HOUSE_IN_COLONY",
+        "housingStatus": "ALLOTTED",
+        "resettlementColonyName": "Tadikonda Highway Rehabilitation Enclave, Guntur",
+        "allotmentPlotNumber": "PLOT-SEC3-30",
+        "subsistenceAllowanceRs": 36000,
+        "subsistenceDisbursed": true,
+        "resettlementGrantRs": 50000,
+        "resettlementDisbursed": true,
+        "cattleShedGrantRs": 0,
+        "livelihoodSupportOption": "ONE_TIME_LIVELIHOOD_GRANT",
+        "livelihoodStatus": "SANCTIONED_IN_TRAINING"
+      },
+      "totalRREntitlementValueRs": 800000,
+      "grievancesCount": 0,
+      "overallRRPct": 85,
+      "auditVerificationHash": "0xSHA256-10b89c3f91d8e7a6b2c4"
+    },
+    {
+      "id": "RRF-1011",
+      "projectId": "proj-nh48-expansion",
+      "projectName": "NH-48 6-Lane Access-Controlled Expressway Corridor Expansion",
+      "headOfFamily": "Koteswara Rao S/o Satyanarayana",
+      "familyMembersCount": 4,
+      "vulnerableCategory": "General Agricultural Family",
+      "displacedStatus": "ECONOMICALLY_DISPLACED",
+      "entitlements": {
+        "housingOption": "CONSTRUCTED_HOUSE_IN_COLONY",
+        "housingStatus": "UNDER_CONSTRUCTION",
+        "resettlementColonyName": "Navuluru Model Resettlement Colony Phase-1, Guntur",
+        "allotmentPlotNumber": "PLOT-SEC4-31",
+        "subsistenceAllowanceRs": 36000,
+        "subsistenceDisbursed": true,
+        "resettlementGrantRs": 50000,
+        "resettlementDisbursed": true,
+        "cattleShedGrantRs": 0,
+        "livelihoodSupportOption": "SOLAR_SKILL_TRAINING_JOB",
+        "livelihoodStatus": "SANCTIONED_IN_TRAINING"
+      },
+      "totalRREntitlementValueRs": 815000,
+      "grievancesCount": 0,
+      "overallRRPct": 55,
+      "auditVerificationHash": "0xSHA256-11b89c3f91d8e7a6b2c4"
+    },
+    {
+      "id": "RRF-1012",
+      "projectId": "proj-nh48-expansion",
+      "projectName": "NH-48 6-Lane Access-Controlled Expressway Corridor Expansion",
+      "headOfFamily": "Venkateswara Rao S/o Ramaiah",
+      "familyMembersCount": 5,
+      "vulnerableCategory": "Small / Marginal Farmer",
+      "displacedStatus": "PHYSICALLY_DISPLACED",
+      "entitlements": {
+        "housingOption": "CONSTRUCTED_HOUSE_IN_COLONY",
+        "housingStatus": "ALLOTTED",
+        "resettlementColonyName": "Tadikonda Highway Rehabilitation Enclave, Guntur",
+        "allotmentPlotNumber": "PLOT-SEC1-32",
+        "subsistenceAllowanceRs": 36000,
+        "subsistenceDisbursed": true,
+        "resettlementGrantRs": 50000,
+        "resettlementDisbursed": true,
+        "cattleShedGrantRs": 25000,
+        "livelihoodSupportOption": "ONE_TIME_LIVELIHOOD_GRANT",
+        "livelihoodStatus": "DISBURSED_AND_VERIFIED"
+      },
+      "totalRREntitlementValueRs": 830000,
+      "grievancesCount": 0,
+      "overallRRPct": 100,
+      "auditVerificationHash": "0xSHA256-12b89c3f91d8e7a6b2c4"
+    },
+    {
+      "id": "RRF-1013",
+      "projectId": "proj-nh48-expansion",
+      "projectName": "NH-48 6-Lane Access-Controlled Expressway Corridor Expansion",
+      "headOfFamily": "Srinivasa Reddy S/o Anji Reddy",
+      "familyMembersCount": 6,
+      "vulnerableCategory": "General Agricultural Family",
+      "displacedStatus": "ECONOMICALLY_DISPLACED",
+      "entitlements": {
+        "housingOption": "CONSTRUCTED_HOUSE_IN_COLONY",
+        "housingStatus": "UNDER_CONSTRUCTION",
+        "resettlementColonyName": "Navuluru Model Resettlement Colony Phase-1, Guntur",
+        "allotmentPlotNumber": "PLOT-SEC2-33",
+        "subsistenceAllowanceRs": 36000,
+        "subsistenceDisbursed": true,
+        "resettlementGrantRs": 50000,
+        "resettlementDisbursed": true,
+        "cattleShedGrantRs": 0,
+        "livelihoodSupportOption": "SOLAR_SKILL_TRAINING_JOB",
+        "livelihoodStatus": "SANCTIONED_IN_TRAINING"
+      },
+      "totalRREntitlementValueRs": 845000,
+      "grievancesCount": 0,
+      "overallRRPct": 55,
+      "auditVerificationHash": "0xSHA256-13b89c3f91d8e7a6b2c4"
+    },
+    {
+      "id": "RRF-1014",
+      "projectId": "proj-nh48-expansion",
+      "projectName": "NH-48 6-Lane Access-Controlled Expressway Corridor Expansion",
+      "headOfFamily": "Lakshmi Devi W/o Koteswara Rao",
+      "familyMembersCount": 7,
+      "vulnerableCategory": "Scheduled Caste / Tribal",
+      "displacedStatus": "PHYSICALLY_DISPLACED",
+      "entitlements": {
+        "housingOption": "CONSTRUCTED_HOUSE_IN_COLONY",
+        "housingStatus": "ALLOTTED",
+        "resettlementColonyName": "Tadikonda Highway Rehabilitation Enclave, Guntur",
+        "allotmentPlotNumber": "PLOT-SEC3-34",
+        "subsistenceAllowanceRs": 36000,
+        "subsistenceDisbursed": true,
+        "resettlementGrantRs": 50000,
+        "resettlementDisbursed": true,
+        "cattleShedGrantRs": 0,
+        "livelihoodSupportOption": "ONE_TIME_LIVELIHOOD_GRANT",
+        "livelihoodStatus": "SANCTIONED_IN_TRAINING"
+      },
+      "totalRREntitlementValueRs": 660000,
+      "grievancesCount": 0,
+      "overallRRPct": 85,
+      "auditVerificationHash": "0xSHA256-14b89c3f91d8e7a6b2c4"
+    },
+    {
+      "id": "RRF-1015",
+      "projectId": "proj-nh48-expansion",
+      "projectName": "NH-48 6-Lane Access-Controlled Expressway Corridor Expansion",
+      "headOfFamily": "Subba Rao S/o Sambasiva Rao",
+      "familyMembersCount": 3,
+      "vulnerableCategory": "General Agricultural Family",
+      "displacedStatus": "ECONOMICALLY_DISPLACED",
+      "entitlements": {
+        "housingOption": "CONSTRUCTED_HOUSE_IN_COLONY",
+        "housingStatus": "UNDER_CONSTRUCTION",
+        "resettlementColonyName": "Navuluru Model Resettlement Colony Phase-1, Guntur",
+        "allotmentPlotNumber": "PLOT-SEC4-35",
+        "subsistenceAllowanceRs": 36000,
+        "subsistenceDisbursed": true,
+        "resettlementGrantRs": 50000,
+        "resettlementDisbursed": true,
+        "cattleShedGrantRs": 25000,
+        "livelihoodSupportOption": "SOLAR_SKILL_TRAINING_JOB",
+        "livelihoodStatus": "DISBURSED_AND_VERIFIED"
+      },
+      "totalRREntitlementValueRs": 675000,
+      "grievancesCount": 0,
+      "overallRRPct": 100,
+      "auditVerificationHash": "0xSHA256-15b89c3f91d8e7a6b2c4"
+    },
+    {
+      "id": "RRF-1016",
+      "projectId": "proj-nh48-expansion",
+      "projectName": "NH-48 6-Lane Access-Controlled Expressway Corridor Expansion",
+      "headOfFamily": "Narasimha Murthy S/o Raghavaiah",
+      "familyMembersCount": 4,
+      "vulnerableCategory": "Small / Marginal Farmer",
+      "displacedStatus": "PHYSICALLY_DISPLACED",
+      "entitlements": {
+        "housingOption": "CONSTRUCTED_HOUSE_IN_COLONY",
+        "housingStatus": "ALLOTTED",
+        "resettlementColonyName": "Tadikonda Highway Rehabilitation Enclave, Guntur",
+        "allotmentPlotNumber": "PLOT-SEC1-36",
+        "subsistenceAllowanceRs": 36000,
+        "subsistenceDisbursed": true,
+        "resettlementGrantRs": 50000,
+        "resettlementDisbursed": true,
+        "cattleShedGrantRs": 0,
+        "livelihoodSupportOption": "ONE_TIME_LIVELIHOOD_GRANT",
+        "livelihoodStatus": "SANCTIONED_IN_TRAINING"
+      },
+      "totalRREntitlementValueRs": 690000,
+      "grievancesCount": 1,
+      "overallRRPct": 85,
+      "auditVerificationHash": "0xSHA256-16b89c3f91d8e7a6b2c4"
+    },
+    {
+      "id": "RRF-1017",
+      "projectId": "proj-nh48-expansion",
+      "projectName": "NH-48 6-Lane Access-Controlled Expressway Corridor Expansion",
+      "headOfFamily": "Anjamma W/o Venkataramaiah",
+      "familyMembersCount": 5,
+      "vulnerableCategory": "General Agricultural Family",
+      "displacedStatus": "ECONOMICALLY_DISPLACED",
+      "entitlements": {
+        "housingOption": "CONSTRUCTED_HOUSE_IN_COLONY",
+        "housingStatus": "UNDER_CONSTRUCTION",
+        "resettlementColonyName": "Navuluru Model Resettlement Colony Phase-1, Guntur",
+        "allotmentPlotNumber": "PLOT-SEC2-37",
+        "subsistenceAllowanceRs": 36000,
+        "subsistenceDisbursed": true,
+        "resettlementGrantRs": 50000,
+        "resettlementDisbursed": true,
+        "cattleShedGrantRs": 0,
+        "livelihoodSupportOption": "SOLAR_SKILL_TRAINING_JOB",
+        "livelihoodStatus": "SANCTIONED_IN_TRAINING"
+      },
+      "totalRREntitlementValueRs": 705000,
+      "grievancesCount": 0,
+      "overallRRPct": 55,
+      "auditVerificationHash": "0xSHA256-17b89c3f91d8e7a6b2c4"
+    },
+    {
+      "id": "RRF-1018",
+      "projectId": "proj-nh48-expansion",
+      "projectName": "NH-48 6-Lane Access-Controlled Expressway Corridor Expansion",
+      "headOfFamily": "Babu Rao S/o Govindaiah",
+      "familyMembersCount": 6,
+      "vulnerableCategory": "General Agricultural Family",
+      "displacedStatus": "PHYSICALLY_DISPLACED",
+      "entitlements": {
+        "housingOption": "CONSTRUCTED_HOUSE_IN_COLONY",
+        "housingStatus": "ALLOTTED",
+        "resettlementColonyName": "Tadikonda Highway Rehabilitation Enclave, Guntur",
+        "allotmentPlotNumber": "PLOT-SEC3-38",
+        "subsistenceAllowanceRs": 36000,
+        "subsistenceDisbursed": true,
+        "resettlementGrantRs": 50000,
+        "resettlementDisbursed": true,
+        "cattleShedGrantRs": 25000,
+        "livelihoodSupportOption": "ONE_TIME_LIVELIHOOD_GRANT",
+        "livelihoodStatus": "DISBURSED_AND_VERIFIED"
+      },
+      "totalRREntitlementValueRs": 720000,
+      "grievancesCount": 0,
+      "overallRRPct": 100,
+      "auditVerificationHash": "0xSHA256-18b89c3f91d8e7a6b2c4"
+    },
+    {
+      "id": "RRF-1019",
+      "projectId": "proj-nh48-expansion",
+      "projectName": "NH-48 6-Lane Access-Controlled Expressway Corridor Expansion",
+      "headOfFamily": "Jagan Mohan Rao S/o Narayana",
+      "familyMembersCount": 7,
+      "vulnerableCategory": "General Agricultural Family",
+      "displacedStatus": "ECONOMICALLY_DISPLACED",
+      "entitlements": {
+        "housingOption": "CONSTRUCTED_HOUSE_IN_COLONY",
+        "housingStatus": "UNDER_CONSTRUCTION",
+        "resettlementColonyName": "Navuluru Model Resettlement Colony Phase-1, Guntur",
+        "allotmentPlotNumber": "PLOT-SEC4-39",
+        "subsistenceAllowanceRs": 36000,
+        "subsistenceDisbursed": true,
+        "resettlementGrantRs": 50000,
+        "resettlementDisbursed": true,
+        "cattleShedGrantRs": 0,
+        "livelihoodSupportOption": "SOLAR_SKILL_TRAINING_JOB",
+        "livelihoodStatus": "SANCTIONED_IN_TRAINING"
+      },
+      "totalRREntitlementValueRs": 735000,
+      "grievancesCount": 0,
+      "overallRRPct": 55,
+      "auditVerificationHash": "0xSHA256-19b89c3f91d8e7a6b2c4"
+    },
+    {
+      "id": "RRF-1020",
+      "projectId": "proj-nh48-expansion",
+      "projectName": "NH-48 6-Lane Access-Controlled Expressway Corridor Expansion",
+      "headOfFamily": "Satyavathi Devi W/o Narasa Reddy",
+      "familyMembersCount": 3,
+      "vulnerableCategory": "Small / Marginal Farmer",
+      "displacedStatus": "PHYSICALLY_DISPLACED",
+      "entitlements": {
+        "housingOption": "CONSTRUCTED_HOUSE_IN_COLONY",
+        "housingStatus": "ALLOTTED",
+        "resettlementColonyName": "Tadikonda Highway Rehabilitation Enclave, Guntur",
+        "allotmentPlotNumber": "PLOT-SEC1-40",
+        "subsistenceAllowanceRs": 36000,
+        "subsistenceDisbursed": true,
+        "resettlementGrantRs": 50000,
+        "resettlementDisbursed": true,
+        "cattleShedGrantRs": 0,
+        "livelihoodSupportOption": "ONE_TIME_LIVELIHOOD_GRANT",
+        "livelihoodStatus": "SANCTIONED_IN_TRAINING"
+      },
+      "totalRREntitlementValueRs": 750000,
+      "grievancesCount": 0,
+      "overallRRPct": 85,
+      "auditVerificationHash": "0xSHA256-20b89c3f91d8e7a6b2c4"
+    },
+    {
+      "id": "RRF-1021",
+      "projectId": "proj-nh48-expansion",
+      "projectName": "NH-48 6-Lane Access-Controlled Expressway Corridor Expansion",
+      "headOfFamily": "Koteswara Rao S/o Satyanarayana",
+      "familyMembersCount": 4,
+      "vulnerableCategory": "Scheduled Caste / Tribal",
+      "displacedStatus": "ECONOMICALLY_DISPLACED",
+      "entitlements": {
+        "housingOption": "CONSTRUCTED_HOUSE_IN_COLONY",
+        "housingStatus": "UNDER_CONSTRUCTION",
+        "resettlementColonyName": "Navuluru Model Resettlement Colony Phase-1, Guntur",
+        "allotmentPlotNumber": "PLOT-SEC2-41",
+        "subsistenceAllowanceRs": 36000,
+        "subsistenceDisbursed": true,
+        "resettlementGrantRs": 50000,
+        "resettlementDisbursed": true,
+        "cattleShedGrantRs": 25000,
+        "livelihoodSupportOption": "SOLAR_SKILL_TRAINING_JOB",
+        "livelihoodStatus": "DISBURSED_AND_VERIFIED"
+      },
+      "totalRREntitlementValueRs": 765000,
+      "grievancesCount": 0,
+      "overallRRPct": 100,
+      "auditVerificationHash": "0xSHA256-21b89c3f91d8e7a6b2c4"
+    },
+    {
+      "id": "RRF-1022",
+      "projectId": "proj-nh48-expansion",
+      "projectName": "NH-48 6-Lane Access-Controlled Expressway Corridor Expansion",
+      "headOfFamily": "Venkateswara Rao S/o Ramaiah",
+      "familyMembersCount": 5,
+      "vulnerableCategory": "General Agricultural Family",
+      "displacedStatus": "PHYSICALLY_DISPLACED",
+      "entitlements": {
+        "housingOption": "CONSTRUCTED_HOUSE_IN_COLONY",
+        "housingStatus": "ALLOTTED",
+        "resettlementColonyName": "Tadikonda Highway Rehabilitation Enclave, Guntur",
+        "allotmentPlotNumber": "PLOT-SEC3-42",
+        "subsistenceAllowanceRs": 36000,
+        "subsistenceDisbursed": true,
+        "resettlementGrantRs": 50000,
+        "resettlementDisbursed": true,
+        "cattleShedGrantRs": 0,
+        "livelihoodSupportOption": "ONE_TIME_LIVELIHOOD_GRANT",
+        "livelihoodStatus": "SANCTIONED_IN_TRAINING"
+      },
+      "totalRREntitlementValueRs": 780000,
+      "grievancesCount": 0,
+      "overallRRPct": 85,
+      "auditVerificationHash": "0xSHA256-22b89c3f91d8e7a6b2c4"
+    },
+    {
+      "id": "RRF-1023",
+      "projectId": "proj-solar-pavagada-kurnool",
+      "projectName": "Pavagada & Kurnool 1,000 MW Ultra Mega Solar Renewable Energy Park",
+      "headOfFamily": "Renukamma W/o Veerabhadrappa",
+      "familyMembersCount": 6,
+      "vulnerableCategory": "General Agricultural Family",
+      "displacedStatus": "ECONOMICALLY_DISPLACED",
+      "entitlements": {
+        "housingOption": "CONSTRUCTED_HOUSE_IN_COLONY",
+        "housingStatus": "UNDER_CONSTRUCTION",
+        "resettlementColonyName": "Pavagada Green Solar Resettlement Layout, Tumakuru",
+        "allotmentPlotNumber": "PLOT-SEC4-43",
+        "subsistenceAllowanceRs": 36000,
+        "subsistenceDisbursed": true,
+        "resettlementGrantRs": 50000,
+        "resettlementDisbursed": true,
+        "cattleShedGrantRs": 0,
+        "livelihoodSupportOption": "SOLAR_SKILL_TRAINING_JOB",
+        "livelihoodStatus": "SANCTIONED_IN_TRAINING"
+      },
+      "totalRREntitlementValueRs": 795000,
+      "grievancesCount": 0,
+      "overallRRPct": 55,
+      "auditVerificationHash": "0xSHA256-23b89c3f91d8e7a6b2c4"
+    },
+    {
+      "id": "RRF-1024",
+      "projectId": "proj-solar-pavagada-kurnool",
+      "projectName": "Pavagada & Kurnool 1,000 MW Ultra Mega Solar Renewable Energy Park",
+      "headOfFamily": "Manjunatha Hegde S/o Ramachandra",
+      "familyMembersCount": 7,
+      "vulnerableCategory": "Small / Marginal Farmer",
+      "displacedStatus": "PHYSICALLY_DISPLACED",
+      "entitlements": {
+        "housingOption": "CONSTRUCTED_HOUSE_IN_COLONY",
+        "housingStatus": "ALLOTTED",
+        "resettlementColonyName": "Orvakal Renewable Livelihood Township, Kurnool",
+        "allotmentPlotNumber": "PLOT-SEC1-44",
+        "subsistenceAllowanceRs": 36000,
+        "subsistenceDisbursed": true,
+        "resettlementGrantRs": 50000,
+        "resettlementDisbursed": true,
+        "cattleShedGrantRs": 25000,
+        "livelihoodSupportOption": "ONE_TIME_LIVELIHOOD_GRANT",
+        "livelihoodStatus": "DISBURSED_AND_VERIFIED"
+      },
+      "totalRREntitlementValueRs": 810000,
+      "grievancesCount": 1,
+      "overallRRPct": 100,
+      "auditVerificationHash": "0xSHA256-24b89c3f91d8e7a6b2c4"
+    },
+    {
+      "id": "RRF-1025",
+      "projectId": "proj-solar-pavagada-kurnool",
+      "projectName": "Pavagada & Kurnool 1,000 MW Ultra Mega Solar Renewable Energy Park",
+      "headOfFamily": "Kumara Swamy S/o Mallikarjuna",
+      "familyMembersCount": 3,
+      "vulnerableCategory": "General Agricultural Family",
+      "displacedStatus": "ECONOMICALLY_DISPLACED",
+      "entitlements": {
+        "housingOption": "CONSTRUCTED_HOUSE_IN_COLONY",
+        "housingStatus": "UNDER_CONSTRUCTION",
+        "resettlementColonyName": "Pavagada Green Solar Resettlement Layout, Tumakuru",
+        "allotmentPlotNumber": "PLOT-SEC2-45",
+        "subsistenceAllowanceRs": 36000,
+        "subsistenceDisbursed": true,
+        "resettlementGrantRs": 50000,
+        "resettlementDisbursed": true,
+        "cattleShedGrantRs": 0,
+        "livelihoodSupportOption": "SOLAR_SKILL_TRAINING_JOB",
+        "livelihoodStatus": "SANCTIONED_IN_TRAINING"
+      },
+      "totalRREntitlementValueRs": 825000,
+      "grievancesCount": 0,
+      "overallRRPct": 55,
+      "auditVerificationHash": "0xSHA256-25b89c3f91d8e7a6b2c4"
+    },
+    {
+      "id": "RRF-1026",
+      "projectId": "proj-solar-pavagada-kurnool",
+      "projectName": "Pavagada & Kurnool 1,000 MW Ultra Mega Solar Renewable Energy Park",
+      "headOfFamily": "Girijamma W/o Thimmegowda",
+      "familyMembersCount": 4,
+      "vulnerableCategory": "General Agricultural Family",
+      "displacedStatus": "PHYSICALLY_DISPLACED",
+      "entitlements": {
+        "housingOption": "CONSTRUCTED_HOUSE_IN_COLONY",
+        "housingStatus": "ALLOTTED",
+        "resettlementColonyName": "Orvakal Renewable Livelihood Township, Kurnool",
+        "allotmentPlotNumber": "PLOT-SEC3-46",
+        "subsistenceAllowanceRs": 36000,
+        "subsistenceDisbursed": true,
+        "resettlementGrantRs": 50000,
+        "resettlementDisbursed": true,
+        "cattleShedGrantRs": 0,
+        "livelihoodSupportOption": "ONE_TIME_LIVELIHOOD_GRANT",
+        "livelihoodStatus": "SANCTIONED_IN_TRAINING"
+      },
+      "totalRREntitlementValueRs": 840000,
+      "grievancesCount": 0,
+      "overallRRPct": 85,
+      "auditVerificationHash": "0xSHA256-26b89c3f91d8e7a6b2c4"
+    },
+    {
+      "id": "RRF-1027",
+      "projectId": "proj-solar-pavagada-kurnool",
+      "projectName": "Pavagada & Kurnool 1,000 MW Ultra Mega Solar Renewable Energy Park",
+      "headOfFamily": "Chandrashekhar S/o Revanna",
+      "familyMembersCount": 5,
+      "vulnerableCategory": "General Agricultural Family",
+      "displacedStatus": "ECONOMICALLY_DISPLACED",
+      "entitlements": {
+        "housingOption": "CONSTRUCTED_HOUSE_IN_COLONY",
+        "housingStatus": "UNDER_CONSTRUCTION",
+        "resettlementColonyName": "Pavagada Green Solar Resettlement Layout, Tumakuru",
+        "allotmentPlotNumber": "PLOT-SEC4-47",
+        "subsistenceAllowanceRs": 36000,
+        "subsistenceDisbursed": true,
+        "resettlementGrantRs": 50000,
+        "resettlementDisbursed": true,
+        "cattleShedGrantRs": 25000,
+        "livelihoodSupportOption": "SOLAR_SKILL_TRAINING_JOB",
+        "livelihoodStatus": "DISBURSED_AND_VERIFIED"
+      },
+      "totalRREntitlementValueRs": 655000,
+      "grievancesCount": 0,
+      "overallRRPct": 100,
+      "auditVerificationHash": "0xSHA256-27b89c3f91d8e7a6b2c4"
+    },
+    {
+      "id": "RRF-1028",
+      "projectId": "proj-solar-pavagada-kurnool",
+      "projectName": "Pavagada & Kurnool 1,000 MW Ultra Mega Solar Renewable Energy Park",
+      "headOfFamily": "Lakshminarayana S/o Venkataswamy",
+      "familyMembersCount": 6,
+      "vulnerableCategory": "Small / Marginal Farmer",
+      "displacedStatus": "PHYSICALLY_DISPLACED",
+      "entitlements": {
+        "housingOption": "CONSTRUCTED_HOUSE_IN_COLONY",
+        "housingStatus": "ALLOTTED",
+        "resettlementColonyName": "Orvakal Renewable Livelihood Township, Kurnool",
+        "allotmentPlotNumber": "PLOT-SEC1-48",
+        "subsistenceAllowanceRs": 36000,
+        "subsistenceDisbursed": true,
+        "resettlementGrantRs": 50000,
+        "resettlementDisbursed": true,
+        "cattleShedGrantRs": 0,
+        "livelihoodSupportOption": "ONE_TIME_LIVELIHOOD_GRANT",
+        "livelihoodStatus": "SANCTIONED_IN_TRAINING"
+      },
+      "totalRREntitlementValueRs": 670000,
+      "grievancesCount": 0,
+      "overallRRPct": 85,
+      "auditVerificationHash": "0xSHA256-28b89c3f91d8e7a6b2c4"
+    },
+    {
+      "id": "RRF-1029",
+      "projectId": "proj-solar-pavagada-kurnool",
+      "projectName": "Pavagada & Kurnool 1,000 MW Ultra Mega Solar Renewable Energy Park",
+      "headOfFamily": "Shantha Kumari W/o Shankarappa",
+      "familyMembersCount": 7,
+      "vulnerableCategory": "General Agricultural Family",
+      "displacedStatus": "ECONOMICALLY_DISPLACED",
+      "entitlements": {
+        "housingOption": "CONSTRUCTED_HOUSE_IN_COLONY",
+        "housingStatus": "UNDER_CONSTRUCTION",
+        "resettlementColonyName": "Pavagada Green Solar Resettlement Layout, Tumakuru",
+        "allotmentPlotNumber": "PLOT-SEC2-49",
+        "subsistenceAllowanceRs": 36000,
+        "subsistenceDisbursed": true,
+        "resettlementGrantRs": 50000,
+        "resettlementDisbursed": true,
+        "cattleShedGrantRs": 0,
+        "livelihoodSupportOption": "SOLAR_SKILL_TRAINING_JOB",
+        "livelihoodStatus": "SANCTIONED_IN_TRAINING"
+      },
+      "totalRREntitlementValueRs": 685000,
+      "grievancesCount": 0,
+      "overallRRPct": 55,
+      "auditVerificationHash": "0xSHA256-29b89c3f91d8e7a6b2c4"
+    },
+    {
+      "id": "RRF-1030",
+      "projectId": "proj-solar-pavagada-kurnool",
+      "projectName": "Pavagada & Kurnool 1,000 MW Ultra Mega Solar Renewable Energy Park",
+      "headOfFamily": "Nagendrappa S/o Kenchappa",
+      "familyMembersCount": 3,
+      "vulnerableCategory": "General Agricultural Family",
+      "displacedStatus": "PHYSICALLY_DISPLACED",
+      "entitlements": {
+        "housingOption": "CONSTRUCTED_HOUSE_IN_COLONY",
+        "housingStatus": "ALLOTTED",
+        "resettlementColonyName": "Orvakal Renewable Livelihood Township, Kurnool",
+        "allotmentPlotNumber": "PLOT-SEC3-50",
+        "subsistenceAllowanceRs": 36000,
+        "subsistenceDisbursed": true,
+        "resettlementGrantRs": 50000,
+        "resettlementDisbursed": true,
+        "cattleShedGrantRs": 25000,
+        "livelihoodSupportOption": "ONE_TIME_LIVELIHOOD_GRANT",
+        "livelihoodStatus": "DISBURSED_AND_VERIFIED"
+      },
+      "totalRREntitlementValueRs": 700000,
+      "grievancesCount": 0,
+      "overallRRPct": 100,
+      "auditVerificationHash": "0xSHA256-30b89c3f91d8e7a6b2c4"
+    },
+    {
+      "id": "RRF-1031",
+      "projectId": "proj-solar-pavagada-kurnool",
+      "projectName": "Pavagada & Kurnool 1,000 MW Ultra Mega Solar Renewable Energy Park",
+      "headOfFamily": "Shivanna Gowda S/o Ningappa",
+      "familyMembersCount": 4,
+      "vulnerableCategory": "General Agricultural Family",
+      "displacedStatus": "ECONOMICALLY_DISPLACED",
+      "entitlements": {
+        "housingOption": "CONSTRUCTED_HOUSE_IN_COLONY",
+        "housingStatus": "UNDER_CONSTRUCTION",
+        "resettlementColonyName": "Pavagada Green Solar Resettlement Layout, Tumakuru",
+        "allotmentPlotNumber": "PLOT-SEC4-51",
+        "subsistenceAllowanceRs": 36000,
+        "subsistenceDisbursed": true,
+        "resettlementGrantRs": 50000,
+        "resettlementDisbursed": true,
+        "cattleShedGrantRs": 0,
+        "livelihoodSupportOption": "SOLAR_SKILL_TRAINING_JOB",
+        "livelihoodStatus": "SANCTIONED_IN_TRAINING"
+      },
+      "totalRREntitlementValueRs": 715000,
+      "grievancesCount": 0,
+      "overallRRPct": 55,
+      "auditVerificationHash": "0xSHA256-31b89c3f91d8e7a6b2c4"
+    },
+    {
+      "id": "RRF-1032",
+      "projectId": "proj-solar-pavagada-kurnool",
+      "projectName": "Pavagada & Kurnool 1,000 MW Ultra Mega Solar Renewable Energy Park",
+      "headOfFamily": "Basavaraju S/o Channabasappa",
+      "familyMembersCount": 5,
+      "vulnerableCategory": "Small / Marginal Farmer",
+      "displacedStatus": "PHYSICALLY_DISPLACED",
+      "entitlements": {
+        "housingOption": "CONSTRUCTED_HOUSE_IN_COLONY",
+        "housingStatus": "ALLOTTED",
+        "resettlementColonyName": "Orvakal Renewable Livelihood Township, Kurnool",
+        "allotmentPlotNumber": "PLOT-SEC1-52",
+        "subsistenceAllowanceRs": 36000,
+        "subsistenceDisbursed": true,
+        "resettlementGrantRs": 50000,
+        "resettlementDisbursed": true,
+        "cattleShedGrantRs": 0,
+        "livelihoodSupportOption": "ONE_TIME_LIVELIHOOD_GRANT",
+        "livelihoodStatus": "SANCTIONED_IN_TRAINING"
+      },
+      "totalRREntitlementValueRs": 730000,
+      "grievancesCount": 1,
+      "overallRRPct": 85,
+      "auditVerificationHash": "0xSHA256-32b89c3f91d8e7a6b2c4"
+    },
+    {
+      "id": "RRF-1033",
+      "projectId": "proj-solar-pavagada-kurnool",
+      "projectName": "Pavagada & Kurnool 1,000 MW Ultra Mega Solar Renewable Energy Park",
+      "headOfFamily": "Renukamma W/o Veerabhadrappa",
+      "familyMembersCount": 6,
+      "vulnerableCategory": "General Agricultural Family",
+      "displacedStatus": "ECONOMICALLY_DISPLACED",
+      "entitlements": {
+        "housingOption": "CONSTRUCTED_HOUSE_IN_COLONY",
+        "housingStatus": "UNDER_CONSTRUCTION",
+        "resettlementColonyName": "Pavagada Green Solar Resettlement Layout, Tumakuru",
+        "allotmentPlotNumber": "PLOT-SEC2-53",
+        "subsistenceAllowanceRs": 36000,
+        "subsistenceDisbursed": true,
+        "resettlementGrantRs": 50000,
+        "resettlementDisbursed": true,
+        "cattleShedGrantRs": 25000,
+        "livelihoodSupportOption": "SOLAR_SKILL_TRAINING_JOB",
+        "livelihoodStatus": "DISBURSED_AND_VERIFIED"
+      },
+      "totalRREntitlementValueRs": 745000,
+      "grievancesCount": 0,
+      "overallRRPct": 100,
+      "auditVerificationHash": "0xSHA256-33b89c3f91d8e7a6b2c4"
+    },
+    {
+      "id": "RRF-1034",
+      "projectId": "proj-solar-pavagada-kurnool",
+      "projectName": "Pavagada & Kurnool 1,000 MW Ultra Mega Solar Renewable Energy Park",
+      "headOfFamily": "Manjunatha Hegde S/o Ramachandra",
+      "familyMembersCount": 7,
+      "vulnerableCategory": "General Agricultural Family",
+      "displacedStatus": "PHYSICALLY_DISPLACED",
+      "entitlements": {
+        "housingOption": "CONSTRUCTED_HOUSE_IN_COLONY",
+        "housingStatus": "ALLOTTED",
+        "resettlementColonyName": "Orvakal Renewable Livelihood Township, Kurnool",
+        "allotmentPlotNumber": "PLOT-SEC3-54",
+        "subsistenceAllowanceRs": 36000,
+        "subsistenceDisbursed": true,
+        "resettlementGrantRs": 50000,
+        "resettlementDisbursed": true,
+        "cattleShedGrantRs": 0,
+        "livelihoodSupportOption": "ONE_TIME_LIVELIHOOD_GRANT",
+        "livelihoodStatus": "SANCTIONED_IN_TRAINING"
+      },
+      "totalRREntitlementValueRs": 760000,
+      "grievancesCount": 0,
+      "overallRRPct": 85,
+      "auditVerificationHash": "0xSHA256-34b89c3f91d8e7a6b2c4"
+    },
+    {
+      "id": "RRF-1035",
+      "projectId": "proj-solar-pavagada-kurnool",
+      "projectName": "Pavagada & Kurnool 1,000 MW Ultra Mega Solar Renewable Energy Park",
+      "headOfFamily": "Kumara Swamy S/o Mallikarjuna",
+      "familyMembersCount": 3,
+      "vulnerableCategory": "Scheduled Caste / Tribal",
+      "displacedStatus": "ECONOMICALLY_DISPLACED",
+      "entitlements": {
+        "housingOption": "CONSTRUCTED_HOUSE_IN_COLONY",
+        "housingStatus": "UNDER_CONSTRUCTION",
+        "resettlementColonyName": "Pavagada Green Solar Resettlement Layout, Tumakuru",
+        "allotmentPlotNumber": "PLOT-SEC4-55",
+        "subsistenceAllowanceRs": 36000,
+        "subsistenceDisbursed": true,
+        "resettlementGrantRs": 50000,
+        "resettlementDisbursed": true,
+        "cattleShedGrantRs": 0,
+        "livelihoodSupportOption": "SOLAR_SKILL_TRAINING_JOB",
+        "livelihoodStatus": "SANCTIONED_IN_TRAINING"
+      },
+      "totalRREntitlementValueRs": 775000,
+      "grievancesCount": 0,
+      "overallRRPct": 55,
+      "auditVerificationHash": "0xSHA256-35b89c3f91d8e7a6b2c4"
+    },
+    {
+      "id": "RRF-1036",
+      "projectId": "proj-solar-pavagada-kurnool",
+      "projectName": "Pavagada & Kurnool 1,000 MW Ultra Mega Solar Renewable Energy Park",
+      "headOfFamily": "Girijamma W/o Thimmegowda",
+      "familyMembersCount": 4,
+      "vulnerableCategory": "Small / Marginal Farmer",
+      "displacedStatus": "PHYSICALLY_DISPLACED",
+      "entitlements": {
+        "housingOption": "CONSTRUCTED_HOUSE_IN_COLONY",
+        "housingStatus": "ALLOTTED",
+        "resettlementColonyName": "Orvakal Renewable Livelihood Township, Kurnool",
+        "allotmentPlotNumber": "PLOT-SEC1-56",
+        "subsistenceAllowanceRs": 36000,
+        "subsistenceDisbursed": true,
+        "resettlementGrantRs": 50000,
+        "resettlementDisbursed": true,
+        "cattleShedGrantRs": 25000,
+        "livelihoodSupportOption": "ONE_TIME_LIVELIHOOD_GRANT",
+        "livelihoodStatus": "DISBURSED_AND_VERIFIED"
+      },
+      "totalRREntitlementValueRs": 790000,
+      "grievancesCount": 0,
+      "overallRRPct": 100,
+      "auditVerificationHash": "0xSHA256-36b89c3f91d8e7a6b2c4"
+    },
+    {
+      "id": "RRF-1037",
+      "projectId": "proj-solar-pavagada-kurnool",
+      "projectName": "Pavagada & Kurnool 1,000 MW Ultra Mega Solar Renewable Energy Park",
+      "headOfFamily": "Chandrashekhar S/o Revanna",
+      "familyMembersCount": 5,
+      "vulnerableCategory": "General Agricultural Family",
+      "displacedStatus": "ECONOMICALLY_DISPLACED",
+      "entitlements": {
+        "housingOption": "CONSTRUCTED_HOUSE_IN_COLONY",
+        "housingStatus": "UNDER_CONSTRUCTION",
+        "resettlementColonyName": "Pavagada Green Solar Resettlement Layout, Tumakuru",
+        "allotmentPlotNumber": "PLOT-SEC2-57",
+        "subsistenceAllowanceRs": 36000,
+        "subsistenceDisbursed": true,
+        "resettlementGrantRs": 50000,
+        "resettlementDisbursed": true,
+        "cattleShedGrantRs": 0,
+        "livelihoodSupportOption": "SOLAR_SKILL_TRAINING_JOB",
+        "livelihoodStatus": "SANCTIONED_IN_TRAINING"
+      },
+      "totalRREntitlementValueRs": 805000,
+      "grievancesCount": 0,
+      "overallRRPct": 55,
+      "auditVerificationHash": "0xSHA256-37b89c3f91d8e7a6b2c4"
+    },
+    {
+      "id": "RRF-1038",
+      "projectId": "proj-solar-pavagada-kurnool",
+      "projectName": "Pavagada & Kurnool 1,000 MW Ultra Mega Solar Renewable Energy Park",
+      "headOfFamily": "Lakshminarayana S/o Venkataswamy",
+      "familyMembersCount": 6,
+      "vulnerableCategory": "General Agricultural Family",
+      "displacedStatus": "PHYSICALLY_DISPLACED",
+      "entitlements": {
+        "housingOption": "CONSTRUCTED_HOUSE_IN_COLONY",
+        "housingStatus": "ALLOTTED",
+        "resettlementColonyName": "Orvakal Renewable Livelihood Township, Kurnool",
+        "allotmentPlotNumber": "PLOT-SEC3-58",
+        "subsistenceAllowanceRs": 36000,
+        "subsistenceDisbursed": true,
+        "resettlementGrantRs": 50000,
+        "resettlementDisbursed": true,
+        "cattleShedGrantRs": 0,
+        "livelihoodSupportOption": "ONE_TIME_LIVELIHOOD_GRANT",
+        "livelihoodStatus": "SANCTIONED_IN_TRAINING"
+      },
+      "totalRREntitlementValueRs": 820000,
+      "grievancesCount": 0,
+      "overallRRPct": 85,
+      "auditVerificationHash": "0xSHA256-38b89c3f91d8e7a6b2c4"
+    },
+    {
+      "id": "RRF-1039",
+      "projectId": "proj-solar-pavagada-kurnool",
+      "projectName": "Pavagada & Kurnool 1,000 MW Ultra Mega Solar Renewable Energy Park",
+      "headOfFamily": "Shantha Kumari W/o Shankarappa",
+      "familyMembersCount": 7,
+      "vulnerableCategory": "General Agricultural Family",
+      "displacedStatus": "ECONOMICALLY_DISPLACED",
+      "entitlements": {
+        "housingOption": "CONSTRUCTED_HOUSE_IN_COLONY",
+        "housingStatus": "UNDER_CONSTRUCTION",
+        "resettlementColonyName": "Pavagada Green Solar Resettlement Layout, Tumakuru",
+        "allotmentPlotNumber": "PLOT-SEC4-59",
+        "subsistenceAllowanceRs": 36000,
+        "subsistenceDisbursed": true,
+        "resettlementGrantRs": 50000,
+        "resettlementDisbursed": true,
+        "cattleShedGrantRs": 25000,
+        "livelihoodSupportOption": "SOLAR_SKILL_TRAINING_JOB",
+        "livelihoodStatus": "DISBURSED_AND_VERIFIED"
+      },
+      "totalRREntitlementValueRs": 835000,
+      "grievancesCount": 0,
+      "overallRRPct": 100,
+      "auditVerificationHash": "0xSHA256-39b89c3f91d8e7a6b2c4"
+    },
+    {
+      "id": "RRF-1040",
+      "projectId": "proj-solar-pavagada-kurnool",
+      "projectName": "Pavagada & Kurnool 1,000 MW Ultra Mega Solar Renewable Energy Park",
+      "headOfFamily": "Nagendrappa S/o Kenchappa",
+      "familyMembersCount": 3,
+      "vulnerableCategory": "Small / Marginal Farmer",
+      "displacedStatus": "PHYSICALLY_DISPLACED",
+      "entitlements": {
+        "housingOption": "CONSTRUCTED_HOUSE_IN_COLONY",
+        "housingStatus": "ALLOTTED",
+        "resettlementColonyName": "Orvakal Renewable Livelihood Township, Kurnool",
+        "allotmentPlotNumber": "PLOT-SEC1-60",
+        "subsistenceAllowanceRs": 36000,
+        "subsistenceDisbursed": true,
+        "resettlementGrantRs": 50000,
+        "resettlementDisbursed": true,
+        "cattleShedGrantRs": 0,
+        "livelihoodSupportOption": "ONE_TIME_LIVELIHOOD_GRANT",
+        "livelihoodStatus": "SANCTIONED_IN_TRAINING"
+      },
+      "totalRREntitlementValueRs": 650000,
+      "grievancesCount": 1,
+      "overallRRPct": 85,
+      "auditVerificationHash": "0xSHA256-40b89c3f91d8e7a6b2c4"
+    }
+  ],
+  "parcels": [
+    {
+      "parcelId": "PARCEL-AP-5001",
+      "ulpin": "AP-GUN-0101-001",
+      "surveyNo": "121/2",
+      "projectId": "proj-nh48-expansion",
+      "projectName": "NH-48 6-Lane Access-Controlled Expressway Corridor Expansion",
+      "state": "Andhra Pradesh",
+      "district": "Guntur",
+      "village": "Tadikonda",
+      "areaAcres": 1.73,
+      "status": "NOTIFIED",
+      "statusColorHex": "#3b82f6",
+      "ownerName": "Koteswara Rao S/o Satyanarayana",
+      "compensation": {
+        "assessedRs": 4525680,
+        "paidRs": 0,
+        "paymentMode": "PFMS_DIRECT_BENEFIT_TRANSFER",
+        "pfmsTxnId": null,
+        "bankDisbursedDate": null,
+        "valuationAnomaly": false
+      },
+      "geoJsonPolygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              80.453,
+              16.383
+            ],
+            [
+              80.4548,
+              16.383
+            ],
+            [
+              80.4548,
+              16.3845
+            ],
+            [
+              80.453,
+              16.3845
+            ],
+            [
+              80.453,
+              16.383
+            ]
+          ]
+        ]
+      },
+      "possessionHandoverDate": null
+    },
+    {
+      "parcelId": "PARCEL-AP-5002",
+      "ulpin": "AP-GUN-0102-001",
+      "surveyNo": "122/3",
+      "projectId": "proj-nh48-expansion",
+      "projectName": "NH-48 6-Lane Access-Controlled Expressway Corridor Expansion",
+      "state": "Andhra Pradesh",
+      "district": "Guntur",
+      "village": "Tadikonda",
+      "areaAcres": 1.96,
+      "status": "AWARDED",
+      "statusColorHex": "#8b5cf6",
+      "ownerName": "Venkateswara Rao S/o Ramaiah",
+      "compensation": {
+        "assessedRs": 5127360,
+        "paidRs": 0,
+        "paymentMode": "PFMS_DIRECT_BENEFIT_TRANSFER",
+        "pfmsTxnId": null,
+        "bankDisbursedDate": null,
+        "valuationAnomaly": false
+      },
+      "geoJsonPolygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              80.456,
+              16.386
+            ],
+            [
+              80.4578,
+              16.386
+            ],
+            [
+              80.4578,
+              16.3875
+            ],
+            [
+              80.456,
+              16.3875
+            ],
+            [
+              80.456,
+              16.386
+            ]
+          ]
+        ]
+      },
+      "possessionHandoverDate": null
+    },
+    {
+      "parcelId": "PARCEL-AP-5003",
+      "ulpin": "AP-GUN-0103-001",
+      "surveyNo": "123/1",
+      "projectId": "proj-nh48-expansion",
+      "projectName": "NH-48 6-Lane Access-Controlled Expressway Corridor Expansion",
+      "state": "Andhra Pradesh",
+      "district": "Guntur",
+      "village": "Tadikonda",
+      "areaAcres": 2.19,
+      "status": "COMPENSATION_PENDING",
+      "statusColorHex": "#f59e0b",
+      "ownerName": "Srinivasa Reddy S/o Anji Reddy",
+      "compensation": {
+        "assessedRs": 5729040,
+        "paidRs": 0,
+        "paymentMode": "PFMS_DIRECT_BENEFIT_TRANSFER",
+        "pfmsTxnId": null,
+        "bankDisbursedDate": null,
+        "valuationAnomaly": false
+      },
+      "geoJsonPolygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              80.459,
+              16.389
+            ],
+            [
+              80.4608,
+              16.389
+            ],
+            [
+              80.4608,
+              16.3905
+            ],
+            [
+              80.459,
+              16.3905
+            ],
+            [
+              80.459,
+              16.389
+            ]
+          ]
+        ]
+      },
+      "possessionHandoverDate": null
+    },
+    {
+      "parcelId": "PARCEL-AP-5004",
+      "ulpin": "AP-GUN-0104-001",
+      "surveyNo": "124/2",
+      "projectId": "proj-nh48-expansion",
+      "projectName": "NH-48 6-Lane Access-Controlled Expressway Corridor Expansion",
+      "state": "Andhra Pradesh",
+      "district": "Guntur",
+      "village": "Tadikonda",
+      "areaAcres": 2.42,
+      "status": "POSSESSION_PENDING",
+      "statusColorHex": "#06b6d4",
+      "ownerName": "Lakshmi Devi W/o Koteswara Rao",
+      "compensation": {
+        "assessedRs": 6330720,
+        "paidRs": 6330720,
+        "paymentMode": "PFMS_DIRECT_BENEFIT_TRANSFER",
+        "pfmsTxnId": null,
+        "bankDisbursedDate": null,
+        "valuationAnomaly": false
+      },
+      "geoJsonPolygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              80.462,
+              16.392
+            ],
+            [
+              80.4638,
+              16.392
+            ],
+            [
+              80.4638,
+              16.3935
+            ],
+            [
+              80.462,
+              16.3935
+            ],
+            [
+              80.462,
+              16.392
+            ]
+          ]
+        ]
+      },
+      "possessionHandoverDate": null
+    },
+    {
+      "parcelId": "PARCEL-AP-5005",
+      "ulpin": "AP-GUN-0105-001",
+      "surveyNo": "125/3",
+      "projectId": "proj-nh48-expansion",
+      "projectName": "NH-48 6-Lane Access-Controlled Expressway Corridor Expansion",
+      "state": "Andhra Pradesh",
+      "district": "Guntur",
+      "village": "Tadikonda",
+      "areaAcres": 2.65,
+      "status": "ACQUIRED",
+      "statusColorHex": "#10b981",
+      "ownerName": "Subba Rao S/o Sambasiva Rao",
+      "compensation": {
+        "assessedRs": 6932400,
+        "paidRs": 6932400,
+        "paymentMode": "PFMS_DIRECT_BENEFIT_TRANSFER",
+        "pfmsTxnId": "PFMS-2024-AP-800005",
+        "bankDisbursedDate": "2024-08-14",
+        "valuationAnomaly": true
+      },
+      "geoJsonPolygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              80.465,
+              16.395
+            ],
+            [
+              80.4668,
+              16.395
+            ],
+            [
+              80.4668,
+              16.3965
+            ],
+            [
+              80.465,
+              16.3965
+            ],
+            [
+              80.465,
+              16.395
+            ]
+          ]
+        ]
+      },
+      "possessionHandoverDate": "2024-10-02"
+    },
+    {
+      "parcelId": "PARCEL-AP-5006",
+      "ulpin": "AP-GUN-0106-001",
+      "surveyNo": "126/1",
+      "projectId": "proj-nh48-expansion",
+      "projectName": "NH-48 6-Lane Access-Controlled Expressway Corridor Expansion",
+      "state": "Andhra Pradesh",
+      "district": "Guntur",
+      "village": "Tadikonda",
+      "areaAcres": 2.88,
+      "status": "NOTIFIED",
+      "statusColorHex": "#3b82f6",
+      "ownerName": "Narasimha Murthy S/o Raghavaiah",
+      "compensation": {
+        "assessedRs": 7534080,
+        "paidRs": 0,
+        "paymentMode": "PFMS_DIRECT_BENEFIT_TRANSFER",
+        "pfmsTxnId": null,
+        "bankDisbursedDate": null,
+        "valuationAnomaly": false
+      },
+      "geoJsonPolygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              80.468,
+              16.398
+            ],
+            [
+              80.4698,
+              16.398
+            ],
+            [
+              80.4698,
+              16.3995
+            ],
+            [
+              80.468,
+              16.3995
+            ],
+            [
+              80.468,
+              16.398
+            ]
+          ]
+        ]
+      },
+      "possessionHandoverDate": null
+    },
+    {
+      "parcelId": "PARCEL-AP-5007",
+      "ulpin": "AP-GUN-0107-001",
+      "surveyNo": "127/2",
+      "projectId": "proj-nh48-expansion",
+      "projectName": "NH-48 6-Lane Access-Controlled Expressway Corridor Expansion",
+      "state": "Andhra Pradesh",
+      "district": "Guntur",
+      "village": "Tadikonda",
+      "areaAcres": 3.11,
+      "status": "AWARDED",
+      "statusColorHex": "#8b5cf6",
+      "ownerName": "Anjamma W/o Venkataramaiah",
+      "compensation": {
+        "assessedRs": 8135760,
+        "paidRs": 0,
+        "paymentMode": "PFMS_DIRECT_BENEFIT_TRANSFER",
+        "pfmsTxnId": null,
+        "bankDisbursedDate": null,
+        "valuationAnomaly": false
+      },
+      "geoJsonPolygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              80.471,
+              16.401
+            ],
+            [
+              80.4728,
+              16.401
+            ],
+            [
+              80.4728,
+              16.4025
+            ],
+            [
+              80.471,
+              16.4025
+            ],
+            [
+              80.471,
+              16.401
+            ]
+          ]
+        ]
+      },
+      "possessionHandoverDate": null
+    },
+    {
+      "parcelId": "PARCEL-AP-5008",
+      "ulpin": "AP-GUN-0108-001",
+      "surveyNo": "128/3",
+      "projectId": "proj-nh48-expansion",
+      "projectName": "NH-48 6-Lane Access-Controlled Expressway Corridor Expansion",
+      "state": "Andhra Pradesh",
+      "district": "Guntur",
+      "village": "Tadikonda",
+      "areaAcres": 3.34,
+      "status": "COMPENSATION_PENDING",
+      "statusColorHex": "#f59e0b",
+      "ownerName": "Babu Rao S/o Govindaiah",
+      "compensation": {
+        "assessedRs": 8737440,
+        "paidRs": 0,
+        "paymentMode": "PFMS_DIRECT_BENEFIT_TRANSFER",
+        "pfmsTxnId": null,
+        "bankDisbursedDate": null,
+        "valuationAnomaly": false
+      },
+      "geoJsonPolygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              80.474,
+              16.404
+            ],
+            [
+              80.4758,
+              16.404
+            ],
+            [
+              80.4758,
+              16.4055
+            ],
+            [
+              80.474,
+              16.4055
+            ],
+            [
+              80.474,
+              16.404
+            ]
+          ]
+        ]
+      },
+      "possessionHandoverDate": null
+    },
+    {
+      "parcelId": "PARCEL-AP-5009",
+      "ulpin": "AP-GUN-0109-001",
+      "surveyNo": "129/1",
+      "projectId": "proj-nh48-expansion",
+      "projectName": "NH-48 6-Lane Access-Controlled Expressway Corridor Expansion",
+      "state": "Andhra Pradesh",
+      "district": "Guntur",
+      "village": "Tadikonda",
+      "areaAcres": 3.57,
+      "status": "POSSESSION_PENDING",
+      "statusColorHex": "#06b6d4",
+      "ownerName": "Jagan Mohan Rao S/o Narayana",
+      "compensation": {
+        "assessedRs": 9339120,
+        "paidRs": 9339120,
+        "paymentMode": "PFMS_DIRECT_BENEFIT_TRANSFER",
+        "pfmsTxnId": null,
+        "bankDisbursedDate": null,
+        "valuationAnomaly": false
+      },
+      "geoJsonPolygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              80.477,
+              16.407
+            ],
+            [
+              80.4788,
+              16.407
+            ],
+            [
+              80.4788,
+              16.4085
+            ],
+            [
+              80.477,
+              16.4085
+            ],
+            [
+              80.477,
+              16.407
+            ]
+          ]
+        ]
+      },
+      "possessionHandoverDate": null
+    },
+    {
+      "parcelId": "PARCEL-AP-5010",
+      "ulpin": "AP-GUN-0110-001",
+      "surveyNo": "130/2",
+      "projectId": "proj-nh48-expansion",
+      "projectName": "NH-48 6-Lane Access-Controlled Expressway Corridor Expansion",
+      "state": "Andhra Pradesh",
+      "district": "Guntur",
+      "village": "Tadikonda",
+      "areaAcres": 3.8,
+      "status": "ACQUIRED",
+      "statusColorHex": "#10b981",
+      "ownerName": "Satyavathi Devi W/o Narasa Reddy",
+      "compensation": {
+        "assessedRs": 9940800,
+        "paidRs": 9940800,
+        "paymentMode": "PFMS_DIRECT_BENEFIT_TRANSFER",
+        "pfmsTxnId": "PFMS-2024-AP-800010",
+        "bankDisbursedDate": "2024-08-14",
+        "valuationAnomaly": false
+      },
+      "geoJsonPolygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              80.48,
+              16.41
+            ],
+            [
+              80.4818,
+              16.41
+            ],
+            [
+              80.4818,
+              16.4115
+            ],
+            [
+              80.48,
+              16.4115
+            ],
+            [
+              80.48,
+              16.41
+            ]
+          ]
+        ]
+      },
+      "possessionHandoverDate": "2024-10-02"
+    },
+    {
+      "parcelId": "PARCEL-AP-5011",
+      "ulpin": "AP-GUN-0111-001",
+      "surveyNo": "131/3",
+      "projectId": "proj-nh48-expansion",
+      "projectName": "NH-48 6-Lane Access-Controlled Expressway Corridor Expansion",
+      "state": "Andhra Pradesh",
+      "district": "Guntur",
+      "village": "Tadikonda",
+      "areaAcres": 4.03,
+      "status": "NOTIFIED",
+      "statusColorHex": "#3b82f6",
+      "ownerName": "Koteswara Rao S/o Satyanarayana",
+      "compensation": {
+        "assessedRs": 10542480,
+        "paidRs": 0,
+        "paymentMode": "PFMS_DIRECT_BENEFIT_TRANSFER",
+        "pfmsTxnId": null,
+        "bankDisbursedDate": null,
+        "valuationAnomaly": false
+      },
+      "geoJsonPolygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              80.483,
+              16.413
+            ],
+            [
+              80.4848,
+              16.413
+            ],
+            [
+              80.4848,
+              16.4145
+            ],
+            [
+              80.483,
+              16.4145
+            ],
+            [
+              80.483,
+              16.413
+            ]
+          ]
+        ]
+      },
+      "possessionHandoverDate": null
+    },
+    {
+      "parcelId": "PARCEL-AP-5012",
+      "ulpin": "AP-GUN-0112-001",
+      "surveyNo": "132/1",
+      "projectId": "proj-nh48-expansion",
+      "projectName": "NH-48 6-Lane Access-Controlled Expressway Corridor Expansion",
+      "state": "Andhra Pradesh",
+      "district": "Guntur",
+      "village": "Tadikonda",
+      "areaAcres": 4.26,
+      "status": "AWARDED",
+      "statusColorHex": "#8b5cf6",
+      "ownerName": "Venkateswara Rao S/o Ramaiah",
+      "compensation": {
+        "assessedRs": 11144160,
+        "paidRs": 0,
+        "paymentMode": "PFMS_DIRECT_BENEFIT_TRANSFER",
+        "pfmsTxnId": null,
+        "bankDisbursedDate": null,
+        "valuationAnomaly": false
+      },
+      "geoJsonPolygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              80.486,
+              16.416
+            ],
+            [
+              80.4878,
+              16.416
+            ],
+            [
+              80.4878,
+              16.4175
+            ],
+            [
+              80.486,
+              16.4175
+            ],
+            [
+              80.486,
+              16.416
+            ]
+          ]
+        ]
+      },
+      "possessionHandoverDate": null
+    },
+    {
+      "parcelId": "PARCEL-AP-5013",
+      "ulpin": "AP-GUN-0113-001",
+      "surveyNo": "133/2",
+      "projectId": "proj-nh48-expansion",
+      "projectName": "NH-48 6-Lane Access-Controlled Expressway Corridor Expansion",
+      "state": "Andhra Pradesh",
+      "district": "Guntur",
+      "village": "Tadikonda",
+      "areaAcres": 1.69,
+      "status": "COMPENSATION_PENDING",
+      "statusColorHex": "#f59e0b",
+      "ownerName": "Srinivasa Reddy S/o Anji Reddy",
+      "compensation": {
+        "assessedRs": 4421040,
+        "paidRs": 0,
+        "paymentMode": "PFMS_DIRECT_BENEFIT_TRANSFER",
+        "pfmsTxnId": null,
+        "bankDisbursedDate": null,
+        "valuationAnomaly": false
+      },
+      "geoJsonPolygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              80.489,
+              16.419
+            ],
+            [
+              80.4908,
+              16.419
+            ],
+            [
+              80.4908,
+              16.4205
+            ],
+            [
+              80.489,
+              16.4205
+            ],
+            [
+              80.489,
+              16.419
+            ]
+          ]
+        ]
+      },
+      "possessionHandoverDate": null
+    },
+    {
+      "parcelId": "PARCEL-AP-5014",
+      "ulpin": "AP-GUN-0114-001",
+      "surveyNo": "134/3",
+      "projectId": "proj-nh48-expansion",
+      "projectName": "NH-48 6-Lane Access-Controlled Expressway Corridor Expansion",
+      "state": "Andhra Pradesh",
+      "district": "Guntur",
+      "village": "Tadikonda",
+      "areaAcres": 1.92,
+      "status": "POSSESSION_PENDING",
+      "statusColorHex": "#06b6d4",
+      "ownerName": "Lakshmi Devi W/o Koteswara Rao",
+      "compensation": {
+        "assessedRs": 5022720,
+        "paidRs": 5022720,
+        "paymentMode": "PFMS_DIRECT_BENEFIT_TRANSFER",
+        "pfmsTxnId": null,
+        "bankDisbursedDate": null,
+        "valuationAnomaly": false
+      },
+      "geoJsonPolygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              80.492,
+              16.422
+            ],
+            [
+              80.4938,
+              16.422
+            ],
+            [
+              80.4938,
+              16.4235
+            ],
+            [
+              80.492,
+              16.4235
+            ],
+            [
+              80.492,
+              16.422
+            ]
+          ]
+        ]
+      },
+      "possessionHandoverDate": null
+    },
+    {
+      "parcelId": "PARCEL-AP-5015",
+      "ulpin": "AP-GUN-0115-001",
+      "surveyNo": "135/1",
+      "projectId": "proj-nh48-expansion",
+      "projectName": "NH-48 6-Lane Access-Controlled Expressway Corridor Expansion",
+      "state": "Andhra Pradesh",
+      "district": "Guntur",
+      "village": "Tadikonda",
+      "areaAcres": 2.15,
+      "status": "ACQUIRED",
+      "statusColorHex": "#10b981",
+      "ownerName": "Subba Rao S/o Sambasiva Rao",
+      "compensation": {
+        "assessedRs": 5624400,
+        "paidRs": 5624400,
+        "paymentMode": "PFMS_DIRECT_BENEFIT_TRANSFER",
+        "pfmsTxnId": "PFMS-2024-AP-800015",
+        "bankDisbursedDate": "2024-08-14",
+        "valuationAnomaly": false
+      },
+      "geoJsonPolygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              80.495,
+              16.425
+            ],
+            [
+              80.4968,
+              16.425
+            ],
+            [
+              80.4968,
+              16.4265
+            ],
+            [
+              80.495,
+              16.4265
+            ],
+            [
+              80.495,
+              16.425
+            ]
+          ]
+        ]
+      },
+      "possessionHandoverDate": "2024-10-02"
+    },
+    {
+      "parcelId": "PARCEL-AP-5016",
+      "ulpin": "AP-GUN-0116-001",
+      "surveyNo": "136/2",
+      "projectId": "proj-nh48-expansion",
+      "projectName": "NH-48 6-Lane Access-Controlled Expressway Corridor Expansion",
+      "state": "Andhra Pradesh",
+      "district": "Guntur",
+      "village": "Tadikonda",
+      "areaAcres": 2.38,
+      "status": "NOTIFIED",
+      "statusColorHex": "#3b82f6",
+      "ownerName": "Narasimha Murthy S/o Raghavaiah",
+      "compensation": {
+        "assessedRs": 6226080,
+        "paidRs": 0,
+        "paymentMode": "PFMS_DIRECT_BENEFIT_TRANSFER",
+        "pfmsTxnId": null,
+        "bankDisbursedDate": null,
+        "valuationAnomaly": false
+      },
+      "geoJsonPolygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              80.498,
+              16.428
+            ],
+            [
+              80.4998,
+              16.428
+            ],
+            [
+              80.4998,
+              16.4295
+            ],
+            [
+              80.498,
+              16.4295
+            ],
+            [
+              80.498,
+              16.428
+            ]
+          ]
+        ]
+      },
+      "possessionHandoverDate": null
+    },
+    {
+      "parcelId": "PARCEL-AP-5017",
+      "ulpin": "AP-GUN-0117-001",
+      "surveyNo": "137/3",
+      "projectId": "proj-nh48-expansion",
+      "projectName": "NH-48 6-Lane Access-Controlled Expressway Corridor Expansion",
+      "state": "Andhra Pradesh",
+      "district": "Guntur",
+      "village": "Tadikonda",
+      "areaAcres": 2.61,
+      "status": "AWARDED",
+      "statusColorHex": "#8b5cf6",
+      "ownerName": "Anjamma W/o Venkataramaiah",
+      "compensation": {
+        "assessedRs": 6827760,
+        "paidRs": 0,
+        "paymentMode": "PFMS_DIRECT_BENEFIT_TRANSFER",
+        "pfmsTxnId": null,
+        "bankDisbursedDate": null,
+        "valuationAnomaly": false
+      },
+      "geoJsonPolygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              80.501,
+              16.431
+            ],
+            [
+              80.5028,
+              16.431
+            ],
+            [
+              80.5028,
+              16.4325
+            ],
+            [
+              80.501,
+              16.4325
+            ],
+            [
+              80.501,
+              16.431
+            ]
+          ]
+        ]
+      },
+      "possessionHandoverDate": null
+    },
+    {
+      "parcelId": "PARCEL-AP-5018",
+      "ulpin": "AP-GUN-0118-001",
+      "surveyNo": "138/1",
+      "projectId": "proj-nh48-expansion",
+      "projectName": "NH-48 6-Lane Access-Controlled Expressway Corridor Expansion",
+      "state": "Andhra Pradesh",
+      "district": "Guntur",
+      "village": "Tadikonda",
+      "areaAcres": 2.84,
+      "status": "COMPENSATION_PENDING",
+      "statusColorHex": "#f59e0b",
+      "ownerName": "Babu Rao S/o Govindaiah",
+      "compensation": {
+        "assessedRs": 7429440,
+        "paidRs": 0,
+        "paymentMode": "PFMS_DIRECT_BENEFIT_TRANSFER",
+        "pfmsTxnId": null,
+        "bankDisbursedDate": null,
+        "valuationAnomaly": true
+      },
+      "geoJsonPolygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              80.504,
+              16.434
+            ],
+            [
+              80.5058,
+              16.434
+            ],
+            [
+              80.5058,
+              16.4355
+            ],
+            [
+              80.504,
+              16.4355
+            ],
+            [
+              80.504,
+              16.434
+            ]
+          ]
+        ]
+      },
+      "possessionHandoverDate": null
+    },
+    {
+      "parcelId": "PARCEL-AP-5019",
+      "ulpin": "AP-GUN-0119-001",
+      "surveyNo": "139/2",
+      "projectId": "proj-nh48-expansion",
+      "projectName": "NH-48 6-Lane Access-Controlled Expressway Corridor Expansion",
+      "state": "Andhra Pradesh",
+      "district": "Guntur",
+      "village": "Tadikonda",
+      "areaAcres": 3.07,
+      "status": "POSSESSION_PENDING",
+      "statusColorHex": "#06b6d4",
+      "ownerName": "Jagan Mohan Rao S/o Narayana",
+      "compensation": {
+        "assessedRs": 8031120,
+        "paidRs": 8031120,
+        "paymentMode": "PFMS_DIRECT_BENEFIT_TRANSFER",
+        "pfmsTxnId": null,
+        "bankDisbursedDate": null,
+        "valuationAnomaly": false
+      },
+      "geoJsonPolygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              80.507,
+              16.437
+            ],
+            [
+              80.5088,
+              16.437
+            ],
+            [
+              80.5088,
+              16.4385
+            ],
+            [
+              80.507,
+              16.4385
+            ],
+            [
+              80.507,
+              16.437
+            ]
+          ]
+        ]
+      },
+      "possessionHandoverDate": null
+    },
+    {
+      "parcelId": "PARCEL-AP-5020",
+      "ulpin": "AP-GUN-0120-001",
+      "surveyNo": "140/3",
+      "projectId": "proj-nh48-expansion",
+      "projectName": "NH-48 6-Lane Access-Controlled Expressway Corridor Expansion",
+      "state": "Andhra Pradesh",
+      "district": "Guntur",
+      "village": "Tadikonda",
+      "areaAcres": 3.3,
+      "status": "ACQUIRED",
+      "statusColorHex": "#10b981",
+      "ownerName": "Satyavathi Devi W/o Narasa Reddy",
+      "compensation": {
+        "assessedRs": 8632800,
+        "paidRs": 8632800,
+        "paymentMode": "PFMS_DIRECT_BENEFIT_TRANSFER",
+        "pfmsTxnId": "PFMS-2024-AP-800020",
+        "bankDisbursedDate": "2024-08-14",
+        "valuationAnomaly": false
+      },
+      "geoJsonPolygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              80.51,
+              16.44
+            ],
+            [
+              80.5118,
+              16.44
+            ],
+            [
+              80.5118,
+              16.4415
+            ],
+            [
+              80.51,
+              16.4415
+            ],
+            [
+              80.51,
+              16.44
+            ]
+          ]
+        ]
+      },
+      "possessionHandoverDate": "2024-10-02"
+    },
+    {
+      "parcelId": "PARCEL-KA-5021",
+      "ulpin": "KA-TUM-0121-001",
+      "surveyNo": "141/1",
+      "projectId": "proj-solar-pavagada-kurnool",
+      "projectName": "Pavagada & Kurnool 1,000 MW Ultra Mega Solar Renewable Energy Park",
+      "state": "Karnataka",
+      "district": "Tumakuru",
+      "village": "Pavagada Sector-4",
+      "areaAcres": 3.53,
+      "status": "NOTIFIED",
+      "statusColorHex": "#3b82f6",
+      "ownerName": "Shivanna Gowda S/o Ningappa",
+      "compensation": {
+        "assessedRs": 9234480,
+        "paidRs": 0,
+        "paymentMode": "PFMS_DIRECT_BENEFIT_TRANSFER",
+        "pfmsTxnId": null,
+        "bankDisbursedDate": null,
+        "valuationAnomaly": false
+      },
+      "geoJsonPolygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.313,
+              14.163
+            ],
+            [
+              77.3148,
+              14.163
+            ],
+            [
+              77.3148,
+              14.1645
+            ],
+            [
+              77.313,
+              14.1645
+            ],
+            [
+              77.313,
+              14.163
+            ]
+          ]
+        ]
+      },
+      "possessionHandoverDate": null
+    },
+    {
+      "parcelId": "PARCEL-KA-5022",
+      "ulpin": "KA-TUM-0122-001",
+      "surveyNo": "142/2",
+      "projectId": "proj-solar-pavagada-kurnool",
+      "projectName": "Pavagada & Kurnool 1,000 MW Ultra Mega Solar Renewable Energy Park",
+      "state": "Karnataka",
+      "district": "Tumakuru",
+      "village": "Pavagada Sector-4",
+      "areaAcres": 3.76,
+      "status": "AWARDED",
+      "statusColorHex": "#8b5cf6",
+      "ownerName": "Basavaraju S/o Channabasappa",
+      "compensation": {
+        "assessedRs": 9836160,
+        "paidRs": 0,
+        "paymentMode": "PFMS_DIRECT_BENEFIT_TRANSFER",
+        "pfmsTxnId": null,
+        "bankDisbursedDate": null,
+        "valuationAnomaly": false
+      },
+      "geoJsonPolygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.316,
+              14.166
+            ],
+            [
+              77.3178,
+              14.166
+            ],
+            [
+              77.3178,
+              14.1675
+            ],
+            [
+              77.316,
+              14.1675
+            ],
+            [
+              77.316,
+              14.166
+            ]
+          ]
+        ]
+      },
+      "possessionHandoverDate": null
+    },
+    {
+      "parcelId": "PARCEL-KA-5023",
+      "ulpin": "KA-TUM-0123-001",
+      "surveyNo": "143/3",
+      "projectId": "proj-solar-pavagada-kurnool",
+      "projectName": "Pavagada & Kurnool 1,000 MW Ultra Mega Solar Renewable Energy Park",
+      "state": "Karnataka",
+      "district": "Tumakuru",
+      "village": "Pavagada Sector-4",
+      "areaAcres": 3.99,
+      "status": "COMPENSATION_PENDING",
+      "statusColorHex": "#f59e0b",
+      "ownerName": "Renukamma W/o Veerabhadrappa",
+      "compensation": {
+        "assessedRs": 10437840,
+        "paidRs": 0,
+        "paymentMode": "PFMS_DIRECT_BENEFIT_TRANSFER",
+        "pfmsTxnId": null,
+        "bankDisbursedDate": null,
+        "valuationAnomaly": false
+      },
+      "geoJsonPolygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.319,
+              14.169
+            ],
+            [
+              77.3208,
+              14.169
+            ],
+            [
+              77.3208,
+              14.1705
+            ],
+            [
+              77.319,
+              14.1705
+            ],
+            [
+              77.319,
+              14.169
+            ]
+          ]
+        ]
+      },
+      "possessionHandoverDate": null
+    },
+    {
+      "parcelId": "PARCEL-KA-5024",
+      "ulpin": "KA-TUM-0124-001",
+      "surveyNo": "144/1",
+      "projectId": "proj-solar-pavagada-kurnool",
+      "projectName": "Pavagada & Kurnool 1,000 MW Ultra Mega Solar Renewable Energy Park",
+      "state": "Karnataka",
+      "district": "Tumakuru",
+      "village": "Pavagada Sector-4",
+      "areaAcres": 4.22,
+      "status": "POSSESSION_PENDING",
+      "statusColorHex": "#06b6d4",
+      "ownerName": "Manjunatha Hegde S/o Ramachandra",
+      "compensation": {
+        "assessedRs": 11039520,
+        "paidRs": 11039520,
+        "paymentMode": "PFMS_DIRECT_BENEFIT_TRANSFER",
+        "pfmsTxnId": null,
+        "bankDisbursedDate": null,
+        "valuationAnomaly": false
+      },
+      "geoJsonPolygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.322,
+              14.172
+            ],
+            [
+              77.3238,
+              14.172
+            ],
+            [
+              77.3238,
+              14.1735
+            ],
+            [
+              77.322,
+              14.1735
+            ],
+            [
+              77.322,
+              14.172
+            ]
+          ]
+        ]
+      },
+      "possessionHandoverDate": null
+    },
+    {
+      "parcelId": "PARCEL-KA-5025",
+      "ulpin": "KA-TUM-0125-001",
+      "surveyNo": "145/2",
+      "projectId": "proj-solar-pavagada-kurnool",
+      "projectName": "Pavagada & Kurnool 1,000 MW Ultra Mega Solar Renewable Energy Park",
+      "state": "Karnataka",
+      "district": "Tumakuru",
+      "village": "Pavagada Sector-4",
+      "areaAcres": 1.65,
+      "status": "ACQUIRED",
+      "statusColorHex": "#10b981",
+      "ownerName": "Kumara Swamy S/o Mallikarjuna",
+      "compensation": {
+        "assessedRs": 4316400,
+        "paidRs": 4316400,
+        "paymentMode": "PFMS_DIRECT_BENEFIT_TRANSFER",
+        "pfmsTxnId": "PFMS-2024-KA-800025",
+        "bankDisbursedDate": "2024-08-14",
+        "valuationAnomaly": false
+      },
+      "geoJsonPolygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.325,
+              14.175
+            ],
+            [
+              77.3268,
+              14.175
+            ],
+            [
+              77.3268,
+              14.1765
+            ],
+            [
+              77.325,
+              14.1765
+            ],
+            [
+              77.325,
+              14.175
+            ]
+          ]
+        ]
+      },
+      "possessionHandoverDate": "2024-10-02"
+    },
+    {
+      "parcelId": "PARCEL-KA-5026",
+      "ulpin": "KA-TUM-0126-001",
+      "surveyNo": "146/3",
+      "projectId": "proj-solar-pavagada-kurnool",
+      "projectName": "Pavagada & Kurnool 1,000 MW Ultra Mega Solar Renewable Energy Park",
+      "state": "Karnataka",
+      "district": "Tumakuru",
+      "village": "Pavagada Sector-4",
+      "areaAcres": 1.88,
+      "status": "NOTIFIED",
+      "statusColorHex": "#3b82f6",
+      "ownerName": "Girijamma W/o Thimmegowda",
+      "compensation": {
+        "assessedRs": 4918080,
+        "paidRs": 0,
+        "paymentMode": "PFMS_DIRECT_BENEFIT_TRANSFER",
+        "pfmsTxnId": null,
+        "bankDisbursedDate": null,
+        "valuationAnomaly": false
+      },
+      "geoJsonPolygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.328,
+              14.178
+            ],
+            [
+              77.3298,
+              14.178
+            ],
+            [
+              77.3298,
+              14.1795
+            ],
+            [
+              77.328,
+              14.1795
+            ],
+            [
+              77.328,
+              14.178
+            ]
+          ]
+        ]
+      },
+      "possessionHandoverDate": null
+    },
+    {
+      "parcelId": "PARCEL-KA-5027",
+      "ulpin": "KA-TUM-0127-001",
+      "surveyNo": "147/1",
+      "projectId": "proj-solar-pavagada-kurnool",
+      "projectName": "Pavagada & Kurnool 1,000 MW Ultra Mega Solar Renewable Energy Park",
+      "state": "Karnataka",
+      "district": "Tumakuru",
+      "village": "Pavagada Sector-4",
+      "areaAcres": 2.11,
+      "status": "AWARDED",
+      "statusColorHex": "#8b5cf6",
+      "ownerName": "Chandrashekhar S/o Revanna",
+      "compensation": {
+        "assessedRs": 5519760,
+        "paidRs": 0,
+        "paymentMode": "PFMS_DIRECT_BENEFIT_TRANSFER",
+        "pfmsTxnId": null,
+        "bankDisbursedDate": null,
+        "valuationAnomaly": false
+      },
+      "geoJsonPolygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.331,
+              14.181
+            ],
+            [
+              77.3328,
+              14.181
+            ],
+            [
+              77.3328,
+              14.1825
+            ],
+            [
+              77.331,
+              14.1825
+            ],
+            [
+              77.331,
+              14.181
+            ]
+          ]
+        ]
+      },
+      "possessionHandoverDate": null
+    },
+    {
+      "parcelId": "PARCEL-KA-5028",
+      "ulpin": "KA-TUM-0128-001",
+      "surveyNo": "148/2",
+      "projectId": "proj-solar-pavagada-kurnool",
+      "projectName": "Pavagada & Kurnool 1,000 MW Ultra Mega Solar Renewable Energy Park",
+      "state": "Karnataka",
+      "district": "Tumakuru",
+      "village": "Pavagada Sector-4",
+      "areaAcres": 2.34,
+      "status": "COMPENSATION_PENDING",
+      "statusColorHex": "#f59e0b",
+      "ownerName": "Lakshminarayana S/o Venkataswamy",
+      "compensation": {
+        "assessedRs": 6121440,
+        "paidRs": 0,
+        "paymentMode": "PFMS_DIRECT_BENEFIT_TRANSFER",
+        "pfmsTxnId": null,
+        "bankDisbursedDate": null,
+        "valuationAnomaly": false
+      },
+      "geoJsonPolygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.334,
+              14.184
+            ],
+            [
+              77.3358,
+              14.184
+            ],
+            [
+              77.3358,
+              14.1855
+            ],
+            [
+              77.334,
+              14.1855
+            ],
+            [
+              77.334,
+              14.184
+            ]
+          ]
+        ]
+      },
+      "possessionHandoverDate": null
+    },
+    {
+      "parcelId": "PARCEL-KA-5029",
+      "ulpin": "KA-TUM-0129-001",
+      "surveyNo": "149/3",
+      "projectId": "proj-solar-pavagada-kurnool",
+      "projectName": "Pavagada & Kurnool 1,000 MW Ultra Mega Solar Renewable Energy Park",
+      "state": "Karnataka",
+      "district": "Tumakuru",
+      "village": "Pavagada Sector-4",
+      "areaAcres": 2.57,
+      "status": "POSSESSION_PENDING",
+      "statusColorHex": "#06b6d4",
+      "ownerName": "Shantha Kumari W/o Shankarappa",
+      "compensation": {
+        "assessedRs": 6723120,
+        "paidRs": 6723120,
+        "paymentMode": "PFMS_DIRECT_BENEFIT_TRANSFER",
+        "pfmsTxnId": null,
+        "bankDisbursedDate": null,
+        "valuationAnomaly": false
+      },
+      "geoJsonPolygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.337,
+              14.187
+            ],
+            [
+              77.3388,
+              14.187
+            ],
+            [
+              77.3388,
+              14.1885
+            ],
+            [
+              77.337,
+              14.1885
+            ],
+            [
+              77.337,
+              14.187
+            ]
+          ]
+        ]
+      },
+      "possessionHandoverDate": null
+    },
+    {
+      "parcelId": "PARCEL-KA-5030",
+      "ulpin": "KA-TUM-0130-001",
+      "surveyNo": "150/1",
+      "projectId": "proj-solar-pavagada-kurnool",
+      "projectName": "Pavagada & Kurnool 1,000 MW Ultra Mega Solar Renewable Energy Park",
+      "state": "Karnataka",
+      "district": "Tumakuru",
+      "village": "Pavagada Sector-4",
+      "areaAcres": 2.8,
+      "status": "ACQUIRED",
+      "statusColorHex": "#10b981",
+      "ownerName": "Nagendrappa S/o Kenchappa",
+      "compensation": {
+        "assessedRs": 7324800,
+        "paidRs": 7324800,
+        "paymentMode": "PFMS_DIRECT_BENEFIT_TRANSFER",
+        "pfmsTxnId": "PFMS-2024-KA-800030",
+        "bankDisbursedDate": "2024-08-14",
+        "valuationAnomaly": false
+      },
+      "geoJsonPolygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.34,
+              14.19
+            ],
+            [
+              77.3418,
+              14.19
+            ],
+            [
+              77.3418,
+              14.1915
+            ],
+            [
+              77.34,
+              14.1915
+            ],
+            [
+              77.34,
+              14.19
+            ]
+          ]
+        ]
+      },
+      "possessionHandoverDate": "2024-10-02"
+    },
+    {
+      "parcelId": "PARCEL-KA-5031",
+      "ulpin": "KA-TUM-0131-001",
+      "surveyNo": "151/2",
+      "projectId": "proj-solar-pavagada-kurnool",
+      "projectName": "Pavagada & Kurnool 1,000 MW Ultra Mega Solar Renewable Energy Park",
+      "state": "Karnataka",
+      "district": "Tumakuru",
+      "village": "Pavagada Sector-4",
+      "areaAcres": 3.03,
+      "status": "NOTIFIED",
+      "statusColorHex": "#3b82f6",
+      "ownerName": "Shivanna Gowda S/o Ningappa",
+      "compensation": {
+        "assessedRs": 7926480,
+        "paidRs": 0,
+        "paymentMode": "PFMS_DIRECT_BENEFIT_TRANSFER",
+        "pfmsTxnId": null,
+        "bankDisbursedDate": null,
+        "valuationAnomaly": false
+      },
+      "geoJsonPolygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.343,
+              14.193
+            ],
+            [
+              77.3448,
+              14.193
+            ],
+            [
+              77.3448,
+              14.1945
+            ],
+            [
+              77.343,
+              14.1945
+            ],
+            [
+              77.343,
+              14.193
+            ]
+          ]
+        ]
+      },
+      "possessionHandoverDate": null
+    },
+    {
+      "parcelId": "PARCEL-KA-5032",
+      "ulpin": "KA-TUM-0132-001",
+      "surveyNo": "152/3",
+      "projectId": "proj-solar-pavagada-kurnool",
+      "projectName": "Pavagada & Kurnool 1,000 MW Ultra Mega Solar Renewable Energy Park",
+      "state": "Karnataka",
+      "district": "Tumakuru",
+      "village": "Pavagada Sector-4",
+      "areaAcres": 3.26,
+      "status": "AWARDED",
+      "statusColorHex": "#8b5cf6",
+      "ownerName": "Basavaraju S/o Channabasappa",
+      "compensation": {
+        "assessedRs": 8528160,
+        "paidRs": 0,
+        "paymentMode": "PFMS_DIRECT_BENEFIT_TRANSFER",
+        "pfmsTxnId": null,
+        "bankDisbursedDate": null,
+        "valuationAnomaly": false
+      },
+      "geoJsonPolygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.346,
+              14.196
+            ],
+            [
+              77.3478,
+              14.196
+            ],
+            [
+              77.3478,
+              14.1975
+            ],
+            [
+              77.346,
+              14.1975
+            ],
+            [
+              77.346,
+              14.196
+            ]
+          ]
+        ]
+      },
+      "possessionHandoverDate": null
+    },
+    {
+      "parcelId": "PARCEL-KA-5033",
+      "ulpin": "KA-TUM-0133-001",
+      "surveyNo": "153/1",
+      "projectId": "proj-solar-pavagada-kurnool",
+      "projectName": "Pavagada & Kurnool 1,000 MW Ultra Mega Solar Renewable Energy Park",
+      "state": "Karnataka",
+      "district": "Tumakuru",
+      "village": "Pavagada Sector-4",
+      "areaAcres": 3.49,
+      "status": "COMPENSATION_PENDING",
+      "statusColorHex": "#f59e0b",
+      "ownerName": "Renukamma W/o Veerabhadrappa",
+      "compensation": {
+        "assessedRs": 9129840,
+        "paidRs": 0,
+        "paymentMode": "PFMS_DIRECT_BENEFIT_TRANSFER",
+        "pfmsTxnId": null,
+        "bankDisbursedDate": null,
+        "valuationAnomaly": false
+      },
+      "geoJsonPolygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.349,
+              14.199
+            ],
+            [
+              77.3508,
+              14.199
+            ],
+            [
+              77.3508,
+              14.2005
+            ],
+            [
+              77.349,
+              14.2005
+            ],
+            [
+              77.349,
+              14.199
+            ]
+          ]
+        ]
+      },
+      "possessionHandoverDate": null
+    },
+    {
+      "parcelId": "PARCEL-KA-5034",
+      "ulpin": "KA-TUM-0134-001",
+      "surveyNo": "154/2",
+      "projectId": "proj-solar-pavagada-kurnool",
+      "projectName": "Pavagada & Kurnool 1,000 MW Ultra Mega Solar Renewable Energy Park",
+      "state": "Karnataka",
+      "district": "Tumakuru",
+      "village": "Pavagada Sector-4",
+      "areaAcres": 3.72,
+      "status": "POSSESSION_PENDING",
+      "statusColorHex": "#06b6d4",
+      "ownerName": "Manjunatha Hegde S/o Ramachandra",
+      "compensation": {
+        "assessedRs": 9731520,
+        "paidRs": 9731520,
+        "paymentMode": "PFMS_DIRECT_BENEFIT_TRANSFER",
+        "pfmsTxnId": null,
+        "bankDisbursedDate": null,
+        "valuationAnomaly": false
+      },
+      "geoJsonPolygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.352,
+              14.202
+            ],
+            [
+              77.3538,
+              14.202
+            ],
+            [
+              77.3538,
+              14.2035
+            ],
+            [
+              77.352,
+              14.2035
+            ],
+            [
+              77.352,
+              14.202
+            ]
+          ]
+        ]
+      },
+      "possessionHandoverDate": null
+    },
+    {
+      "parcelId": "PARCEL-KA-5035",
+      "ulpin": "KA-TUM-0135-001",
+      "surveyNo": "155/3",
+      "projectId": "proj-solar-pavagada-kurnool",
+      "projectName": "Pavagada & Kurnool 1,000 MW Ultra Mega Solar Renewable Energy Park",
+      "state": "Karnataka",
+      "district": "Tumakuru",
+      "village": "Pavagada Sector-4",
+      "areaAcres": 3.95,
+      "status": "ACQUIRED",
+      "statusColorHex": "#10b981",
+      "ownerName": "Kumara Swamy S/o Mallikarjuna",
+      "compensation": {
+        "assessedRs": 10333200,
+        "paidRs": 10333200,
+        "paymentMode": "PFMS_DIRECT_BENEFIT_TRANSFER",
+        "pfmsTxnId": "PFMS-2024-KA-800035",
+        "bankDisbursedDate": "2024-08-14",
+        "valuationAnomaly": false
+      },
+      "geoJsonPolygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.355,
+              14.205
+            ],
+            [
+              77.3568,
+              14.205
+            ],
+            [
+              77.3568,
+              14.2065
+            ],
+            [
+              77.355,
+              14.2065
+            ],
+            [
+              77.355,
+              14.205
+            ]
+          ]
+        ]
+      },
+      "possessionHandoverDate": "2024-10-02"
+    },
+    {
+      "parcelId": "PARCEL-KA-5036",
+      "ulpin": "KA-TUM-0136-001",
+      "surveyNo": "156/1",
+      "projectId": "proj-solar-pavagada-kurnool",
+      "projectName": "Pavagada & Kurnool 1,000 MW Ultra Mega Solar Renewable Energy Park",
+      "state": "Karnataka",
+      "district": "Tumakuru",
+      "village": "Pavagada Sector-4",
+      "areaAcres": 4.18,
+      "status": "NOTIFIED",
+      "statusColorHex": "#3b82f6",
+      "ownerName": "Girijamma W/o Thimmegowda",
+      "compensation": {
+        "assessedRs": 10934880,
+        "paidRs": 0,
+        "paymentMode": "PFMS_DIRECT_BENEFIT_TRANSFER",
+        "pfmsTxnId": null,
+        "bankDisbursedDate": null,
+        "valuationAnomaly": false
+      },
+      "geoJsonPolygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.358,
+              14.208
+            ],
+            [
+              77.3598,
+              14.208
+            ],
+            [
+              77.3598,
+              14.2095
+            ],
+            [
+              77.358,
+              14.2095
+            ],
+            [
+              77.358,
+              14.208
+            ]
+          ]
+        ]
+      },
+      "possessionHandoverDate": null
+    },
+    {
+      "parcelId": "PARCEL-KA-5037",
+      "ulpin": "KA-TUM-0137-001",
+      "surveyNo": "157/2",
+      "projectId": "proj-solar-pavagada-kurnool",
+      "projectName": "Pavagada & Kurnool 1,000 MW Ultra Mega Solar Renewable Energy Park",
+      "state": "Karnataka",
+      "district": "Tumakuru",
+      "village": "Pavagada Sector-4",
+      "areaAcres": 1.61,
+      "status": "AWARDED",
+      "statusColorHex": "#8b5cf6",
+      "ownerName": "Chandrashekhar S/o Revanna",
+      "compensation": {
+        "assessedRs": 4211760,
+        "paidRs": 0,
+        "paymentMode": "PFMS_DIRECT_BENEFIT_TRANSFER",
+        "pfmsTxnId": null,
+        "bankDisbursedDate": null,
+        "valuationAnomaly": false
+      },
+      "geoJsonPolygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.361,
+              14.211
+            ],
+            [
+              77.3628,
+              14.211
+            ],
+            [
+              77.3628,
+              14.2125
+            ],
+            [
+              77.361,
+              14.2125
+            ],
+            [
+              77.361,
+              14.211
+            ]
+          ]
+        ]
+      },
+      "possessionHandoverDate": null
+    },
+    {
+      "parcelId": "PARCEL-KA-5038",
+      "ulpin": "KA-TUM-0138-001",
+      "surveyNo": "158/3",
+      "projectId": "proj-solar-pavagada-kurnool",
+      "projectName": "Pavagada & Kurnool 1,000 MW Ultra Mega Solar Renewable Energy Park",
+      "state": "Karnataka",
+      "district": "Tumakuru",
+      "village": "Pavagada Sector-4",
+      "areaAcres": 1.84,
+      "status": "COMPENSATION_PENDING",
+      "statusColorHex": "#f59e0b",
+      "ownerName": "Lakshminarayana S/o Venkataswamy",
+      "compensation": {
+        "assessedRs": 4813440,
+        "paidRs": 0,
+        "paymentMode": "PFMS_DIRECT_BENEFIT_TRANSFER",
+        "pfmsTxnId": null,
+        "bankDisbursedDate": null,
+        "valuationAnomaly": false
+      },
+      "geoJsonPolygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.364,
+              14.214
+            ],
+            [
+              77.3658,
+              14.214
+            ],
+            [
+              77.3658,
+              14.2155
+            ],
+            [
+              77.364,
+              14.2155
+            ],
+            [
+              77.364,
+              14.214
+            ]
+          ]
+        ]
+      },
+      "possessionHandoverDate": null
+    },
+    {
+      "parcelId": "PARCEL-KA-5039",
+      "ulpin": "KA-TUM-0139-001",
+      "surveyNo": "159/1",
+      "projectId": "proj-solar-pavagada-kurnool",
+      "projectName": "Pavagada & Kurnool 1,000 MW Ultra Mega Solar Renewable Energy Park",
+      "state": "Karnataka",
+      "district": "Tumakuru",
+      "village": "Pavagada Sector-4",
+      "areaAcres": 2.07,
+      "status": "POSSESSION_PENDING",
+      "statusColorHex": "#06b6d4",
+      "ownerName": "Shantha Kumari W/o Shankarappa",
+      "compensation": {
+        "assessedRs": 5415120,
+        "paidRs": 5415120,
+        "paymentMode": "PFMS_DIRECT_BENEFIT_TRANSFER",
+        "pfmsTxnId": null,
+        "bankDisbursedDate": null,
+        "valuationAnomaly": false
+      },
+      "geoJsonPolygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.367,
+              14.217
+            ],
+            [
+              77.3688,
+              14.217
+            ],
+            [
+              77.3688,
+              14.2185
+            ],
+            [
+              77.367,
+              14.2185
+            ],
+            [
+              77.367,
+              14.217
+            ]
+          ]
+        ]
+      },
+      "possessionHandoverDate": null
+    },
+    {
+      "parcelId": "PARCEL-KA-5040",
+      "ulpin": "KA-TUM-0140-001",
+      "surveyNo": "160/2",
+      "projectId": "proj-solar-pavagada-kurnool",
+      "projectName": "Pavagada & Kurnool 1,000 MW Ultra Mega Solar Renewable Energy Park",
+      "state": "Karnataka",
+      "district": "Tumakuru",
+      "village": "Pavagada Sector-4",
+      "areaAcres": 2.3,
+      "status": "ACQUIRED",
+      "statusColorHex": "#10b981",
+      "ownerName": "Nagendrappa S/o Kenchappa",
+      "compensation": {
+        "assessedRs": 6016800,
+        "paidRs": 6016800,
+        "paymentMode": "PFMS_DIRECT_BENEFIT_TRANSFER",
+        "pfmsTxnId": "PFMS-2024-KA-800040",
+        "bankDisbursedDate": "2024-08-14",
+        "valuationAnomaly": false
+      },
+      "geoJsonPolygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.37,
+              14.22
+            ],
+            [
+              77.3718,
+              14.22
+            ],
+            [
+              77.3718,
+              14.2215
+            ],
+            [
+              77.37,
+              14.2215
+            ],
+            [
+              77.37,
+              14.22
+            ]
+          ]
+        ]
+      },
+      "possessionHandoverDate": "2024-10-02"
+    }
+  ]
+}

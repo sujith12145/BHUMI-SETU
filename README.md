@@ -36,3 +36,14 @@ State Officer	Monitor district progress, delays and escalations
 National Officer	Monitor nationwide progress and publish approved statistics
 National Auditor	Inspect records, evidence and workflow history
 Surveyors can submit work for their assigned parcels or available district-pool parcels.
+  | Role | Responsibilities |
+|---|---|
+| Administrator | Create staff accounts, manage access and review security logs |
+| Project Agency | Submit projects, upload plans, correct proposals and acknowledge handover |
+| District Collector | Approve proposals, assign surveyors, issue notifications and awards, authorize possession |
+| Field Surveyor | Verify parcels, capture GPS coordinates, record observations and upload evidence |
+| Finance Officer | Record compensation and reconcile treasury evidence |
+| R&R Officer | Manage rehabilitation and family benefits |
+| State Officer | Monitor district progress, delays and escalations |
+| National Officer | Monitor nationwide progress and publish approved statistics |
+| National Auditor | Inspect records, evidence and workflow history |

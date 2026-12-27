@@ -1,6 +1,7 @@
 import {createPublicKey,verify} from 'node:crypto'
 import {readFileSync} from 'node:fs'
 import {check} from './workflow.mjs'
+import {scopeSQL} from './permissions.mjs'
 import {simpleRing} from '../../src/register/ring.mjs'
 
 const day=()=>new Date(Date.now()+19800000).toISOString().slice(0,10)
@@ -49,16 +50,25 @@ export function createServices(store,options={}) {
       return snapshot
     })
   }
+  let recentPreview
   function preview(user) {
-    const projects=store.list(user).filter(p=>p.stage!=='Rejected')
-    const totals={projects:projects.length,proposed:0,acquired:0,possession:0}
-    for(const p of projects) for(const t of p.parcels) {
-      totals.proposed+=t.area
-      if(t.awardedAt) totals.acquired+=t.area
-      if(t.possessedAt) totals.possession+=t.area
+    check(user.role==='National','National officer required.',403)
+    const tag=store.tag(user)
+    if(recentPreview?.tag===tag)return recentPreview
+    const totals={projects:0,proposed:0,acquired:0,possession:0}
+    for(const row of db.prepare('SELECT id,data FROM projects ORDER BY rowid DESC').iterate()) {
+      const p=open(row.data,'case:'+row.id)
+      if(p.stage==='Rejected')continue
+      totals.projects++
+      for(const t of p.parcels) {
+        totals.proposed+=t.area
+        if(t.awardedAt) totals.acquired+=t.area
+        if(t.possessedAt) totals.possession+=t.area
+      }
     }
     for(const k in totals)totals[k]=Number(totals[k].toFixed(4))
-    return {tag:store.tag(user),totals}
+    recentPreview={tag,totals}
+    return recentPreview
   }
   const scope=u=>vault.index(JSON.stringify(['exchange',u.role,u.state,u.district]))
   function verified(user,body) {
@@ -144,11 +154,19 @@ export function createServices(store,options={}) {
       return result
     })
   }
+  // Rescan all deadlines on startup and when the calendar date changes in
+  // India. Between those scans only newly written cases need inspection.
+  let lastDay,lastChange
   function schedule(){
     const now=day()
+    const head=db.prepare('SELECT coalesce(max(seq),0) AS n FROM latest_change').get().n
+    if(now===lastDay&&head===lastChange)return
+    const rows=now===lastDay&&head>lastChange
+      ?db.prepare('SELECT p.id,p.data FROM latest_change c JOIN projects p ON p.id=c.project WHERE c.seq>?').iterate(lastChange)
+      :db.prepare('SELECT id,data FROM projects').iterate()
     const deadline=new Date(Date.parse(now)+7*86400000).toISOString().slice(0,10)
     const insert=db.prepare('INSERT OR IGNORE INTO reminders(id,project,data) VALUES (?,?,?)')
-    for(const row of db.prepare('SELECT id,data FROM projects').iterate()){
+    for(const row of rows){
       const p=open(row.data,'case:'+row.id)
       const due=dueOf(p)
       if(!active(p)||due>deadline)continue
@@ -157,6 +175,8 @@ export function createServices(store,options={}) {
       const record={id,event,at:timestamp(),project:p.id,due,role:event==='escalation'?'State':p.correctionDue?'Agency':'Collector'}
       if(insert.run(id,p.id,seal(record,'alert:'+id)).changes) audit(null,'deadline.'+event,{id,due},p.id)
     }
+    lastDay=now
+    lastChange=head
   }
   let running=false,closed=false
   async function deliver(){
@@ -218,8 +238,9 @@ export function createServices(store,options={}) {
     }
     if(path==='/api/v1/reminders'&&!body){
       schedule()
-      const ids=new Set(store.list(user).map(p=>p.id))
-      const rows=db.prepare('SELECT * FROM reminders ORDER BY rowid DESC').all().filter(r=>ids.has(r.project)).slice(0,250)
+      const [filter,...params]=scopeSQL(vault,user)
+      const rows=db.prepare('SELECT r.* FROM reminders r JOIN projects p ON p.id=r.project WHERE '+filter+
+        ' ORDER BY r.rowid DESC LIMIT 250').all(...params)
       const items=rows.map(r=>({...open(r.data,'alert:'+r.id),delivery:!gateway?'In app':r.sent===-1?'Superseded':r.sent?'Gateway accepted':r.attempts===6?'Failed':r.attempts?'Retry pending':'Queued'}))
       audit(user,'deadlines.read',{count:items.length})
       return {items}

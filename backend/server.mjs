@@ -5,6 +5,7 @@ import {createServer as createTLS} from 'node:https'
 import {existsSync,createReadStream,readFileSync,statSync} from 'node:fs'
 import {resolve,extname} from 'node:path'
 import {createRegisterMiddleware} from './register/index.mjs'
+import {createScreening} from './register/screening.mjs'
 
 const env=process.env
 const production=process.argv.includes('--production')||env.NODE_ENV==='production'
@@ -13,15 +14,29 @@ const origin=production?env.BHUMI_ORIGIN:undefined
 const port=Number(env.BHUMI_PORT||5174)
 const files=resolve('dist')
 const launch=process.argv.includes('--interactive')
+const hosted=production&&origin&&new URL(origin).protocol==='https:'&&
+  !['localhost','127.0.0.1','[::1]'].includes(new URL(origin).hostname)
 if(!bootstrap&&!existsSync(resolve(files,'index.html')))throw Error('Build the application with npm run build before starting.')
 if(production&&!env.BHUMI_DB_PATH)throw Error('BHUMI_DB_PATH is required in production. Use a separate persistent volume.')
 if(production&&!bootstrap&&!(env.BHUMI_CERT_FILE&&env.BHUMI_TLS_KEY_FILE)&&env.BHUMI_TLS_PROXY!=='1')
   throw Error('Configure a TLS certificate and key or an HTTPS proxy on this host.')
 if(production && launch)throw Error('Interactive startup is local only.')
+if(hosted){
+  const text=(value,max)=>value?.trim()&&value.length<=max&&!/[\p{Cc}<>]/u.test(value)
+  const address=value=>text(value,254)&&/^[\w.+-]+@[\w.-]+\.[a-zA-Z]{2,}$/.test(value)&&!value.toLowerCase().endsWith('@bhumi.local')
+  if(!text(env.BHUMI_OPERATOR_NAME,160)||!text(env.BHUMI_RETENTION_NOTICE,500)||!address(env.BHUMI_SUPPORT_EMAIL))
+    throw Error('Configure BHUMI_OPERATOR_NAME, BHUMI_SUPPORT_EMAIL and BHUMI_RETENTION_NOTICE before hosting.')
+  if(!env.BHUMI_CLAMD_SOCKET)throw Error('Hosted registers require BHUMI_CLAMD_SOCKET for document screening.')
+  if(!text(env.BHUMI_ADMIN_NAME,120)||!address(env.BHUMI_ADMIN_EMAIL))
+    throw Error('Configure a named first administrator and verified address.')
+}
+const screening=env.BHUMI_CLAMD_SOCKET?createScreening(env.BHUMI_CLAMD_SOCKET):undefined
 if(launch && !process.stdin.isTTY)throw Error('Open this launcher in a private terminal.')
 const register=createRegisterMiddleware({
   dbPath:env.BHUMI_DB_PATH,production,origin,worker:false,trustFile:env.BHUMI_TRUST_FILE,
   localPairing:!production,
+  support:{contact:env.BHUMI_SUPPORT_EMAIL,operator:env.BHUMI_OPERATOR_NAME,retention:env.BHUMI_RETENTION_NOTICE},
+  screening,
   alertGateway:env.BHUMI_ALERT_URL?{url:env.BHUMI_ALERT_URL,token:readFileSync(env.BHUMI_ALERT_TOKEN_FILE,'utf8').trim()}:undefined,
 })
 async function pairBrowser(){
@@ -70,7 +85,7 @@ if(bootstrap) {
   const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8',
     '.woff2':'font/woff2','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.pdf':'application/pdf'}
   const known=new Set(['/','/index.html','/manifest.json','/favicon.svg','/sw.js','/proposal.pdf'])
-  function handle(req,res){
+  async function handle(req,res){
     res.setHeader('Content-Security-Policy',"default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'")
     res.setHeader('X-Content-Type-Options','nosniff')
     res.setHeader('X-Frame-Options','DENY')
@@ -89,7 +104,7 @@ if(bootstrap) {
     if(req.method!=='GET'&&req.method!=='HEAD'){res.writeHead(405);return res.end()}
     if(path==='/healthz'){res.writeHead(200);return res.end('ok')}
     if(path==='/readyz'){
-      const ok=register.ready()
+      const ok=register.ready()&&(!screening||await screening.ready())
       res.writeHead(ok?200:503)
       return res.end(ok?'ready':'unavailable')
     }
@@ -110,7 +125,23 @@ if(bootstrap) {
     createReadStream(file).on('error',()=>res.destroy()).pipe(res)
   }
   const direct=production && env.BHUMI_TLS_PROXY!=='1'
-  const server=direct?createTLS({cert:readFileSync(env.BHUMI_CERT_FILE),key:readFileSync(env.BHUMI_TLS_KEY_FILE),minVersion:'TLSv1.2'},handle):createServer(handle)
+  const respond=(req,res)=>{
+    if(hosted){
+      // Keep operator metrics independent of case evidence. Never put request
+      // URLs, identifiers, cookies, addresses or payloads in container logs.
+      const start=performance.now()
+      const group=req.url.startsWith('/api/auth/')?'identity':req.url.startsWith('/api/')?'register':'site'
+      res.once('close',()=>console.log(JSON.stringify({at:new Date().toISOString(),group,
+        status:res.writableFinished?res.statusCode:499,ms:Math.round(performance.now()-start)})))
+    }
+    handle(req,res).catch(()=>{
+      if(res.headersSent)return res.destroy()
+      res.writeHead(500);res.end('Service unavailable')
+    })
+  }
+  const server=direct?createTLS({cert:readFileSync(env.BHUMI_CERT_FILE),key:readFileSync(env.BHUMI_TLS_KEY_FILE),minVersion:'TLSv1.2'},respond):createServer(respond)
+  server.on('connection',socket=>socket.setTimeout(60000,()=>socket.destroy()))
+  server.maxConnections=512
   server.requestTimeout=30000
   server.headersTimeout=10000
   server.keepAliveTimeout=5000

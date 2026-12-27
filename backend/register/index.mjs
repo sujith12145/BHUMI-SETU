@@ -1,6 +1,7 @@
 import { openStore } from './store.mjs'
 import { createAuth } from './auth.mjs'
-import { check, RegisterError } from './workflow.mjs'
+import { check, checkAction, RegisterError } from './workflow.mjs'
+import {decodeUpload} from './uploads.mjs'
 import { createServices } from './services.mjs'
 
 async function readJSON(req,limit) {
@@ -29,9 +30,28 @@ export function createRegisterMiddleware(options={}) {
   if (production && (!origin || new URL(origin).protocol!=='https:' || new URL(origin).origin!==origin))
     throw Error('Production requires BHUMI_ORIGIN set to the exact HTTPS origin.')
   const store=openStore(options)
+  const hosted=production&&!['localhost','127.0.0.1','[::1]'].includes(new URL(origin).hostname)
   const {db,audit,vault}=store
   const auth=createAuth({db,vault,audit,secure:production,localPairing:options.localPairing===true})
   const services=createServices(store,options)
+  const support=options.support??{}
+  const info=value=>typeof value==='string'&&!/[\p{Cc}<>]/u.test(value)?value.trim():''
+  const contact=info(support.contact)
+  const publicInfo={
+    contact:contact.length<=254&&/^[\w.+-]+@[\w.-]+\.[a-zA-Z]{2,}$/.test(contact)?contact:'',
+    operator:info(support.operator).slice(0,160),retention:info(support.retention).slice(0,500),
+  }
+  const screen=options.screening
+  async function inspect(req,user,bytes,operation){
+    if(!screen)return
+    try{await screen.scan(bytes)}
+    catch(error){
+      const flagged=error.status===422
+      audit(user,flagged?'file.blocked':'file.unavailable',{operation})
+      throw new RegisterError(flagged?422:503,flagged?'File screening blocked this document. Contact your security team.':'File screening unavailable. Please retry later.')
+    }
+    check(auth.principal(req).id===user.id,'Session changed. Sign in again.',401)
+  }
   async function middleware(req,res,next) {
     const path=req.url.split('?')[0]
     if (!path.startsWith('/api/')) return next()
@@ -48,6 +68,7 @@ export function createRegisterMiddleware(options={}) {
         check(req.headers.origin===(origin||'http://'+host),'Use the registered site origin.',403)
       check(!req.headers['x-demo-role'],'Demo roles are disabled.',403)
       const post=req.method==='POST'
+      if(path==='/api/v1/support'&&!post) return send(res,200,publicInfo)
       if(path==='/api/v1/public'&&!post) return send(res,200,services.published())
       if(path.startsWith('/api/auth/')&&path!=='/api/auth/audit'){
         const body=post?await readJSON(req,8192):undefined
@@ -67,6 +88,14 @@ export function createRegisterMiddleware(options={}) {
         return send(res,200,{events:store.events()})
       }
       check(user.role!=='Admin','Administrators have no register access.',403)
+      if(path==='/api/v1/surveyors'&&!post)return send(res,200,{staff:auth.surveyors(user)})
+      if(!post&&path==='/api/v1/register/page'){
+        const search=new URL(req.url,'http://localhost').searchParams
+        const result=store.page(user,search,req.headers['if-none-match'])
+        if(!search.has('cursor'))res.setHeader('ETag',result.tag)
+        if(result.unchanged){res.statusCode=304;return res.end()}
+        return send(res,200,result)
+      }
       const body=post?await readJSON(req,5*1024*1024):undefined
       if(post) {
         const fresh=auth.principal(req)
@@ -100,17 +129,26 @@ export function createRegisterMiddleware(options={}) {
         const tag=store.tag(user)
         res.setHeader('ETag',tag)
         if(req.headers['if-none-match']===tag){ res.statusCode=304;return res.end() }
-        const projects=store.list(user)
+        const projects=store.list(user,hosted)
         audit(user,'list',{count:projects.length,tag})
         return send(res,200,projects)
       }
       if(!post&&fileId){
         const file=store.file(user,store.read(user,id),fileId)
+        await inspect(req,user,file.data,'download')
+        audit(user,'download',{id:fileId},id)
         res.setHeader('Content-Type',file.mime)
         res.setHeader('Content-Disposition',"attachment; filename*=UTF-8''"+encodeURIComponent(file.name))
         return res.end(file.data)
       }
-      if(post&&!fileId)return send(res,200,store.save(user,id,body))
+      if(post&&!fileId){
+        if(body.file&&screen){
+          checkAction(user.role,id?body.action:'submit')
+          if(id)store.read(user,id)
+          await inspect(req,user,decodeUpload(body.file).bytes,'upload')
+        }
+        return send(res,200,store.save(user,id,body,auth.surveyors))
+      }
       throw new RegisterError(405,'Method not allowed.')
     } catch (error) {
       if(error instanceof RegisterError) {

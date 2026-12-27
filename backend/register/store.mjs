@@ -18,6 +18,17 @@ CREATE TABLE IF NOT EXISTS projects(
   id TEXT PRIMARY KEY,search_key TEXT UNIQUE,state TEXT NOT NULL,district TEXT NOT NULL,
   agency TEXT NOT NULL,data TEXT NOT NULL);
 CREATE INDEX IF NOT EXISTS scope ON projects(state,district,agency);
+CREATE INDEX IF NOT EXISTS district_scope ON projects(state,district);
+CREATE INDEX IF NOT EXISTS state_scope ON projects(state);
+CREATE TABLE IF NOT EXISTS latest_change(
+  seq INTEGER PRIMARY KEY AUTOINCREMENT, project TEXT UNIQUE NOT NULL REFERENCES projects(id));
+CREATE TRIGGER IF NOT EXISTS new_case_change AFTER INSERT ON projects BEGIN
+  INSERT INTO latest_change(project) VALUES(NEW.id);
+END;
+CREATE TRIGGER IF NOT EXISTS case_change AFTER UPDATE OF data ON projects BEGIN
+  DELETE FROM latest_change WHERE project=NEW.id;
+  INSERT INTO latest_change(project) VALUES(NEW.id);
+END;
 CREATE TABLE IF NOT EXISTS documents(
   id TEXT PRIMARY KEY,project TEXT NOT NULL REFERENCES projects(id),bytes BLOB NOT NULL);
 CREATE TABLE IF NOT EXISTS receipts(
@@ -79,10 +90,65 @@ export function openStore({production=false,dbPath=resolve('.local-data','staff.
     check(p&&allowed(user,p),'Project not found in this jurisdiction.',404)
     return p
   }
-  function list(user) {
+  function list(user,bounded=false) {
     const [filter,...params]=scopeSQL(vault,user)
-    return db.prepare('SELECT id,data FROM projects WHERE '+filter+' ORDER BY rowid DESC').all(...params)
-      .map(r=>visibleProject(user,open(r.data,'case:'+r.id)))
+    const projects=[]
+    let bytes=0
+    for(const row of db.prepare('SELECT id,data FROM projects WHERE '+filter+' ORDER BY rowid DESC').iterate(...params)){
+      bytes+=row.data.length
+      check(!bounded||(projects.length<250&&bytes<=4*1024*1024),'Large register. Use /api/v1/register/page to retrieve cases.',413)
+      projects.push(visibleProject(user,open(row.data,'case:'+row.id)))
+    }
+    return projects
+  }
+  const tag=u=>'"'+vault.index(u.id+':'+db.prepare('SELECT tag FROM revision').get().tag)+'"'
+  // Row IDs provide stable newest-first paging while new cases arrive. For
+  // refreshes, only transfer cases changed since the first page was read.
+  // Jurisdictions cannot change, and closed cases remain in the register.
+  function page(user,search,ifNoneMatch){
+    const limit=Number(search.get('limit')??100)
+    check(Number.isInteger(limit)&&limit>0&&limit<=100,'Choose a page size from 1 to 100.')
+    const encode=(value,type)=>Buffer.from(seal(value,type+':'+user.id),'base64').toString('base64url')
+    const decode=(value,type)=>{
+      check(value&&value.length<=1024&&/^[\w-]+$/.test(value),'Invalid page token.')
+      try{return open(Buffer.from(value,'base64url').toString('base64'),type+':'+user.id)}
+      catch{check(false,'This page token is invalid. Refresh the register.')}
+    }
+    const cursor=search.get('cursor')
+    check(cursor===null||!search.has('since'),'Use the page cursor on its own.')
+    const current=tag(user)
+    const head=db.prepare('SELECT coalesce(max(seq),0) AS n FROM latest_change').get().n
+    let state
+    if(cursor!==null){
+      state=decode(cursor,'page')
+      check(state.expires>Date.now()&&state.limit===limit,'Page expired or page size changed. Refresh the register.',409)
+    }else{
+      const since=search.has('since')?decode(search.get('since'),'changes'):null
+      if(ifNoneMatch===current)return {tag:current,unchanged:true}
+      state={tag:current,head,since:since!==null&&since<=head?since:null,limit,expires:Date.now()+15*60000}
+    }
+    const partial=state.since!==null
+    const [filter,...params]=scopeSQL(vault,user)
+    // Each page is checked against the current account. No client-supplied
+    // project or scope field participates in the permission decision.
+    const statement=partial?
+      'SELECT p.id,p.data,c.seq AS position FROM latest_change c JOIN projects p ON p.id=c.project WHERE '+filter+
+        ' AND c.seq>? AND c.seq<=? ORDER BY c.seq DESC LIMIT ?':
+      'SELECT id,data,rowid AS position FROM projects WHERE '+filter+' AND rowid<=? ORDER BY rowid DESC LIMIT ?'
+    const window=partial?[state.since,state.before??state.head]:[state.before??Number.MAX_SAFE_INTEGER]
+    const projects=[]
+    let nextCursor=null,bytes=0,last
+    for(const row of db.prepare(statement).iterate(...params,...window,limit+1)){
+      if(projects.length===limit || (projects.length&&bytes+row.data.length>4*1024*1024)){
+        nextCursor=encode({...state,before:last-1},'page')
+        break
+      }
+      projects.push(visibleProject(user,open(row.data,'case:'+row.id)))
+      bytes+=row.data.length
+      last=row.position
+    }
+    audit(user,'list.page',{count:projects.length,partial,continued:cursor!==null})
+    return {projects,nextCursor,tag:state.tag,partial,sync:encode(state.head,'changes')}
   }
   function bump() {db.prepare('UPDATE revision SET tag=?').run(randomUUID())}
   function write(p) {
@@ -102,10 +168,9 @@ export function openStore({production=false,dbPath=resolve('.local-data','staff.
     check(row,'File not found.',404)
     const data=vault.openBytes(row.bytes,'file:'+p.id+':'+id)
     check(digest(data)===d.hash,'Document integrity check failed.',500)
-    audit(user,'download',{id},p.id)
     return {...d,data}
   }
-  function save(user,id,body) {
+  function save(user,id,body,resolveSurveyor) {
     const {requestId}=body
     check(typeof requestId==='string' && requestId.trim() && requestId.length<=128,'A request ID is required.')
     const command=id?body:{action:'submit',note:'Proposal submitted',version:0,file:body.file}
@@ -126,7 +191,12 @@ export function openStore({production=false,dbPath=resolve('.local-data','staff.
       const identity=vault.index('submitter:'+user.email)
       if(['approve','return','reject'].includes(command.action))
         check(!p.submittedByIndex?.includes(identity),'You cannot review your own submission.',403)
-      applyCommand(p,user.role,command,at,user)
+      let assignee
+      if(command.action==='assign'||(command.action==='approve'&&command.surveyorId)){
+        check(typeof command.surveyorId==='string'&&command.surveyorId.length<=80,'Choose a field surveyor.')
+        if(command.surveyorId)assignee=resolveSurveyor(user,command.surveyorId)
+      }
+      applyCommand(p,user.role,command,at,user,assignee)
       check(allowed(user,p),'This revision is outside your assigned jurisdiction.',403)
       if (['submit','resubmit'].includes(command.action))
         p.submittedByIndex=[...new Set([...(p.submittedByIndex??[]),identity])]
@@ -156,7 +226,6 @@ export function openStore({production=false,dbPath=resolve('.local-data','staff.
       return visibleProject(user,p)
     })
   }
-  return {db,vault,audit,events,list,save,read,file,write,bump,tx,seal,open,
-    tag:u=>'"'+vault.index(u.id+':'+db.prepare('SELECT tag FROM revision').get().tag)+'"',
+  return {db,vault,audit,events,list,page,save,read,file,write,bump,tx,seal,open,tag,
     close:()=>db.close()}
 }

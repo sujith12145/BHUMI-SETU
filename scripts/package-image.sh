@@ -18,21 +18,28 @@ if(JSON.stringify(r.Metadata.DiffIDs)!==process.argv[1] || !r.Results?.some(v=>v
   !r.Results.some(v=>v.Class==="lang-pkgs") ||
   r.Results.some(x=>x.Vulnerabilities?.some(v=>["HIGH","CRITICAL"].includes(v.Severity))))process.exit(1)
 console.log(r.Metadata.ImageID)
-' "$layers" < output/release/image-audit.json)
+' "$layers" < output/release/review/image-audit.json)
 [[ "$config" =~ ^sha256:[0-9a-f]{64}$ ]]
-out=output/release
+out=output/release/${config:7:12}
+mkdir -p "$out"
 release=bhumisetu-register:release-${config:7:12}
 archive="bhumisetu-${config:7:12}.tar.gz"
 docker image tag "$image" "$release"
 docker image save "$release" | gzip -1 > "$out/$archive"
 gzip -t "$out/$archive"
 tar -tzf "$out/$archive" | grep -Fx "blobs/sha256/${config:7}"
-cp compose.yaml compose.artifact.yaml .env.example "$out/"
-cp docs/{CONTAINER,RECOVERY,EXCHANGE,STAFF-REGISTER,RELEASE}.md "$out/"
+cp compose.yaml compose.artifact.yaml compose.live.yaml .env.example scripts/check-deployment.mjs "$out/"
+cp output/release/review/{image-audit.json,bhumisetu.cdx.json} output/scale-test.json "$out/"
+cp output/pdf/BHUMI-SETU-Proposal.pdf output/BHUMI-SETU-Proposal.docx "$out/"
+cp docs/{CONTAINER,RECOVERY,EXCHANGE,STAFF-REGISTER,RELEASE,SCALE-TEST,ACCESSIBILITY,COMPLIANCE}.md "$out/"
+# Rebase measurement and inventory links for the flat offline bundle.
+sed -E -i -e 's|\(\.\./output/release/review/|(|g' -e 's|\(\.\./output/(pdf/)?|(|g' \
+  -e 's|\[([^]]+\.cmd)\]\(\.\./[^)]+\)|`\1` (Windows source checkout)|g' \
+  -E -e 's|\[([^]]+)\]\(\.\./scripts/([^)]+)\)|\1 (`scripts/\2` in source)|g' "$out"/*.md
 cd "$out"
 printf 'BHUMI_RELEASE_IMAGE=%s\n' "$release" > release.env
 docker image inspect --format 'Image {{.Id}} on {{.Os}}/{{.Architecture}}' "$release" > image.txt
 echo "Runtime configuration $config" >>image.txt
-sha256sum "$archive" compose.yaml compose.artifact.yaml .env.example release.env image.txt *.md bhumisetu.cdx.json image-audit.json > SHA256SUMS
+sha256sum "$archive" compose.yaml compose.artifact.yaml compose.live.yaml check-deployment.mjs .env.example release.env image.txt *.md bhumisetu.cdx.json image-audit.json scale-test.json BHUMI-SETU-Proposal.{pdf,docx} > SHA256SUMS
 sha256sum --check SHA256SUMS
 echo "$release"

@@ -2,7 +2,7 @@ export type Actor = 'National' | 'Agency' | 'Collector' | 'Surveyor' | 'Finance'
 export type Stage = 'Submitted' | 'Returned' | 'Rejected' | 'Approved' | 'Closed'
 export type Step = 'Survey' | 'Notification' | 'Award' | 'Settlement' | 'Possession' | 'Complete'
 export type Action = 'approve' | 'return' | 'resubmit' | 'reject' | 'survey' | 'notify' | 'object' | 'resolve' | 'award' | 'pay' | 'reverse' | 'rehabilitate' | 'hold' | 'release' | 'possess' | 'close' | 'upload'
-  | 'consult' | 'hearing' | 'handover' | 'extend' | 'failed' | 'tender' | 'deposit'
+  | 'consult' | 'hearing' | 'handover' | 'extend' | 'failed' | 'tender' | 'deposit' | 'assign'
 export const benefits = ['Housing', 'Relocation', 'Livelihood', 'Other'] as const
 export type Benefit = typeof benefits[number]
 export interface FamilyLink {
@@ -14,12 +14,14 @@ export interface Transaction extends Allocation {
   treasuryRef: string; priorRef?: string; occurredOn: string
 }
 interface Decision {
+  surveyorId?: string; surveyorName?: string
   occurredOn?: string; due?: string; treasuryRef?: string; recipient?: string; priorRef?: string
   familyCode?: string; benefit?: Benefit; allocations?: Allocation[]; assessment?: string; consultation?: string; consent?: string
 }
 export interface Survey { lat: number | null; lng: number | null; accuracy: number | null; time: string }
 export interface NewParcel { survey: string; village: string; area: number; families: number; displaced: number; ulpin?: string; familyLinks?: FamilyLink[] }
 export interface Parcel extends NewParcel {
+  surveyorId?: string; surveyorName?: string
   id: string; step: Step; gps?: Survey; hold?: string; objection?: string; assessed: number; paid: number; settled: number
   boundary?: { source: string; ring: [number,number][]; asOf: string; batch: string }
   notifiedAt?: string; awardedAt?: string; possessedAt?: string

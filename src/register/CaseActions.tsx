@@ -4,10 +4,11 @@ import { ArrowRight, Check, CloudUpload, Crosshair, FileUp, Plus, Trash2, X } fr
 import { money, today } from './data'
 import type { Actor, Action, Benefit, CaseProps, Command, Project, Parcel, Survey } from './model'
 import { Attachment, CaseNotice, SwitchRole } from './CaseControls'
-import { currentUser, isDemo, protectDraft, readDraft } from './session'
+import { currentUser, isDemo, protectDraft, readDraft, requestJSON } from './session'
 import { useFormLanguage } from './CaseLanguage'
 
 const actionText: Record<Action, [Actor, string, string]> = {
+  assign: ['Collector', 'Assign surveyor', 'Choose who will inspect this parcel. Record the reason for the assignment or change.'],
   approve: ['Collector', 'Approve proposal', 'Review the project purpose and parcel schedule before assigning field surveys.'],
   return: ['Collector', 'Return for correction', 'Specify the revisions required and a date for resubmission.'],
   reject: ['Collector', 'Reject proposal', 'This ends the case. Record a reason for the rejection.'],
@@ -43,7 +44,10 @@ function choices(project: Project, parcel: Parcel, secure: boolean): Action[] {
   if (parcel.step === 'Complete') return []
   if (parcel.hold) return ['release']
   const list: Action[] = []
-  if (parcel.step === 'Survey') list.push('survey')
+  if (parcel.step === 'Survey') {
+    list.push('survey')
+    if(secure&&currentUser()?.role==='Collector')list.push('assign')
+  }
   if (parcel.step === 'Notification') list.push(secure && !parcel.consultedAt ? 'consult' : 'notify')
   if (parcel.step === 'Award') {
     if (parcel.objection) list.push(secure && !parcel.heardAt ? 'hearing' : 'resolve')
@@ -89,7 +93,35 @@ const offlineSurvey = async (key: string, mode: 'read' | 'remove' | 'store', val
 }
 
 const evidenceRequired = (a: Action) =>
-  a === 'upload' || !isDemo() && !['survey','approve','reject','return','close','resubmit'].includes(a)
+  a === 'upload' || !isDemo() && !['assign','survey','approve','reject','return','close','resubmit'].includes(a)
+
+function SurveyAssignment({parcel,approval}:{parcel:Parcel;approval:boolean}){
+  const [officers,setOfficers]=useState<{id:string;name:string}[]>()
+  const [error,setError]=useState(false)
+  const [attempt,retry]=useState(0)
+  useEffect(()=>{
+    let live=true
+    requestJSON<{staff:{id:string;name:string}[]}>('/api/v1/surveyors')
+      .then(({staff})=>{if(live)setOfficers(staff)})
+      .catch(()=>{if(live)setError(true)})
+    return ()=>{live=false}
+  },[attempt])
+  return <div className="cw-stack compact">
+    <label>{approval?'Field surveyor for all parcels':'Field surveyor'}
+      <select name="surveyorId" required={!approval} defaultValue="">
+        <option value="" disabled={!approval}>{approval?'District pool · assign later':'Choose a surveyor'}</option>
+        {!approval&&parcel.surveyorId&&<option value="district-pool">Return to district pool</option>}
+        {officers?.map(o=><option key={o.id} value={o.id} disabled={o.id===parcel.surveyorId}>
+          {o.name}{officers.some(s=>s.id!==o.id&&s.name===o.name)?' · '+o.id.slice(0,8):''}{o.id===parcel.surveyorId?' (current)':''}
+        </option>)}
+      </select>
+    </label>
+    {error?<button className="cw-link" type="button" onClick={()=>{setError(false);retry(v=>v+1)}}>Retry loading district surveyors</button>:
+      !officers?<small>Checking district surveyors…</small>:officers.length===0?
+      <small>No active surveyors. Ask an administrator to invite a field surveyor for this district.</small>:
+      <small>A named assignment limits survey entry to that officer. Any active surveyor in this district can pick up a pooled parcel.</small>}
+  </div>
+}
 
 function ProcedureFields({ parcel, action, amount }: { parcel: Parcel; action: Action; amount: number }) {
   const [allocations, setAllocations] = useState([{ recipient: '', amount: '' }])
@@ -155,8 +187,9 @@ function ProcedureFields({ parcel, action, amount }: { parcel: Parcel; action: A
 
 function decisionFields(form: HTMLFormElement, action: Action): Partial<Command> {
   const data = new FormData(form)
-  const fields = Object.fromEntries(['due','occurredOn','recipient','treasuryRef','priorRef','consultation','consent','assessment']
+  const fields = Object.fromEntries(['surveyorId','due','occurredOn','recipient','treasuryRef','priorRef','consultation','consent','assessment']
     .filter(k => data.has(k)).map(k => [k, String(data.get(k))]))
+  if (action === 'assign' && fields.surveyorId === 'district-pool') fields.surveyorId = ''
   if (action === 'award') {
     const amounts = data.getAll('shareAmount')
     return { ...fields, allocations: data.getAll('shareCode').map((code,i) => ({ recipient:String(code), amount:Number(amounts[i]) })) }
@@ -194,6 +227,7 @@ export function CaseActions({ project, parcel, actor, switchActor, execute, corr
   const pending = useRef<Command | undefined>(undefined)
   const key = (secure ? currentUser()?.id + ':' : '') + project.id + ':' + parcel.id
   const surveyor = actor === 'Surveyor' && !upload
+  const otherOfficer=secure&&actor==='Surveyor'&&!!parcel.surveyorId&&parcel.surveyorId!==currentUser()?.id
   const language = useFormLanguage()
   const localise = secure && surveyor && (action === 'survey' || !!queued)
   const hi = localise && language.hi
@@ -251,11 +285,11 @@ export function CaseActions({ project, parcel, actor, switchActor, execute, corr
     return () => { cancelled = true }
   }, [key, surveyor])
   useEffect(() => {
-    if (!surveyor || !queued) return
+    if (!surveyor || !queued || otherOfficer) return
     const retry = () => { void sync(queued) }
     window.addEventListener('online', retry)
     return () => window.removeEventListener('online', retry)
-  }, [surveyor, queued, sync])
+  }, [surveyor, queued, sync, otherOfficer])
 
   function locate() {
     setEditing({ version: project.version, action })
@@ -290,6 +324,11 @@ export function CaseActions({ project, parcel, actor, switchActor, execute, corr
     await sync(pending.current)
   }
 
+  if(otherOfficer&&!upload&&parcel.step==='Survey')return <div className="cw-stack">
+    <h3>Assigned to {parcel.surveyorName}</h3>
+    <p>Only the assigned officer can submit this survey. Contact the district collector for reassignment.</p>
+    {queued&&<small>Your offline draft is still on this device. Automatic sync is paused.</small>}
+  </div>
   if (queued && surveyor) return <div className="cw-stack" lang={hi ? 'hi' : 'en'}>
     {language.control}
     <h3><CloudUpload size={19}/>{t('Survey pending sync')}</h3>
@@ -351,9 +390,11 @@ export function CaseActions({ project, parcel, actor, switchActor, execute, corr
           setEditing({ version: project.version, action })
           setError(''); pending.current = undefined
         }}>
-          {upload && <label>File scope<select value={scope} onChange={e => setScope(e.target.value)}>
-            <option value="">Entire case</option>
-            {project.parcels.map(p => <option key={p.id} value={p.id}>{p.village} · {p.survey}</option>)}
+          {secure&&actor==='Collector'&&['approve','assign'].includes(action)&&
+            <SurveyAssignment key={action+project.version} parcel={parcel} approval={action==='approve'}/>}
+          {upload && <label>File scope<select value={scope} required={secure&&actor==='Surveyor'&&project.parcels.some(p=>!!p.surveyorId)} onChange={e => setScope(e.target.value)}>
+            <option value="">{secure&&actor==='Surveyor'&&project.parcels.some(p=>p.surveyorId)?'Choose a parcel':'Entire case'}</option>
+            {project.parcels.map(p => <option key={p.id} value={p.id} disabled={secure&&actor==='Surveyor'&&!!p.surveyorId&&p.surveyorId!==currentUser()?.id}>{p.village} · {p.survey}</option>)}
           </select></label>}
           {action === 'survey' && <>
             {gps?.lat != null && gps.lng != null && <div className="cw-bar">

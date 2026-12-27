@@ -6,6 +6,7 @@ import {
 } from 'lucide-react'
 import { authRequest, type User, type Session } from './session'
 import { states } from './data'
+import { PrivacyHelp } from './PrivacyHelp'
 import '@fontsource-variable/inter'
 import './Access.css'
 
@@ -24,7 +25,7 @@ function useExpiryClock(){
 type AuditEvent = {at: string; actor: string; project: string | null; action: string}
 type Invitation = {token: string; email: string}
 type Change = 'reset' | 'disable' | 'revoke'
-type Panel = {page: 'invite'} | {page: 'receipt'; invite: Invitation} |
+type Panel = {page: 'invite'; role?:User['role']} | {page: 'receipt'; invite: Invitation} |
   {page: 'manage' | Change; staff: Staff}
 
 const roles: Record<User['role'], string> = {
@@ -33,9 +34,9 @@ const roles: Record<User['role'], string> = {
   National: 'National officer', Auditor: 'National auditor', Admin: 'Administrator',
 }
 const descriptions: Record<User['role'], string> = {
-  Agency: 'Submits and revises proposals for one agency within the district.',
-  Collector: 'Reviews proposals and records decisions, awards and possession in the district.',
-  Surveyor: 'Verifies survey details and records field observations in the district.',
+  Agency: 'Creates and revises proposals for one agency in the district and confirms handover.',
+  Collector: 'Reviews proposals, assigns surveys and records decisions, awards, possession and closure in the district.',
+  Surveyor: 'Records field observations and GPS details for assigned parcels and the unassigned district pool.',
   Finance: 'Reconciles compensation and treasury records in the district.',
   Rehabilitation: 'Tracks rehabilitation and resettlement in the district.',
   State: 'Reviews projects across one state or union territory.',
@@ -43,7 +44,8 @@ const descriptions: Record<User['role'], string> = {
   Auditor: 'Reviews register activity and project history nationwide.',
   Admin: 'Manages accounts and reviews access events. This role has no case access.',
 }
-const statusLabels = {active: 'Active', pending: 'Invited', disabled: 'Disabled'}
+const statusLabels = {active: 'Active', pending: 'Invited', expired: 'Expired', disabled: 'Disabled'}
+const statusAt=(staff:Staff,now:number)=>staff.status==='pending'&&(!staff.inviteExpiresAt||staff.inviteExpiresAt<=now)?'expired':staff.status
 const scope = (u: User) => [u.agency, u.district, u.state].filter(Boolean).join(' · ') ||
   (u.role === 'Admin' ? 'Accounts only' : 'All India')
 
@@ -434,6 +436,7 @@ function SignIn({session, onSession}: Pick<Props,'session'|'onSession'>) {
             'If you lost your device, forgot your password or need a new invitation, contact your access administrator.'} Never share your sign-in codes.</p>
         </details>
         </>}
+        <PrivacyHelp/>
       </div>
     </div>
   </main>
@@ -454,8 +457,8 @@ const changes = {
   },
 }
 
-function InviteFields() {
-  const [role,selectRole] = useState<User['role'] | ''>('')
+function InviteFields({initial}:{initial?:User['role']}) {
+  const [role,selectRole] = useState<User['role'] | ''>(initial||'')
   const country = !role || ['National','Auditor','Admin'].includes(role)
   return <>
     <label className="ba-field">Full name
@@ -491,6 +494,7 @@ function InviteFields() {
 
 function Receipt({invite,close}:{invite: Invitation; close:()=>void}) {
   const [copied,setCopied] = useState('')
+  const [shown,reveal] = useState(false)
   const token = useRef<HTMLInputElement>(null)
   async function copy() {
     try {
@@ -504,9 +508,16 @@ function Receipt({invite,close}:{invite: Invitation; close:()=>void}) {
   }
   return <div className="ba-receipt">
     <p>Send this one-time code privately to <strong>{invite.email}</strong>. It expires in 24 hours and cannot be viewed again after you close this window.</p>
-    <label className="ba-field">Invitation code
-      <input ref={token} readOnly value={invite.token} onFocus={e=>e.currentTarget.select()} spellCheck={false}/>
-    </label>
+    <div className="ba-field">
+      <label htmlFor="ba-receipt-code">Invitation code</label>
+      <span className="ba-input" onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))reveal(false)}}>
+        <input id="ba-receipt-code" ref={token} type={shown?'text':'password'} readOnly value={invite.token}
+          onFocus={e=>e.currentTarget.select()} spellCheck={false} autoComplete="off"/>
+        <button type="button" aria-label={shown?'Hide invitation code':'Show invitation code'} onClick={()=>reveal(!shown)}>
+          {shown?<EyeOff size={18}/>:<Eye size={18}/>}
+        </button>
+      </span>
+    </div>
     <button type="button" className="ba-btn" onClick={copy}>{copied==='Copied' ? <Check size={16}/> : <Copy size={16}/>}
       <span aria-live="polite">{copied || 'Copy code'}</span>
     </button>
@@ -584,7 +595,7 @@ function AdminDialog({initial, close, changed}: {
             {changes[k].label}<ChevronRight size={18}/>
           </button>)}
       </div> : <form onSubmit={submit} aria-busy={pending}>
-        {page==='invite' ? <InviteFields/> : <p>{change?.detail}</p>}
+        {panel.page==='invite' ? <InviteFields initial={panel.role}/> : <p>{change?.detail}</p>}
         <Message text={error}/>
         <div className="ba-foot">
           <button className="ba-btn" type="button" disabled={pending} onClick={back}>Cancel</button>
@@ -604,7 +615,7 @@ function StaffRow({staff,me,manage,now}:{staff:Staff;me:boolean;manage:()=>void;
     </div></td>
     <td data-label="Role">{roles[staff.role]}</td>
     <td data-label="Jurisdiction">{scope(staff)}</td>
-    <td data-label="Status"><span className={'ba-status ba-'+staff.status}>{staff.status==='pending'&&(!staff.inviteExpiresAt||staff.inviteExpiresAt<=now)?'Expired':statusLabels[staff.status]}</span>
+    <td data-label="Status"><span className={'ba-status ba-'+statusAt(staff,now)}>{statusLabels[statusAt(staff,now)]}</span>
       {staff.status==='pending'&&<small>{staff.inviteExpiresAt&&staff.inviteExpiresAt>now?'Expires '+new Date(staff.inviteExpiresAt).toLocaleString():'Use Manage → Reset access'}</small>}</td>
     <td>{!me && staff.status!=='disabled' && <button className="ba-link" onClick={manage}
       aria-label={'Manage '+staff.name}>Manage <ChevronRight size={16}/></button>}</td>
@@ -623,6 +634,7 @@ function Administration({user,logout}: {user:User;logout: Props['logout']}) {
   const [query,setQuery] = useState('')
   const [status,setStatus] = useState('')
   const [offset,setOffset] = useState(0)
+  const search=useRef<HTMLInputElement>(null)
   const version = useRef(0)
   const load = useCallback(async (showAudit:boolean) => {
     const request = ++version.current
@@ -655,11 +667,17 @@ function Administration({user,logout}: {user:User;logout: Props['logout']}) {
     refresh(value)
   }
   const matches = (...values:(string|null)[])=>values.join(' ').toLowerCase().includes(query.trim().toLowerCase())
-  const accounts = users.filter(u=>(!status||u.status===status)&&matches(u.name,u.email,roles[u.role],scope(u)))
+  const accounts = users.filter(u=>(!status||statusAt(u,now)===status)&&matches(u.name,u.email,roles[u.role],scope(u)))
+  function review(filter:'pending'|'expired'|'audit') {
+    select(filter==='audit')
+    if(filter!=='audit')setStatus(filter)
+    search.current?.focus()
+  }
   const log = events.filter(e=>matches(e.actor,e.action,e.project,e.at))
   const count = audit ? log.length : accounts.length
   const pos = offset>=count ? 0 : offset
   const pageSize = 12
+  const invite=(role?:User['role'])=>{setMessage('');setPanel({page:'invite',role})}
   return <div className="ba ba-admin">
     <header><div className="ba-wrap ba-top">
       <Brand/>
@@ -671,10 +689,36 @@ function Administration({user,logout}: {user:User;logout: Props['logout']}) {
         <div><div className="ba-eyebrow"><ShieldCheck size={17}/>Administrator</div>
           <h1>Access administration</h1>
           <p>Invite staff, assign jurisdictions and review activity.</p></div>
-        <button className="ba-btn ba-primary" onClick={()=>{setMessage('');setPanel({page:'invite'})}}><UserPlus size={18}/>Invite staff</button>
+        <button className="ba-btn ba-primary" onClick={()=>invite()}><UserPlus size={18}/>Invite staff</button>
       </div>
       <Message text={message} error={false}/>
-      <section className="ba-list" aria-label="Staff and activity">
+      <section className="ba-tasks" aria-label="Administrator work">
+        <button type="button" aria-controls="ba-activity" onClick={()=>review('pending')}>
+          <span className="ba-tally">{loading&&!users.length?'…':users.filter(u=>statusAt(u,now)==='pending').length}</span>
+          <span><strong>Pending invitations</strong><small>Check roles and jurisdictions</small></span><ChevronRight size={16}/>
+        </button>
+        <button type="button" aria-controls="ba-activity" onClick={()=>review('expired')}>
+          <span className="ba-tally ba-expired">{loading&&!users.length?'…':users.filter(u=>statusAt(u,now)==='expired').length}</span>
+          <span><strong>Expired invitations</strong><small>Verify identity before resetting</small></span><ChevronRight size={16}/>
+        </button>
+        <button type="button" aria-controls="ba-activity" onClick={()=>review('audit')}>
+          <span className="ba-tally"><ShieldCheck size={20}/></span>
+          <span><strong>Review activity</strong><small>Check access and account changes</small></span><ChevronRight size={16}/>
+        </button>
+      </section>
+      <details className="ba-guide">
+        <summary>Who can create a project or survey land?</summary>
+        <p>Invite separate staff for the same state and district. The project agency submits the proposal. The collector approves it and can assign parcels to a field surveyor. Administrators manage access only.</p>
+        <ul>
+          {(Object.keys(roles) as User['role'][]).map(role=><li key={role}>
+            <div><strong>{roles[role]}</strong><small>{descriptions[role]}</small></div>
+            <button type="button" className="ba-link" aria-label={'Invite '+roles[role]} onClick={()=>invite(role)}>
+              Invite<UserPlus size={16}/>
+            </button>
+          </li>)}
+        </ul>
+      </details>
+      <section id="ba-activity" className="ba-list" aria-label="Staff and activity">
         <div className="ba-tabs">
           <button aria-pressed={!audit} onClick={()=>select(false)}><UsersRound size={17}/>Staff</button>
           <button aria-pressed={audit} onClick={()=>select(true)}><ClipboardList size={17}/>Audit log</button>
@@ -682,7 +726,7 @@ function Administration({user,logout}: {user:User;logout: Props['logout']}) {
         </div>
         <div className="ba-tools">
           <label className="ba-input"><Search size={17}/>
-            <input type="search" value={query} placeholder={audit?'Search activity':'Search staff, roles or jurisdictions'}
+            <input type="search" ref={search} value={query} placeholder={audit?'Search activity':'Search staff, roles or jurisdictions'}
               aria-label={audit?'Search activity':'Search staff'} onChange={e=>{setQuery(e.target.value);setOffset(0)}}/>
           </label>
           {!audit && <select value={status} aria-label="Filter by status" onChange={e=>{setStatus(e.target.value);setOffset(0)}}>
@@ -710,7 +754,7 @@ function Administration({user,logout}: {user:User;logout: Props['logout']}) {
           <button className="ba-icon" disabled={pos+pageSize>=count} aria-label="Next page" onClick={()=>setOffset(pos+pageSize)}><ChevronRight size={17}/></button>
         </div>}
       </section>
-      <footer><span>Signed in as <strong>{user.email}</strong></span>
+      <footer><span>Signed in as <strong>{user.email}</strong></span><PrivacyHelp/>
         <button className="ba-link" onClick={()=>logout(true)}>Sign out on all devices</button></footer>
     </main>
     {panel && <AdminDialog initial={panel} close={()=>setPanel(undefined)} changed={msg=>{select(false);setMessage(msg)}}/>}

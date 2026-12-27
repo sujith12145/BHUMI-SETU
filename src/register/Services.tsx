@@ -6,6 +6,7 @@ import {
 import { complete, number, today } from './data'
 import type { Project } from './model'
 import { currentUser, requestJSON } from './session'
+import { PrivacyHelp } from './PrivacyHelp'
 import '@fontsource-variable/inter'
 import './register.css'
 import './Services.css'
@@ -70,7 +71,8 @@ function Figures({totals,hi=false}:{totals:Totals;hi?:boolean}){
   return <dl className="sv-figures">{(['projects','proposed','acquired','possession'] as const).map((key,i)=>
     <div key={key}><dt>{labels[i]}</dt><dd>{number(totals[key],4)}{i>0&&<small>{hi?'हे.':'ha'}</small>}</dd></div>)}</dl>
 }
-function Bulletin({snapshot,hi=false}:{snapshot:Snapshot;hi?:boolean}){
+function Bulletin({snapshot,hi=false,publicView=false}:{snapshot:Snapshot;hi?:boolean;publicView?:boolean}){
+  const Heading=publicView?'h2':'h3'
   if(!snapshot.totals||!snapshot.at)return <p className="sv-blank">{hi?'अभी कोई बुलेटिन प्रकाशित नहीं हुआ है।':'No bulletin has been published yet.'}</p>
   return <div className="sv-stack">
     <p className="sv-muted">{hi?'प्रकाशित':'Published'} · {dateFor(snapshot.at,hi,true)}</p>
@@ -78,7 +80,7 @@ function Bulletin({snapshot,hi=false}:{snapshot:Snapshot;hi?:boolean}){
     <p className="sv-muted">{hi?'क्षेत्रफल हेक्टेयर में है। अस्वीकृत प्रस्ताव शामिल नहीं हैं। अधिग्रहण की गणना अवार्ड जारी होने पर की जाती है।':
       'Areas are in hectares. Figures exclude rejected proposals. Acquisition is counted when an award is issued.'}</p>
     {snapshot.notice&&<div className="sv-notice"><Megaphone size={20}/><div>
-      <h3>{hi?'सार्वजनिक सूचना':'Public notice'}</h3><p dir="auto">{snapshot.notice}</p>
+      <Heading>{hi?'सार्वजनिक सूचना':'Public notice'}</Heading><p dir="auto">{snapshot.notice}</p>
     </div></div>}
   </div>
 }
@@ -87,7 +89,11 @@ export function PublicBulletin(){
   const [hi,setHi]=useState(false)
   const source=useData<Snapshot>('public')
   const title=hi?'राष्ट्रीय भूमि अधिग्रहण बुलेटिन':'National land acquisition bulletin'
-  useEffect(()=>{document.title=title+' · BhumiSetu'},[title])
+  useEffect(()=>{
+    document.title=title+' · BhumiSetu'
+    document.documentElement.lang=hi?'hi':'en'
+    return ()=>{document.documentElement.lang='en'}
+  },[title,hi])
   return <main className="bs sv sv-public" lang={hi?'hi':'en'}>
     <div className="sv-public-inner">
       <header className="sv-line">
@@ -101,9 +107,10 @@ export function PublicBulletin(){
       </div>
       <section className="bs-card sv-panel">
         <Status {...source} hi={hi}/>
-        {source.data&&<Bulletin snapshot={source.data} hi={hi}/>}
+        {source.data&&<Bulletin snapshot={source.data} hi={hi} publicView/>}
       </section>
       <footer className="sv-line"><span className="sv-inline"><Landmark size={18}/>{hi?'भूमि अधिग्रहण रजिस्टर':'Land acquisition register'}</span>
+        <PrivacyHelp hindi={hi}/>
         <a href="/">{hi?'कर्मचारी साइन इन':'Staff sign-in'} <ArrowUpRight size={15}/></a></footer>
     </div>
   </main>

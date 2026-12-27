@@ -1,6 +1,29 @@
 # The role fixture is mounted only into an isolated disposable test project.
 services:
-  register:
+  screening-fixture:
+    image: clamav/clamav:stable_base@sha256:ee425afd8686954aa1cb6588d92d38ede7b26323e8a1c16b4a9fa1d05032463a
+    user: "1000:1000"
+    network_mode: none
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: [/tmp]
+    entrypoint: ["clamd","--config-file=/fixture/test.conf"]
+    healthcheck:
+      test: ["CMD-SHELL", "test -S /scanner/clamd.sock"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
     volumes:
+      - ./scripts/clamav-fixture:/fixture:ro
+      - ${BHUMI_TEST_SOCKET_DIR:?Use the disposable test harness}:/scanner
+  register:
+    depends_on:
+      screening-fixture:
+        condition: service_healthy
+    environment:
+      BHUMI_CLAMD_SOCKET: /scanner/clamd.sock
+    volumes:
+      - ${BHUMI_TEST_SOCKET_DIR:?Use the disposable test harness}:/scanner:ro
       - ./scripts/test-nine-roles.mjs:/app/test-nine-roles.mjs:ro
       - ./scripts/test-container.mjs:/app/test-container.mjs:ro

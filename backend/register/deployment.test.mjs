@@ -120,6 +120,18 @@ async function fixture(t) {
   return {origin, fails, start, invalidKey}
 }
 
+test('hosted service requires public information, an approved scanner configuration and a named administrator', async t => {
+  const {fails} = await fixture(t)
+  const site={BHUMI_ORIGIN:'https://land.example.test'}
+  fails(site,/BHUMI_SUPPORT_EMAIL/)
+  Object.assign(site,{BHUMI_OPERATOR_NAME:'Pilot office',BHUMI_SUPPORT_EMAIL:'support@example.test',BHUMI_RETENTION_NOTICE:'Approved schedule available from the office.'})
+  fails({...site,BHUMI_RETENTION_NOTICE:'x'.repeat(501)},/BHUMI_RETENTION_NOTICE/)
+  fails(site,/BHUMI_CLAMD_SOCKET/)
+  site.BHUMI_CLAMD_SOCKET='/run/clamav/clamd.sock'
+  fails({...site,BHUMI_ADMIN_NAME:'Operator',BHUMI_ADMIN_EMAIL:'admin@BHUMI.LOCAL'},/first administrator/)
+  fails({...site,BHUMI_ADMIN_NAME:'Operator',BHUMI_ADMIN_EMAIL:'operator@example.test',BHUMI_CLAMD_SOCKET:'relative'},/absolute ClamAV/)
+})
+
 test('production refuses missing storage, keys, HTTPS origin and TLS configuration', async t => {
   const {fails, origin, invalidKey} = await fixture(t)
   fails({BHUMI_DB_PATH:''}, /BHUMI_DB_PATH/)
@@ -151,6 +163,9 @@ test('production HTTPS serves only public assets and enforces origin, MFA and se
     assert.equal((await send(path)).status,404,path)
   }
   assert.equal((await send('/healthz')).status,200)
+  const support=await send('/api/v1/support')
+  assert.match(support.headers['cache-control'],/no-store/)
+  assert.deepEqual(JSON.parse(support.text),{contact:'',operator:'',retention:''})
   assert.equal((await send('/',null,{host:host+':1'})).status,403)
   assert.equal((await send('/api/auth/session',null,{origin:origin+'/invalid'})).status,403)
   assert.equal((await send('/api/auth/enroll',{token},{origin:''})).status,403)

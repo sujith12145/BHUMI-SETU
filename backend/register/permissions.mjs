@@ -50,11 +50,16 @@ export function visibleProject(u,source) {
   p.documents=p.documents.filter(d=>canDownload(u,d))
   delete p.submittedByIndex
   for (const t of p.parcels) {
+    if (!['Collector','Surveyor'].includes(u.role)) {delete t.surveyorId;delete t.surveyorName}
     if (!family) delete t.familyLinks
     if (!finance) { delete t.allocations; delete t.transactions }
     if (!['Surveyor','Collector','Agency'].includes(u.role)) delete t.gps
   }
   for (const h of p.history) {
+    if (!['Collector','Surveyor','Auditor'].includes(u.role)) {
+      delete h.surveyorId;delete h.surveyorName
+      if(h.action==='assign') h.note='Survey assignment updated'
+    }
     if (!finance) { delete h.recipient; delete h.treasuryRef; delete h.priorRef; delete h.allocations }
     if (!family) { delete h.familyCode; delete h.familyLinks; delete h.benefit }
     if (!['Agency','Collector'].includes(u.role)) delete h.proposal

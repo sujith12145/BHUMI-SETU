@@ -10,18 +10,20 @@ This setup uses the Ubuntu WSL 2 distribution, its local Docker Engine, Compose 
 
 | Command | Result |
 | --- | --- |
-| `npm run test:docker` | Uses a disposable Compose project, synthetic staff and port 18443. Verifies real sign-in, access boundaries, a completed case, restart, backup and restore. Removes that test volume on exit. |
+| `npm run test:docker` | Uses synthetic staff and port 18443. Tests sign-in, role boundaries, file screening, a completed case, restart, backup and restore. Removes the test volume on exit. |
 | `npm run docker:up` | Builds and starts project `bhumisetu-rehearsal` on host loopback port 8443. Retains the database across restarts. |
 | `npm run docker:status` | Shows the service and its health. |
 | `npm run docker:verify` | Checks the published port with the local certificate and tests the app over HTTPS. |
 | `npm run docker:setup` | Privately issues or replaces a first-use code for the independent rehearsal administrator. |
 | `npm run docker:stop` | Stops the rehearsal and preserves its data. |
 
-The [Windows launcher](../Start-BhumiSetu-Docker.cmd) keeps an Ubuntu process active. A Windows reboot or WSL shutdown can suspend the deployment. Run the launcher again to resume it. Use a continuously running Linux host for operational service.
+The disposable test uses `compose.verification.yaml` with a network-isolated ClamAV instance. Its only signature detects the harmless text `BHUMISETU_FIXTURE_MARKER_2026` in a test PDF. An HTTP 422 response before any project is saved verifies the rejection path. This fixture provides no general malware protection. Keep both verification and rehearsal overrides strictly for synthetic data.
+
+The Windows launcher `Start-BhumiSetu-Docker.cmd` keeps an Ubuntu process active. A Windows reboot or WSL shutdown can suspend the deployment. Run the launcher again to resume it. Use a continuously running Linux host for operational service.
 
 The rehearsal generates a private, self-signed 30-day localhost certificate and a separate wrapping key under `/var/lib/bhumisetu-rehearsal` in Ubuntu. Its HTTPS checks trust only the supplied certificate in addition to the normal trust store. No system or browser trust settings are changed. Verify with the command above. For interactive HTTPS use, supply a certificate trusted by the intended browser and matching the origin. Never click through a browser certificate warning. The Windows staff workspace at [127.0.0.1:5174](http://127.0.0.1:5174/) remains available for interactive local evaluation.
 
-Protect the wrapping key separately from the volume. To renew an expired rehearsal certificate, stop the rehearsal, replace only `localhost.crt` and `localhost.key` in the private directory with a matching pair for localhost, set owner and group to 1000 and mode 0400, then run `npm run docker:up`. Preserve `wrapping.key`. Use a fresh project, certificate and key for any operational site. The rehearsal and verification Compose overrides are for synthetic data only.
+Protect the wrapping key separately from the volume. To renew an expired rehearsal certificate, stop the rehearsal, replace only `localhost.crt` and `localhost.key` in the private directory with a matching pair for localhost, set owner and group to 1000 and mode 0400, then run `npm run docker:up`. Preserve `wrapping.key`. Use a fresh project, certificate and key for any operational site.
 
 ## Prepare a dedicated host
 
@@ -29,59 +31,72 @@ Use a maintained Linux Docker Engine with Compose v2 and BuildKit. Build in a tr
 
 The container runs as UID and GID 1000. Its root filesystem is read-only. It can write to a bounded temporary filesystem and to the named volume mounted at `/var/lib/bhumisetu`. Use a private local filesystem with SQLite locking and encrypted storage. For a pre-existing volume, confirm that UID 1000 has exclusive read/write access to the database directory, including its WAL files. Preserve the volume when replacing a container.
 
-Supply the variables below through the deployment environment. Compose accepts paths to secret files. Keep these files outside the repository, restrict access to the service and authorised operators, and verify that the mapped container user can read them. File-backed Compose secrets are mounted from the host. Local file permissions matter. [Docker Compose secrets](https://docs.docker.com/compose/how-tos/use-secrets/)
+For every non-loopback HTTPS deployment include `compose.live.yaml`. Copy `.env.example` to `/private/bhumisetu.env` outside the project or extracted release, restrict it to the operator and fill every blank. Use plain single-line text without angle brackets or control characters. Keep all key material in separate files readable only by the mapped container user and authorised operators. [Docker Compose secrets](https://docs.docker.com/compose/how-tos/use-secrets/)
 
 | Variable | Required value |
 | --- | --- |
 | `BHUMI_ORIGIN` | Canonical HTTPS origin, including a non-default port if used. Example `https://land.example.org`. Omit a trailing slash. Use a DNS hostname covered by the certificate. |
-| `BHUMI_ADMIN_EMAIL` and `BHUMI_ADMIN_NAME` | Verified work address and display name for the first administrator. |
+| `BHUMI_ADMIN_EMAIL` and `BHUMI_ADMIN_NAME` | Verified work address and display name for the first administrator. Hosted setup rejects the local `@bhumi.local` domain. |
+| `BHUMI_OPERATOR_NAME` | Responsible public office, up to 160 characters. |
+| `BHUMI_SUPPORT_EMAIL` | Monitored public contact address, up to 254 characters. |
+| `BHUMI_RETENTION_NOTICE` | Approved records retention statement, up to 500 characters. |
+| `BHUMI_CLAMD_DIR` | Absolute path to the existing host directory containing `clamd.sock`. |
 | `BHUMI_KEY_FILE` | Absolute host path to a file containing exactly 32 random bytes encoded in standard Base64, supplied by the secret manager. Escrow it separately from backups. Never replace it with a new key for an existing database. |
 | `BHUMI_CERT_FILE` | Absolute host path to the TLS certificate chain in PEM format, leaf first. |
 | `BHUMI_TLS_KEY_FILE` | Absolute host path to the corresponding service private key in PEM format. |
 | `BHUMI_HOST_PORT` | Optional loopback port on the host. The default is 8443. |
 
+Review the office, contact and retention text at `GET /api/v1/support` before opening access. These values are public. Enforce the stated retention policy separately for records and backups.
+
+### Maintain document screening
+
+Run a dedicated, patched ClamAV daemon on the host before starting the register. Configure a private Unix socket named `clamd.sock`. Give mapped UID 1000 directory traversal and socket write access, including after daemon restarts. Keep TCP disabled. The live override mounts the directory read-only and sets `BHUMI_CLAMD_SOCKET=/run/clamav/clamd.sock`. Allow at least 3 MiB per `INSTREAM` request. [ClamAV protocol](https://docs.clamav.net/manual/Usage/ClamdProtocol.html)
+
+Install official signatures, schedule FreshClam updates, verify the daemon loads each update and alert on failed updates or stale signatures. Readiness checks the database and scanner response only. Uploads and downloads stop on detection (422) or scanner failure (503). Test both paths on an isolated staging site. [ClamAV signature management](https://docs.clamav.net/manual/Usage/SignatureManagement.html)
+
+### Route HTTPS
+
 The default publishes direct HTTPS on host loopback only. Configure an approved host ingress to pass through TLS, or re-encrypt to this listener with SNI set to the origin hostname. Preserve the external Host, Origin and cookies. Limit requests and connections at the ingress. Apply host egress policy to allow only approved destinations. The dedicated bridge disables direct communication between containers on that bridge. External exchange and alert destinations are disabled until explicitly configured.
 
 The readiness probe connects to loopback with the origin's Host and TLS server name. It verifies the certificate. For an internal CA, mount the approved CA bundle as an additional secret in a site-specific Compose override, then set `NODE_EXTRA_CA_CERTS` to its path inside the container. Keep TLS verification enabled.
 
-## Build and verify
+## Start the hosted service
 
-From the project root, with the variables supplied, run the following in a private operator terminal.
+Choose one path below. Use a clean private Bash session without conflicting exported variables. Keep the selected `bhumi_compose` function and current directory for activation, backup and ongoing operations.
 
-```sh
-docker compose config --quiet
-docker compose build --pull register
-docker compose up -d --wait --wait-timeout 90 register
-docker compose ps
+### Build from the source directory
+
+```bash
+set -e
+bhumi_compose() {
+  docker compose --env-file /private/bhumisetu.env -f compose.yaml -f compose.live.yaml "$@"
+}
+bhumi_compose config --quiet
+bhumi_compose build --pull register
+bhumi_compose up -d --no-build --wait --wait-timeout 90 register
+bhumi_compose ps
 ```
 
-The image health check polls `GET /readyz`. For independent monitoring use `GET /healthz` for liveness, then verify readiness through the actual ingress with the correct hostname.
+### Load the separate Linux x86-64 release ZIP
 
-```sh
-curl --fail --silent --show-error "$BHUMI_ORIGIN/healthz"
-curl --fail --silent --show-error "$BHUMI_ORIGIN/readyz"
-```
-
-### Deploy the tested archive without rebuilding
-
-The local release directory includes the compressed Linux image, a Compose override, image identity, inventory, scan and checksums. Use a trusted channel to confirm the manifest and its hash independently. Checksums alone cannot authenticate a publisher. Keep the archive private. On a compatible x86-64 Linux host, set up the key and TLS files first. Supply the environment values from `.env.example` in a private file outside the release folder. Do not change `release.env`.
-
-From the release directory, use Compose v2 with support for `!reset`. In a clean operator shell with no conflicting Compose environment variables, run the following commands. Keep the `dc` function for subsequent operator actions. It selects the exact local image, skips the build and loads the private file.
+Confirm the ZIP hash and publisher through an independent trusted channel. Extract into a private directory and switch to the folder containing `SHA256SUMS`. The ZIP includes the compressed image, Compose files, `check-deployment.mjs`, inventory and scan results. Keep `release.env` unchanged. Use Compose v2 with support for `!reset`.
 
 ```bash
 set -e
 sha256sum --check SHA256SUMS
 archive=$(awk '/  bhumisetu-[0-9a-f]+\.tar\.gz$/ {print $2}' SHA256SUMS)
 docker image load --input "$archive"
-dc() { docker compose --env-file /private/bhumisetu.env --env-file release.env -f compose.yaml -f compose.artifact.yaml "$@"; }
-dc config --quiet
-dc up -d --no-build --wait --wait-timeout 90 register
-dc ps
+bhumi_compose() {
+  docker compose --env-file /private/bhumisetu.env --env-file release.env -f compose.yaml -f compose.artifact.yaml -f compose.live.yaml "$@"
+}
+bhumi_compose config --quiet
+bhumi_compose up -d --no-build --wait --wait-timeout 90 register
+bhumi_compose ps
 ```
 
-Use `dc exec register node backend/server.mjs --bootstrap` in a private terminal for initial activation. For the remaining commands in this guide substitute `dc` wherever `docker compose` appears. Check the external TLS endpoint, finish the administrator setup and run the operational checks before enabling traffic. Store original release artifacts and a verified backup securely for rollback.
+### Verify the listener
 
-The bind is private to the host. If the ingress is not yet routed, run the following from the host to check the listener while retaining the expected certificate name and Host header. Substitute your configured external name, external port and local port.
+Monitor `GET /healthz` for liveness and `GET /readyz` for readiness through the ingress. The image health check polls readiness locally. Before routing traffic, test the listener from the host with the configured external name, external port and local port.
 
 ```sh
 curl --fail --connect-to land.example.org:443:127.0.0.1:8443 https://land.example.org/readyz
@@ -92,20 +107,20 @@ curl --fail --connect-to land.example.org:443:127.0.0.1:8443 https://land.exampl
 Use a private interactive terminal with the running service. Compose allocates a terminal for `exec` by default. Keep the terminal attached and avoid output redirection, recording and shared logs. [Docker Compose exec](https://docs.docker.com/reference/cli/docker/compose/exec/)
 
 ```sh
-docker compose exec register node backend/server.mjs --bootstrap
+bhumi_compose exec register node backend/server.mjs --bootstrap
 ```
 
 Open the configured HTTPS origin and enter the **latest** first-use setup code printed in that terminal. Complete password setup and authenticator pairing. An older code stops working after replacement. An activated administrator signs in with email, password and a fresh authenticator code. Give each staff member their own invitation after verifying identity. If a staff code expires, an authorised administrator can reset access for that staff account. The Windows browser pairing procedure applies only to local installations.
 
 ## Release and recovery checks
 
-- Run `npm run check:deployment` from an independent, time-synchronised operator host with the real `BHUMI_ORIGIN` set. This read-only check requires a trusted TLS chain, an operational clock, more than seven days of certificate life, production headers and assets, completed private setup and access denial for anonymous requests. A pass covers the checked endpoint only.
+- On an independent, time-synchronised operator host with Node 22, export the real HTTPS origin as `BHUMI_ORIGIN`. Run `npm run check:deployment` from source or `node check-deployment.mjs` from the extracted ZIP. This read-only check requires trusted TLS with over seven days of certificate life, aligned clocks, production headers and assets, completed private setup and access denial for anonymous requests.
 - On a fresh test volume, verify MFA activation, revocation, cross-district isolation, public disclosure and file download permissions. Confirm a restart preserves test records and rejects an incorrect wrapping key on a disposable copy.
 - Before upgrading, take a backup with a new filename. The following example temporarily uses the persistent volume as a staging directory. Replace the example filename for each run.
 
   ```sh
-  docker compose exec register node backend/backup.mjs /var/lib/bhumisetu/rehearsal-01.sqlite
-  docker compose cp register:/var/lib/bhumisetu/rehearsal-01.sqlite /secure-backups/rehearsal-01.sqlite
+  bhumi_compose exec register node backend/backup.mjs /var/lib/bhumisetu/rehearsal-01.sqlite
+  bhumi_compose cp register:/var/lib/bhumisetu/rehearsal-01.sqlite /secure-backups/rehearsal-01.sqlite
   ```
 
   Replace `/secure-backups` with an existing private destination outside the checkout. Transfer the snapshot to approved off-host storage. Apply the approved retention policy to staged copies. Restore into a new isolated volume as `staff.sqlite` with UID and GID 1000, the matching key and a separate test origin. Verify document hashes and staff recovery before restoring traffic. Never operate two services on one volume.

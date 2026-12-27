@@ -27,12 +27,17 @@ if [[ "$mode" == test ]]; then
   export BHUMI_REHEARSAL_IMAGE=bhumisetu-register:verification
   files+=(-f compose.verification.yaml)
   dir=$(mktemp -d /tmp/bhumi-ci.XXXXXXXXXX)
+  export BHUMI_TEST_SOCKET_DIR="$dir/scanner"
+  mkdir -m 0700 "$BHUMI_TEST_SOCKET_DIR"
+  chown 1000:1000 "$BHUMI_TEST_SOCKET_DIR"
 fi
 export BHUMI_KEY_FILE="$dir/wrapping.key" BHUMI_CERT_FILE="$dir/localhost.crt" BHUMI_TLS_KEY_FILE="$dir/localhost.key"
 compose(){ docker compose --env-file /dev/null -p "$project" "${files[@]}" "$@"; }
 cleanup_test(){
   [[ "$mode" == test && "$project" =~ ^bhumi-test-[a-f0-9]{24}$ && "$dir" =~ ^/tmp/bhumi-ci\.[[:alnum:]]{10}$ ]] || return 1
   compose down --volumes --timeout 15 || { echo 'Could not retire verification project.' >&2; return 1; }
+  if [[ -S "$dir/scanner/clamd.sock" ]]; then unlink "$dir/scanner/clamd.sock"; fi
+  rmdir "$dir/scanner"
   for name in wrapping.key localhost.crt localhost.key; do
     if [[ -f "$dir/$name" ]]; then unlink "$dir/$name"; fi
   done
@@ -87,7 +92,10 @@ for source in backend/register/*.mjs; do
   inputs+=("$source")
 done
 tar -cf - -- "${inputs[@]}" | docker build --progress=plain -t "$BHUMI_REHEARSAL_IMAGE" -
-compose up -d --no-build --wait --wait-timeout 90 register
+if ! compose up -d --no-build --wait --wait-timeout 90 register; then
+  if [[ "$mode" == test ]]; then compose logs --tail 20 screening-fixture; fi
+  exit 1
+fi
 compose ps
 probe
 if [[ "$mode" == test ]]; then

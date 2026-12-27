@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto'
 // These are the pilot's operating rules, not jurisdiction-specific legal rules.
 const actions = {
   Agency: ['submit', 'resubmit', 'upload', 'handover'],
-  Collector: ['approve', 'return', 'reject', 'notify', 'object', 'resolve', 'award', 'hold', 'release', 'possess', 'close', 'upload', 'consult', 'hearing', 'extend'],
+  Collector: ['approve', 'return', 'reject', 'notify', 'object', 'resolve', 'award', 'hold', 'release', 'possess', 'close', 'upload', 'consult', 'hearing', 'extend', 'assign'],
   Surveyor: ['survey', 'upload'],
   Finance: ['pay', 'reverse', 'upload', 'failed', 'tender', 'deposit'],
   Rehabilitation: ['rehabilitate', 'upload'],
@@ -338,7 +338,7 @@ function advanceParcel(project, parcel, command, note, at, change, secure) {
 
 const projectActions = ['submit', 'approve', 'return', 'reject', 'resubmit', 'close', 'extend']
 const needsNote = ['return', 'reject', 'hold', 'release', 'object', 'resolve', 'notify', 'award', 'pay', 'reverse', 'rehabilitate', 'possess']
-const secureActions = ['consult', 'hearing', 'handover', 'extend', 'failed', 'tender', 'deposit']
+const secureActions = ['consult', 'hearing', 'handover', 'extend', 'failed', 'tender', 'deposit', 'assign']
 const requiresEvidence = ['submit','resubmit','consult','notify','object','hearing','resolve','award','hold','release',
   'possess','handover','rehabilitate','extend',...financeActions]
 
@@ -357,7 +357,7 @@ function submission(project, principal) {
   )}
 }
 
-export function applyCommand(project, actor, command, at, principal) {
+export function applyCommand(project, actor, command, at, principal, assignee) {
   const { action, parcelId, amount } = command
   checkAction(actor, action)
   const secure = !!principal
@@ -373,7 +373,22 @@ export function applyCommand(project, actor, command, at, principal) {
   const parcel = project.parcels.find(item => item.id === parcelId)
   if (parcelId !== undefined) check(parcel && !projectActions.includes(action), 'Invalid parcel for this action.')
   const change = { at, actor, action, parcelId, note }
+  const assign=item=>{
+    check(assignee?.id===command.surveyorId||command.surveyorId==='','Choose a verified field surveyor.',403)
+    if(assignee){
+      item.surveyorId=change.surveyorId=assignee.id
+      item.surveyorName=change.surveyorName=assignee.name
+    }else{
+      delete item.surveyorId
+      delete item.surveyorName
+      change.surveyorName='District pool'
+    }
+  }
   if (secure) {
+    if(actor==='Surveyor'){
+      if(parcel)check(!parcel.surveyorId||parcel.surveyorId===principal.id,'This parcel is assigned to another field surveyor.',403)
+      else if(action==='upload')check(!project.parcels.some(t=>t.surveyorId),'Choose a parcel for this survey document.',403)
+    }
     Object.assign(change, { userId: principal.id, userName: principal.name, ruleVersion })
     if (requiresEvidence.includes(action)) check(command.file, 'Attach the supporting record.')
     if ((parcel || action === 'extend') && requiresEvidence.includes(action)) {
@@ -415,10 +430,15 @@ export function applyCommand(project, actor, command, at, principal) {
       project.correctionDue = change.due
     }
     if (secure && action === 'approve') project.originalDue = project.due
+    if (secure && action === 'approve' && command.surveyorId) project.parcels.forEach(assign)
     project.stage = { approve: 'Approved', return: 'Returned', reject: 'Rejected' }[action]
   } else {
     check(project.stage === 'Approved', 'The proposal must be approved first.', 409)
-    if (action === 'extend') {
+    if (action === 'assign') {
+      check(parcel && parcel.step==='Survey'&&!parcel.hold,'Only an open survey can be reassigned.',409)
+      check((parcel.surveyorId||'')!==command.surveyorId,'Select a different officer or return the survey to the district pool.',409)
+      assign(parcel)
+    } else if (action === 'extend') {
       change.due = day(command.due, 'revised target date')
       check(change.due > project.due && change.due >= localDay(at), 'Choose a later target date that has not passed.')
       project.due = change.due

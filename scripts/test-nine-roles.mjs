@@ -17,7 +17,7 @@ const file = {name: 'Synthetic.pdf', data: 'data:application/pdf;base64,' + plan
 const fresh = () => ({requestId: randomUUID()})
 const today = offset => new Date(Date.now() + 19800000 + offset * 86400000).toISOString().slice(0, 10)
 
-export async function runRoles({origin, token}) {
+export async function runRoles({origin, token, screening=false}) {
   assert.ok(typeof token === 'string' && /^[\w-]{43}$/.test(token), 'A disposable setup token is required')
   const url = new URL(origin)
   assert.ok(url.origin === origin && (url.protocol === 'https:' || /^http:\/\/127\.0\.0\.1:\d+$/.test(origin)))
@@ -128,6 +128,12 @@ export async function runRoles({origin, token}) {
     }
     const body = {...fresh(), proposal, file}
     if (name === 'Agency') {
+      if(screening){
+        const data='data:application/pdf;base64,'+Buffer.from('%PDF-1.4\nBHUMISETU_FIXTURE_MARKER_2026\n%%EOF').toString('base64')
+        await call(register,staff,{...body,file:{...file,data}},422)
+        assert.deepEqual(await call(register,staff),[])
+        console.log('PASS ClamAV blocked a harmless synthetic marker before any project was written')
+      }
       await call(register, staff, body, 403, {'x-csrf-token': ''})
       await call(register, staff, {...body, proposal: {...proposal, district: 'Bharuch'}}, 403)
     }
@@ -168,10 +174,20 @@ export async function runRoles({origin, token}) {
     assert.equal(result.history[0].action, verb)
     current = result
   }
-  await action(Collector, 'approve')
+  assert.deepEqual((await call('v1/surveyors',Collector)).staff,[{id:Surveyor.user.id,name:Surveyor.user.name}])
+  await call('v1/surveyors',Surveyor,null,403)
+  await action(Collector,'approve',{surveyorId:Finance.user.id},403)
+  await action(Collector,'approve',{surveyorId:Surveyor.user.id,surveyorName:'Untrusted label'})
   const parcelId = main.parcels[0].id
+  assert.equal(current.parcels[0].surveyorName,Surveyor.user.name)
+  await action(Collector,'assign',{parcelId,surveyorId:''})
+  assert.equal(current.parcels[0].surveyorId,undefined)
+  await action(Collector,'assign',{parcelId,surveyorId:Surveyor.user.id})
+  await action(Surveyor,'assign',{parcelId,surveyorId:''},403)
+  assert.equal((await call(register,Agency))[0].parcels[0].surveyorName,undefined)
   const doc = {file, parcelId, occurredOn: today(0)}
   await action(Surveyor, 'survey', {parcelId, gps: {lat: 22.56, lng: 72.94, accuracy: 3, time: new Date().toISOString()}})
+  await action(Collector,'assign',{parcelId,surveyorId:''},409)
   await action(Collector, 'consult', {...doc, assessment: 'Test A', consultation: 'Test B', consent: 'Test C'})
   await action(Collector, 'notify', doc)
   const amount = 12500, recipient = 'TEST-01', treasuryRef = 'TEST-REFERENCE'

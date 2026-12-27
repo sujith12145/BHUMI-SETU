@@ -24,7 +24,7 @@ if(phase==='exercise'){
     assert.ok(app.setupInfo().setup)
     token=app.bootstrap('Test administrator',email).token
   }finally{app.close()}
-  const result=await runRoles({origin,token})
+  const result=await runRoles({origin,token,screening:true})
   assert.deepEqual(result,{roles:9,projects:4,closed:1})
 }else{
   assert.equal(phase,'recover')

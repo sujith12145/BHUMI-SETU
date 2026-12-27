@@ -54,5 +54,13 @@ assert.ok(Number.isFinite(serverTime) && Math.abs(serverTime-(before+Date.now())
 assert.ok(session.user===null && !session.csrf && !session.localPairing,'Check anonymous sign-in state')
 await get('/api/v1/register',401)
 await get('/api/auth/users',401)
-if(!rehearsal)assert.equal(session.setup,false,'Finish private administrator activation before exposing the service')
+const support=JSON.parse(await get('/api/v1/support'))
+assert.deepEqual(Object.keys(support).sort(),['contact','operator','retention'])
+if(!rehearsal){
+  assert.equal(session.setup,false,'Finish private administrator activation before exposing the service')
+  assert.ok(support.operator&&support.retention&&support.contact,'Missing public operator, retention or contact information')
+  for(const [field,key] of [['operator','BHUMI_OPERATOR_NAME'],['retention','BHUMI_RETENTION_NOTICE'],['contact','BHUMI_SUPPORT_EMAIL']]){
+    if(process.env[key])assert.equal(support[field],process.env[key].trim(),'Unexpected public '+field)
+  }
+}
 console.log('PASS trusted TLS, headers, clock comparison, app assets and anonymous access controls. Setup pending:',session.setup)

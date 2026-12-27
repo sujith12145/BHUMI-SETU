@@ -79,6 +79,10 @@ export function createAuth({db, vault, audit, secure = true, localPairing = fals
       bucket TEXT PRIMARY KEY, attempts INTEGER NOT NULL, until_time INTEGER NOT NULL
     );
     CREATE INDEX IF NOT EXISTS auth_limits_expiry ON auth_limits(until_time);
+    CREATE TABLE IF NOT EXISTS auth_directory(
+      id TEXT PRIMARY KEY REFERENCES auth_accounts(id), bucket TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS directory_bucket ON auth_directory(bucket);
     CREATE TABLE IF NOT EXISTS auth_pairing(
       code_key TEXT PRIMARY KEY, ticket_key TEXT UNIQUE NOT NULL, expires INTEGER NOT NULL
     );
@@ -91,6 +95,22 @@ export function createAuth({db, vault, audit, secure = true, localPairing = fals
   const userOf = row => JSON.parse(vault.open(row.profile, 'account:' + row.id))
   const setup = () => !db.prepare("SELECT 1 FROM auth_accounts WHERE status!='pending' LIMIT 1").get()
   const byId = id => db.prepare('SELECT * FROM auth_accounts WHERE id=?').get(id)
+  const districtKey=u=>index('directory',JSON.stringify(['Surveyor',u.state,u.district.normalize('NFKC').trim().toLowerCase().replace(/\s+/gu,' ')]))
+  const indexStaff=user=>db.prepare('INSERT OR REPLACE INTO auth_directory VALUES(?,?)')
+    .run(user.id,user.role==='Surveyor'?districtKey(user):index('other',user.id))
+  const missing=db.prepare('SELECT id,profile FROM auth_accounts WHERE id NOT IN (SELECT id FROM auth_directory)').all()
+  if(missing.length)transaction(db,()=>{for(const row of missing)indexStaff(userOf(row))})
+  function surveyors(actor,id){
+    check(actor.role==='Collector','Only district collectors can assign survey work.',403)
+    const rows=db.prepare("SELECT a.id,a.profile FROM auth_directory d JOIN auth_accounts a ON d.id=a.id WHERE d.bucket=? AND a.status='active'")
+      .all(districtKey(actor))
+    const staff=rows.map(userOf).filter(u=>u.role==='Surveyor'&&districtKey(u)===districtKey(actor))
+      .map(({id,name})=>({id,name})).sort((a,b)=>a.name.localeCompare(b.name))
+    if(id===undefined){audit(actor,'survey.roster',{count:staff.length});return staff}
+    const selected=staff.find(s=>s.id===id)
+    check(selected,'Select an active field surveyor in this district.',403)
+    return selected
+  }
   const removeSessions = id => db.prepare('DELETE FROM auth_sessions WHERE account=?').run(id)
   const tokenOf = req => {
     const cookies = (req.headers.cookie || '').split(';').map(p => p.trim()).filter(v => v.startsWith(cookie+'='))
@@ -158,6 +178,7 @@ export function createAuth({db, vault, audit, secure = true, localPairing = fals
       generation=generation+1, last_step=-1`).run(
       user.id, emailKey, vault.seal(JSON.stringify(user),'account:'+user.id),
       approvedKey ?? index('invite',raw), expiresAt, vault.seal(secret,'otp:'+user.id))
+    indexStaff(user)
     removeSessions(user.id)
     clearLimit('login:' + emailKey)
     audit(admin,event,{account:user.id,role:user.role})
@@ -362,5 +383,5 @@ export function createAuth({db, vault, audit, secure = true, localPairing = fals
       return {ok:true}
     })
   }
-  return {handle,principal,bootstrap,setupInfo,approvePair}
+  return {handle,principal,bootstrap,setupInfo,approvePair,surveyors}
 }

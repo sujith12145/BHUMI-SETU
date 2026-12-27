@@ -14,6 +14,7 @@ export { NewProposal }
 
 const stages: Step[] = ['Survey','Notification','Award','Settlement','Possession','Complete']
 const events: Record<Change['action'], string> = {
+  assign: 'Survey assignment changed',
   submit: 'Proposal submitted', approve: 'Proposal approved', return: 'Correction requested',
   resubmit: 'Proposal revised', reject: 'Proposal rejected', survey: 'Survey recorded',
   notify: 'Notification issued', object: 'Objection raised', resolve: 'Objection resolved',
@@ -35,6 +36,7 @@ function Decision({ change, project }: { change: Change; project: Project }) {
   const file = project.documents.find(item => item.id === change.fileId)
   const proposal = change.proposal
   return <>
+    {change.surveyorName && <p>Survey responsibility · {change.surveyorName}</p>}
     {change.occurredOn && <p>Event date · {date(change.occurredOn)}</p>}
     {change.due && <p>{change.action === 'return' ? 'Correction due' : 'Revised target'} · {date(change.due)}</p>}
     {change.treasuryRef && <p>{change.treasuryRef} · Recipient {change.recipient}
@@ -171,6 +173,7 @@ function ParcelPanel({ project, parcel, select }: { project: Project; parcel: Pa
     </div>
     <dl className="cw-facts">
       <div><dt>Survey number</dt><dd>{parcel.survey}</dd></div>
+      {parcel.surveyorName && <div><dt>Assigned surveyor</dt><dd>{parcel.surveyorName}</dd></div>}
       <div><dt>Parcel area</dt><dd>{number(parcel.area,4)} ha</dd></div>
       {parcel.ulpin && <div><dt>ULPIN</dt><dd>{parcel.ulpin}</dd></div>}
       <div><dt>Affected families</dt><dd>{number(parcel.families)}</dd></div>

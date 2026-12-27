@@ -27,7 +27,7 @@ body:has(.ba-dialog[open]){overflow:hidden}
 .ba :where(button,select,summary){cursor:pointer;touch-action:manipulation}
 .ba :where(button,summary){-webkit-tap-highlight-color:transparent}
 .ba :where(button):disabled{opacity:.58;cursor:default}
-.ba :where(button,select,input,summary):focus-visible{outline:3px solid #13845f!important;outline-offset:3px!important;box-shadow:none!important}
+.ba :where(button,select,input,summary,a):focus-visible{outline:3px solid #13845f!important;outline-offset:3px!important;box-shadow:none!important}
 .ba :where(h1,h2)[tabindex="-1"]:focus{outline:none}
 .ba h1{font-weight:685;font-size:clamp(30px,2.7vw,38px);line-height:1.19;letter-spacing:-.047em}
 .ba h2{font-size:21px;line-height:1.2;font-weight:670;letter-spacing:-.035em}
@@ -77,7 +77,7 @@ body:has(.ba-dialog[open]){overflow:hidden}
 .ba-input:focus-within,.ba-field>input:focus-visible,.ba select:focus-visible{
   border-color:#08765b;outline:none!important;box-shadow:0 0 0 3px #11815c2b!important
 }
-.ba input::placeholder{color:#687b76;opacity:1;font-weight:400;letter-spacing:-.015em}
+.ba input::placeholder{color:#546a62;opacity:1;font-weight:400;letter-spacing:-.015em}
 .ba input[name="code"]:not(:placeholder-shown){font-variant-numeric:tabular-nums;letter-spacing:.2em}
 .ba-welcome{display:grid;grid-template-columns:48% 52%;background:white}
 .ba-intro {
@@ -130,6 +130,19 @@ body:has(.ba-dialog[open]){overflow:hidden}
 .ba-lead{justify-content:space-between;gap:18px;margin:clamp(28px,4vw,54px) 0 28px;flex-wrap:wrap}
 .ba-lead h1{font-size:clamp(27px,2.5vw,35px);margin-top:9px}
 .ba-lead p{margin-top:6px}
+.ba-tasks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.ba-tasks button{display:flex;align-items:center;gap:12px;text-align:left;border:1px solid #d6e4dc;background:white;padding:16px;border-radius:13px}
+.ba-tasks button>svg{margin-left:auto;color:#48665d}
+.ba-tasks button:hover{border-color:#71ae90;background:#f2faf5}
+.ba-tally{display:grid;place-items:center;min-width:42px;height:42px;padding-inline:7px;color:#095b43;background:#e4f5ec;border-radius:11px;font-weight:640;font-size:18px}
+.ba-expired{background:#fff0e8;color:#933611}
+.ba-tasks small{margin-top:3px}
+.ba-guide{margin-top:14px;padding-inline:16px;background:#edf5f1;border-radius:12px;color:#24483c;font-size:13px}
+.ba-guide summary{padding:12px 0;font-weight:600;list-style:disclosure-closed inside;color:#075c45}
+.ba-guide[open] summary{list-style-type:disclosure-open}
+.ba-guide>p{max-width:85ch;margin-bottom:15px}
+.ba-guide li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid #c8ded4}
+.ba-guide .ba-link{flex:none;padding-inline:10px;gap:8px}
 .ba-list{margin-top:20px;background:white;border-radius:16px;border:1px solid var(--rule);overflow:hidden;box-shadow:0 2px 3px #092e1c05}
 .ba-tabs,.ba-tools,.ba-pages{padding-inline:22px}
 .ba-tabs{border-bottom:1px solid var(--rule);gap:24px}
@@ -199,6 +212,8 @@ body:has(.ba-dialog[open]){overflow:hidden}
   .ba-roster .ba-initials{display:none}
 }
 @media (max-width:810px){
+  .ba-tasks{grid-template-columns:1fr;gap:8px}
+  .ba-tasks button{padding:12px}
   .ba-welcome{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
   .ba-intro{padding:20px max(24px,calc((100% - 410px)/2));justify-content:center;min-height:100px}
   .ba-hero{display:contents}

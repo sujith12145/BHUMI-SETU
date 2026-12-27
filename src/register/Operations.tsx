@@ -18,6 +18,7 @@ const screens:Record<string,string[]> = {
   alerts:['Reason','Next deadline','Estimate','Priority']
 }
 const labels:Record<Change['action'],string>={
+  assign:'Survey assignment',
   submit:'Submission',approve:'Approval',return:'Correction requested',resubmit:'Resubmission',reject:'Rejection',
   survey:'Field survey',notify:'Notification issued',object:'Objection',resolve:'Objection resolved',award:'Award declared',
   pay:'Payment',reverse:'Reversal',rehabilitate:'R&R delivery',hold:'Stay placed',release:'Stay released',
@@ -56,7 +57,7 @@ function entries(page:string,rows:Project[],alerts:Project[]):Entry[]{
       !t.gps?t.step==='Survey'?'Awaiting survey':'Survey recorded':t.gps.lat===null?'No GPS':'Geo-tagged'
     const fields=page==='finance'?[key,money(t.assessed),money(t.paid),money(t.assessed-t.paid),money(t.tendered||0),money(t.deposited||0),money(t.failed||0),category]:
       page==='families'?[key,number(t.families),number(t.displaced),number(entitled(t)),number(t.settled),category]:
-      [key,number(t.area,4)+' ha',t.gps?.lat!=null&&t.gps.lng!=null?t.gps.lat.toFixed(5)+', '+t.gps.lng.toFixed(5):'—',t.gps?date(t.gps.time):'—',category]
+      [t.surveyorName?key+' · '+t.surveyorName:key,number(t.area,4)+' ha',t.gps?.lat!=null&&t.gps.lng!=null?t.gps.lat.toFixed(5)+', '+t.gps.lng.toFixed(5):'—',t.gps?date(t.gps.time):'—',category]
     return [{project,parcel,category,fields,priority:['Awaiting survey','Part paid','Pending','Unpaid'].includes(category)?1:0}]
   })).sort((a,b)=>b.priority-a.priority)
 }

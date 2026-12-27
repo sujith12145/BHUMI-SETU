@@ -8,7 +8,7 @@ export DOCKER_HOST=unix:///var/run/docker.sock
 unset DOCKER_CONTEXT
 image=bhumisetu-register:rehearsal
 scanner=aquasec/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36
-mkdir -p output/release
+mkdir -p output/release/review
 cache=/var/cache/bhumisetu-advisories
 if [[ ! -d "$cache" ]]; then mkdir -m 0700 "$cache"; chown 1000:1000 "$cache"; fi
 [[ ! -L "$cache" && $(stat -c '%u:%a' "$cache") == 1000:700 ]]
@@ -22,8 +22,8 @@ chmod 0400 "$source"
 offline(){
   docker run "${args[@]}" --network none -v "$source:/app.tar:ro" "$scanner" image --cache-dir /cache --no-progress --offline-scan --skip-db-update --input /app.tar "$@"
 }
-offline --format cyclonedx > output/release/bhumisetu.cdx.json
-offline --scanners vuln --format json > output/release/image-audit.json
+offline --format cyclonedx > output/release/review/bhumisetu.cdx.json
+offline --scanners vuln --format json > output/release/review/image-audit.json
 docker run --rm -i --network none --cap-drop ALL --read-only "$image" node --input-type=commonjs -e '
 const results=JSON.parse(require("node:fs").readFileSync(0,"utf8")).Results||[]
 if(!results.length) throw new Error("Empty inventory")
@@ -35,4 +35,4 @@ for(const result of results){
   for (const v of urgent)console.log(v.PkgName,v.Severity,v.VulnerabilityID,v.InstalledVersion,v.FixedVersion||"no listed fix")
   open+=urgent.length
 }
-if(open) process.exitCode=1' < output/release/image-audit.json
+if(open) process.exitCode=1' < output/release/review/image-audit.json

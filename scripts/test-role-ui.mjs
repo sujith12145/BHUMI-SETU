@@ -37,6 +37,15 @@ const regions = [
 ]
 // Number of projects from the ordered list above that should be visible.
 const scopes = { Admin:0, Agency:1, Surveyor:2, Collector:2, Finance:2, Rehabilitation:2, State:3, National:4, Auditor:4 }
+const expectedWork = {
+  Collector:['District decisions',2,'Review the proposal'],
+  Surveyor:['Field verification',1,'Survey the parcel'],
+  Finance:['Compensation reconciliation',1,'Reconcile compensation'],
+  Rehabilitation:['Family benefits',1,'Verify benefit delivery'],
+  Agency:['Proposals and handover',1,'Acknowledge handover'],
+  State:['District oversight',0],National:['National oversight',0],
+  Auditor:['Case review',4,'Inspect case history'],
+}
 const accounts = new Map()
 const errors = []
 let server, browser
@@ -127,6 +136,26 @@ async function signIn(role) {
     await page.getByRole('table',{name:'Recent activity'}).waitFor()
     return page
   }
+  const [title,count,task] = expectedWork[role]
+  await page.getByRole('button',{name:/Open my work/}).click()
+  await heading(page,'My work')
+  await heading(page,title)
+  await mobile(page,role)
+  const work = page.locator('.wq-items button')
+  assert.equal(await work.count(),count,role+' queue size')
+  if (task) {
+    assert.equal(await work.filter({hasText:primary}).filter({hasText:task}).count(),1,role+' next action')
+  } else {
+    await heading(page,'Nothing waiting here')
+  }
+  if (role==='Surveyor') {
+    await page.getByText(/Assigned to you · 1.7 ha/).waitFor()
+    await page.getByLabel('Filter by assignment').selectOption({label:'Assigned to you'})
+    assert.equal(await work.count(),1)
+    await page.getByLabel('Search my work').fill('unrelated village')
+    await heading(page,'No matches in this view')
+    await button(page,'Reset work filters').click()
+  }
   if (exchange) {
     await button(page,'Data exchange').click()
     await heading(page, role==='Collector'?'Cadastral revisions':'Treasury reconciliation')
@@ -139,7 +168,11 @@ async function signIn(role) {
   for (const [i,[name]] of regions.entries()) {
     assert.equal(await projects.filter({hasText:name}).count(), Number(i<scopes[role]), role+' scope for '+name)
   }
-  await projects.filter({hasText:primary}).click()
+  if (task && role!=='Auditor') {
+    await button(page,'My work').click()
+    await work.filter({hasText:primary}).click()
+    if(role!=='Collector')await page.waitForURL(/#case\/[^/]+\/[^/]+\/parcels$/)
+  } else await projects.filter({hasText:primary}).click()
   await heading(page,primary)
   await mobile(page,role)
   assert.equal(await page.getByRole('button',{name:/^Switch to /}).count(), 0)
@@ -175,12 +208,16 @@ async function act(page,label,withEvidence=true) {
 async function exercise() {
   await signOut(await signIn('Admin'),'Admin','staff accounts, security audit and no project controls')
   const collector = await signIn('Collector')
+  await collector.locator('select[name=surveyorId]').selectOption({label:'Fixture Surveyor'})
   await act(collector,'Approve proposal',false)
   const surveyor = await signIn('Surveyor')
   await surveyor.setViewportSize({width:390,height:844})
   await button(surveyor,'Capture GPS').waitFor()
   await act(surveyor,'Record field survey',false)
-  await signOut(surveyor,'Surveyor','mobile field survey')
+  await surveyor.setViewportSize(desktop)
+  await button(surveyor,'My work').click()
+  await heading(surveyor,'Nothing waiting here')
+  await signOut(surveyor,'Surveyor','named assignment and mobile field survey cleared from queue')
   await collector.reload()
   for (const k of ['assessment','consultation','consent']) {
     await collector.locator('input[name='+k+']').fill('Synthetic '+k)
@@ -257,7 +294,7 @@ try {
   const fixture = createRegisterMiddleware({dbPath,key})
   let setup
   try { setup = fixture.bootstrap() } finally { fixture.close() }
-  server = spawn(process.execPath,['backend/server.mjs'], {windowsHide:true,env:{
+  server = spawn(process.execPath,[resolve('backend/server.mjs')], {cwd:process.env.BHUMI_UI_ROOT||process.cwd(),windowsHide:true,env:{
     ...process.env, BHUMI_DB_PATH:dbPath, BHUMI_PORT:String(port), BHUMI_KEY_FILE:keyPath,
     BHUMI_TRUST_FILE:'', BHUMI_ALERT_URL:'', NODE_ENV:'test',
   }})
@@ -270,7 +307,7 @@ try {
   browser = await chromium.launch({headless:true,executablePath:process.env.BHUMI_CHROME_PATH})
   await exercise()
   assert.deepEqual(errors, [])
-  console.log('PASS 9/9 real role sign-ins, role controls, project scopes, mobile widths and sign-outs')
+  console.log('PASS 9/9 real role sign-ins, role controls, work queues, project scopes, mobile widths and sign-outs')
 } finally {
   await browser?.close()
   if (server?.exitCode===null) {

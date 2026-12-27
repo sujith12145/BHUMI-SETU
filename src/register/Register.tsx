@@ -2,10 +2,10 @@ import { useState, useRef, useEffect, useMemo, useCallback, type FormEvent } fro
 import {
   LayoutGrid, FolderKanban, MapPinned, ClipboardCheck, Wallet, UsersRound, Files, MapPinCheck, ChartNoAxesCombined,
   ScrollText, ChevronDown, Bell, Search, Menu, X, Plus, PanelLeft, SlidersHorizontal, Check, ChevronRight, CircleHelp,
-  ArrowUpRight, Layers3, Landmark, RefreshCw, AlertCircle, WifiOff, FileDown, ArrowLeft, Settings2
+  ArrowUpRight, Layers3, Landmark, RefreshCw, AlertCircle, WifiOff, FileDown, ArrowLeft, Settings2, ListChecks
 } from 'lucide-react'
 import type {Actor, CaseProps, Project, Command, NewProject} from './model'
-import {actors, states, sectors, warnings, dueDays} from './data'
+import {actors, states, sectors, warnings, dueDays, today} from './data'
 import {loadRegister, postChange} from './api'
 import {CaseDetail, NewProposal} from './CaseWorkspace'
 import {Overview, Portfolio, type Navigation} from './Overview'
@@ -15,9 +15,11 @@ import './register.css'
 import { CalendarDays, ArrowLeftRight, Megaphone, LogOut } from 'lucide-react'
 import { currentUser, isDemo } from './session'
 import { Services } from './Services'
+import { WorkQueue, WorkSummary } from './WorkQueue'
+import { workItems, emptyFilter, responsibilities } from './work'
 
 const nav = [
-  {group:'Workspace',items:[['overview','Overview',LayoutGrid],['projects','Projects',FolderKanban],['map','Land map',MapPinned],['approvals','Approvals',ClipboardCheck]]},
+  {group:'Workspace',items:[['overview','Overview',LayoutGrid],['work','My work',ListChecks],['projects','Projects',FolderKanban],['map','Land map',MapPinned],['approvals','Approvals',ClipboardCheck]]},
   {group:'Operations',items:[['finance','Compensation',Wallet],['families','Rehabilitation',UsersRound],['field','Field surveys',MapPinCheck],['documents','Documents',Files]]},
   {group:'Insights',items:[['reports','Reports',ChartNoAxesCombined],['history','Audit log',ScrollText],['calendar','Deadlines',CalendarDays],['exchange','Data exchange',ArrowLeftRight],['publication','Public bulletin',Megaphone]]}
 ] as const
@@ -39,7 +41,7 @@ function useRegistry(actor:Actor) {
   const running=useRef<AbortController|null>(null)
   const tag=useRef('')
   const refresh=useCallback(async()=>{
-    running.current?.abort()
+    if(running.current && !running.current.signal.aborted)return
     const ctrl=new AbortController()
     running.current=ctrl
     try{
@@ -47,7 +49,8 @@ function useRegistry(actor:Actor) {
       if(ctrl.signal.aborted)return
       if(data){
         tag.current=data.tag
-        setProjects(data.list)
+        const changed=new Set(data.list.map(p=>p.id))
+        setProjects(old=>data.partial?[...data.list,...old.filter(p=>!changed.has(p.id))]:data.list)
         if(isDemo()&&actor==='Surveyor')try{localStorage.setItem(fieldSnapshot,JSON.stringify(data.list))}catch{ /* device storage may be full */ }
       }
       setReady(true)
@@ -62,6 +65,8 @@ function useRegistry(actor:Actor) {
           if(Array.isArray(cached)){setProjects(cached);setReady(true)}
         }catch{ /* invalid local copy */ }
       }
+    }finally{
+      if(running.current===ctrl)running.current=null
     }
   },[actor])
   useEffect(()=>{
@@ -86,7 +91,7 @@ function useRegistry(actor:Actor) {
       if(current.current===actor){
         running.current?.abort()
         setProjects(old=>[project,...old.filter(x=>x.id!==project.id)])
-        tag.current=''
+        if(isDemo())tag.current=''
         void refresh()
       }
       return project
@@ -107,7 +112,7 @@ export default function Register({logout}:{logout?:(all?:boolean)=>void}={}){
   const [actor,setActor]=useState<Actor>(()=>isDemo()?demoRole():user!.role as Actor)
   const canSubmit=isDemo()||actor==='Agency'
   const assigned=user?.state||(isDemo()&&actor==='State'?'Andhra Pradesh':'')
-  const allowedPage=(key:string)=>key==='new'?canSubmit:key==='exchange'?!isDemo()&&['Collector','Finance'].includes(actor):key==='publication'?!isDemo()&&actor==='National':key==='calendar'?!isDemo():true
+  const allowedPage=(key:string)=>key==='new'?canSubmit:key==='exchange'?!isDemo()&&['Collector','Finance'].includes(actor):key==='publication'?!isDemo()&&actor==='National':['calendar','work'].includes(key)?!isDemo():true
   const [where,setWhere]=useState(route)
   const {projects,save,ready,failure,refresh,synced,clearScope}=useRegistry(actor)
   const {id,parcelId,section}=where
@@ -120,6 +125,7 @@ export default function Register({logout}:{logout?:(all?:boolean)=>void}={}){
   const [sector,setSector]=useState('')
   const [district,setDistrict]=useState('')
   const [filter,setFilter]=useState('')
+  const [workFilter,setWorkFilter]=useState(emptyFilter)
   const [metrics,setMetrics]=useState(()=>localStorage.getItem('bhumi.dashboard')||'Overview')
   const [toast,setToast]=useState('')
   const [returnPath,setReturnPath]=useState('projects')
@@ -140,6 +146,9 @@ export default function Register({logout}:{logout?:(all?:boolean)=>void}={}){
   const context=useMemo(()=>sorted.filter(p=>!sector||p.sector===sector),[sorted,sector])
   const districts=Array.from(new Set(context.filter(p=>!region||p.state===region).map(p=>p.district))).sort()
   const rows=useMemo(()=>context.filter(p=>(!region||p.state===region)&&(!district||p.district===district)),[context,region,district])
+  const day=today()
+  const userId=user?.id
+  const work=useMemo(()=>userId?workItems(rows,actor,userId,day):[],[rows,actor,userId,day])
   const queue=rows.filter(p=>['Submitted','Returned'].includes(p.stage))
   const alerts=rows.filter(p=>warnings(p).length).sort((a,b)=>dueDays(a)-dueDays(b))
   const active=sorted.find(p=>p.id===id)
@@ -221,7 +230,7 @@ export default function Register({logout}:{logout?:(all?:boolean)=>void}={}){
       <nav aria-label="Main">
         {nav.map(g=><div key={g.group}><div className="bs-nav-label">{g.group}</div>
           {g.items.filter(([key])=>allowedPage(key)).map(([key,label,Icon])=><button title={label} aria-label={label} key={key} aria-current={navPage===key?'page':undefined}
-            onClick={()=>go(key)}><Icon size={19} strokeWidth={1.8}/><span>{label}</span>{key==='approvals'&&queue.length>0&&<b>{queue.length}</b>}</button>)}
+            onClick={()=>go(key)}><Icon size={19} strokeWidth={1.8}/><span>{label}</span>{key==='work'&&work.length>0&&<b>{work.length>999?'999+':work.length}</b>}{key==='approvals'&&queue.length>0&&<b>{queue.length}</b>}</button>)}
         </div>)}
       </nav>
       <div className="bs-sidebar-base">
@@ -240,7 +249,7 @@ export default function Register({logout}:{logout?:(all?:boolean)=>void}={}){
         <div className="bs-topmobile"><img src="/favicon.svg" width="33" alt=""/>BhumiSetu</div>
         <button className="bs-find" onClick={()=>toggle('search')} aria-label="Search register"><Search size={17}/><span>Search projects, parcels, documents…</span><kbd>Ctrl K</kbd></button>
         <div className="bs-spacer"/>
-        <button className="bs-live" onClick={()=>{void refresh();setToast('Refreshing register')}} title={synced?'Refresh · Last checked '+synced.toLocaleTimeString():'Refresh register'}><i className={failure?'bs-off':''}/>{failure?'Offline':synced?'Live':'Syncing'}<span>{isDemo()?'Demo data':user?.district||'Staff access'}</span></button>
+        <button className={'bs-live'+(user?' bs-staff-live':'')} onClick={()=>{void refresh();setToast('Refreshing register')}} title={synced?'Refresh · Last checked '+synced.toLocaleTimeString():'Refresh register'}><i className={failure?'bs-off':''}/>{failure?'Offline':synced?'Live':'Syncing'}<span>{isDemo()?'Demo data':user?.district||'Staff access'}</span></button>
         <button className="bs-icon bs-bell" onClick={()=>toggle('alerts')} title="Alerts" aria-label="Alerts"><Bell size={20}/>{!!alerts.length&&<i/>}</button>
         <button className="bs-profile" aria-label={isDemo()?'Switch demo role':'Account and sign out'} onClick={()=>toggle('profile')}><span className="bs-avatar">{name.split(' ').map(s=>s[0]).slice(0,2).join('')}</span><span>{name}<small>{roleLabel}</small></span><ChevronDown size={15}/></button>
       </header>
@@ -250,7 +259,7 @@ export default function Register({logout}:{logout?:(all?:boolean)=>void}={}){
         {ready&&page!=='case'&&page!=='new'&&<>
           <div className="bs-heading">
             <div><h1>{page==='overview'?region?region+' overview':'National overview':titles[page]}</h1>
-            <p>{page==='overview'?'Land acquisition and project progress '+(district?'in '+district:region?'in '+region:'across India'):{projects:'Follow each proposal from submission to possession.',map:'Explore acquired land by state and locate surveyed parcels.',finance:'Track assessments, transfers and payment reversals.',documents:'Find evidence and review earlier versions.',approvals:'Review submissions and requests for corrections.',families:'Track affected families and resettlement progress.',field:'Verify parcels and capture locations in the field.',reports:'Compare progress and export management reports.',history:'Review recorded actions across the register.',alerts:'Review deadlines, blockers and outstanding decisions.',calendar:'Review upcoming milestones, reminders and escalations.',exchange:'Verify signed records and review discrepancies.',publication:'Review the national totals and approve a public notice.'}[page]}</p></div>
+            <p>{page==='overview'?'Land acquisition and project progress '+(district?'in '+district:region?'in '+region:'across India'):{work:[roleLabel,user?.agency,user?.district,user?.state].filter(Boolean).join(' · '),projects:'Follow each proposal from submission to possession.',map:'Explore acquired land by state and locate surveyed parcels.',finance:'Track assessments, transfers and payment reversals.',documents:'Find evidence and review earlier versions.',approvals:'Review submissions and requests for corrections.',families:'Track affected families and resettlement progress.',field:'Verify parcels and capture locations in the field.',reports:'Compare progress and export management reports.',history:'Review recorded actions across the register.',alerts:'Review deadlines, blockers and outstanding decisions.',calendar:'Review upcoming milestones, reminders and escalations.',exchange:'Verify signed records and review discrepancies.',publication:'Review the national totals and approve a public notice.'}[page]}</p></div>
             <div className="bs-actions">
               <button className="bs-btn" onClick={()=>toggle('state')} disabled={!!assigned}><MapPinned size={16}/><span>{region||'All India'}</span><ChevronDown size={15}/></button>
               <button className={'bs-btn'+(sector||district?' bs-chosen':'')} aria-label="Filters" title="Filters" onClick={()=>toggle('filters')}><SlidersHorizontal size={16}/><span>Filters</span></button>
@@ -261,7 +270,9 @@ export default function Register({logout}:{logout?:(all?:boolean)=>void}={}){
             {[state,district,sector,filter].filter(Boolean).map((t,i)=><span key={i}>{t}</span>)}
             <button onClick={clear}>Clear filters <X size={14}/></button>
           </div>}
-          {['calendar','exchange','publication'].includes(page)?<Services key={page} page={page} rows={rows} open={open}/>:page==='overview'?<Overview {...navProps} metrics={metrics}/>:page==='projects'||page==='approvals'?<Portfolio key={page+filter} {...navProps} rows={page==='approvals'?queue:rows} approvals={page==='approvals'}/>:<Operations {...navProps} actor={actor} page={page} alerts={alerts} />}
+          {page==='overview'&&user&&<WorkSummary actor={actor} role={roleLabel} work={work} scoped={scoped} show={()=>{setWorkFilter(emptyFilter);go('work')}}/>}
+          {page==='work'?<WorkQueue actor={actor} work={work} filter={workFilter} update={setWorkFilter} scoped={scoped} clear={clear} go={go} open={open}/>:
+            ['calendar','exchange','publication'].includes(page)?<Services key={page} page={page} rows={rows} open={open}/>:page==='overview'?<Overview {...navProps} metrics={metrics}/>:page==='projects'||page==='approvals'?<Portfolio key={page+filter} {...navProps} rows={page==='approvals'?queue:rows} approvals={page==='approvals'}/>:<Operations {...navProps} actor={actor} page={page} alerts={alerts} />}
         </>}
         {ready&&page==='case'&&(active?<CaseDetail key={id+':'+(parcelId||'')+':'+(section||'')} {...handoff} project={active} parcelId={parcelId||undefined} section={section||undefined}/>:<div className="bs-empty"><AlertCircle/> This project is outside your current scope.<button className="bs-btn" onClick={()=>go('projects')}><ArrowLeft size={16}/> See projects</button></div>)}
         {ready&&page==='new'&&<NewProposal {...handoff}/>}
@@ -282,7 +293,8 @@ export default function Register({logout}:{logout?:(all?:boolean)=>void}={}){
           {panel==='state'&&['',...states].filter(s=>(s||'All India').toLowerCase().includes(query.trim().toLowerCase())).map(s=><button key={s} onClick={()=>{setRegion(s);toggle('')}}>{s||'All India'}{s===region&&<Check size={18}/>}</button>)}
           {panel==='alerts'&&alerts.slice(0,6).map(p=><button key={p.id} onClick={()=>open(p.id)}><div>{p.name}<small>{warnings(p).join(' · ')}</small></div><ChevronRight size={16}/></button>)}
           {panel==='help'&&!isDemo()&&<>
-            <p>Each staff account has an assigned role and jurisdiction. Contact your administrator for a change. Open a case to see the next responsible officer.</p>
+            <button onClick={()=>go('work')}><ListChecks size={17}/><div>{roleLabel}<small>{responsibilities[actor].description}</small></div><ChevronRight size={16}/></button>
+            <p>A project agency submits each proposal. The district collector reviews it and assigns fieldwork. Field surveyors verify approved parcels. Contact your administrator for a change in role or jurisdiction.</p>
             <a href="/proposal.pdf" target="_blank" rel="noopener"><FileDown size={17}/>View solution proposal<ArrowUpRight size={16}/></a>
             <a href="/?public=1" target="_blank" rel="noopener"><Megaphone size={17}/>View public bulletin<ArrowUpRight size={16}/></a>
             <p>Payments record external treasury evidence. This register cannot move money. Field surveyors can save encrypted drafts offline while signed in. Return to the same parcel to sync.</p>

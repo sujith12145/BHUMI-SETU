@@ -25,3 +25,14 @@ Use Node 22.16 or newer. On a new checkout run `npm ci`, `npm run build`, then `
 Run `npm run test:release` for type checking, scoped lint, production build, server regressions, all nine role tests, browser checks and the pilot load test. Playwright is pinned in the lockfile. Install the matching Chromium with `npx playwright install chromium` or set `BHUMI_CHROME_PATH` to an existing Chrome executable. See [verification findings](docs/RELEASE.md).
 
 This build is intended for controlled evaluations with synthetic data. No government endpoint, payment provider or SMS service is enabled by default. The single-service pilot has not been certified for nationwide use. [Historical demo notes](docs/DEMO-ARCHIVE.md) describe obsolete fixtures and workflows, and must not be used as deployment instructions.
+ Role	Responsibilities
+Administrator	Create staff accounts, manage access and review security logs
+Project Agency	Submit projects, upload plans, correct proposals and acknowledge handover
+District Collector	Approve proposals, assign surveyors, issue notifications and awards, authorize possession
+Field Surveyor	Verify parcels, capture GPS coordinates, record observations and upload evidence
+Finance Officer	Record compensation and reconcile treasury evidence
+R&R Officer	Manage rehabilitation and family benefits
+State Officer	Monitor district progress, delays and escalations
+National Officer	Monitor nationwide progress and publish approved statistics
+National Auditor	Inspect records, evidence and workflow history
+Surveyors can submit work for their assigned parcels or available district-pool parcels.

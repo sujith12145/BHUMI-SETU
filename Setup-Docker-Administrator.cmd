@@ -1,0 +1,12 @@
+@echo off
+setlocal
+cd /d "%~dp0"
+set "NODE_OPTIONS="
+set "NODE_DEBUG="
+if not exist "node_modules\qrcode\package.json" (
+  echo Install dependencies with npm ci first.
+  pause
+  exit /b 1
+)
+node --no-warnings backend/setup-docker.mjs
+if errorlevel 1 pause

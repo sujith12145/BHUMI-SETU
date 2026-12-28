@@ -5,7 +5,7 @@ set -euo pipefail
 umask 077
 cd "$(dirname "$0")/.."
 mode=${1:-status}
-case "$mode" in test|up|status|stop|setup|verify|wait) ;; *) echo 'Use test, up, status, verify, setup, wait or stop.' >&2; exit 2;; esac
+case "$mode" in test|up|screen|status|stop|setup|verify|wait) ;; *) echo 'Use test, up, screen, status, verify, setup, wait or stop.' >&2; exit 2;; esac
 if [[ $(uname -s) != Linux || $EUID -ne 0 ]]; then
   echo 'Run in a local Linux Docker host as root for private secret file ownership.' >&2
   exit 1
@@ -44,13 +44,13 @@ cleanup_test(){
   rmdir "$dir"
 }
 if [[ "$mode" == test ]]; then trap cleanup_test EXIT; fi
-if [[ "$mode" == up || "$mode" == test ]]; then
+if [[ "$mode" == up || "$mode" == screen || "$mode" == test ]]; then
   if [[ ! -d "$dir" || "$mode" == test ]]; then
     if docker volume inspect "${project}_register_data" >/dev/null 2>&1; then
       echo 'A data volume already exists. Recover its original private key before continuing.' >&2
       exit 1
     fi
-    if [[ "$mode" == up ]]; then mkdir -m 0700 "$dir"; fi
+    if [[ "$mode" != test ]]; then mkdir -m 0700 "$dir"; fi
     openssl rand -base64 32 > "$BHUMI_KEY_FILE"
     openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes -days 30 \
       -subj '/CN=localhost' -addext 'subjectAltName=DNS:localhost,IP:127.0.0.1' \
@@ -64,12 +64,37 @@ fi
 for item in "$BHUMI_KEY_FILE" "$BHUMI_CERT_FILE" "$BHUMI_TLS_KEY_FILE"; do
   [[ -f "$item" && ! -L "$item" && $(stat -c '%u:%a' "$item") == 1000:400 ]] || { echo 'Missing or unsafe rehearsal secret.' >&2; exit 1; }
 done
+screened=false
+if [[ "$mode" != test && ("$mode" == screen || -e "$dir/screening.enabled") ]]; then
+  files+=(-f compose.rehearsal-screened.yaml)
+  screened=true
+  if [[ "$mode" == screen || "$mode" == up ]]; then
+    bash scripts/local-screening.sh up
+    if [[ "$mode" == screen ]]; then
+      # The private marker persists across updates. If a later scanner start
+      # fails, never replace the protected service with an unscreened one.
+      [[ ! -L "$dir/screening.enabled" ]]
+      touch "$dir/screening.enabled"
+    fi
+  fi
+fi
 compose config --quiet
 probe(){
   curl --silent --show-error --fail --max-time 10 --noproxy '*' --cacert "$BHUMI_CERT_FILE" \
     --connect-to "localhost:8443:127.0.0.1:$BHUMI_HOST_PORT" "$BHUMI_ORIGIN/readyz" | grep -qx ready
   echo 'PASS verified HTTPS readiness through published loopback port'
   compose exec -T register node scripts/check-deployment.mjs --rehearsal
+  if [[ "$screened" == true ]]; then
+    compose exec -T register node --input-type=module <<'JS'
+import {createScreening} from './backend/register/screening.mjs'
+import assert from 'node:assert/strict'
+assert.equal(process.env.BHUMI_CLAMD_SOCKET,'/run/clamav/clamd.sock')
+const scanner=createScreening(process.env.BHUMI_CLAMD_SOCKET)
+assert.equal(await scanner.ready(),true)
+assert.equal(await scanner.scan(Buffer.from('BhumiSetu synthetic readiness check')),true)
+console.log('PASS active local document screening through the register socket')
+JS
+  fi
 }
 case "$mode" in
   stop) compose stop; exit;;

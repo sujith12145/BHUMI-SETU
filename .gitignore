@@ -12,6 +12,8 @@ dist
 dist-ssr
 *.local
 .local-data/
+*.receipt
+review.json
 backups/
 private/
 secrets/

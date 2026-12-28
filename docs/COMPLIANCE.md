@@ -4,6 +4,8 @@
 
 ## Decisions and evidence
 
+Use the [production acceptance record](PRODUCTION-ACCEPTANCE.md) to collect evidence for each site and release. Its offline checker verifies record integrity and dates. Independent reviewers must confirm the actual decisions and scope.
+
 | Accountable office | What the application provides | Required evidence for the intended site |
 | --- | --- | --- |
 | Acquisition authority | Agency-scoped submissions, collector decisions, named or pooled district surveys, finance and R&R entries, handover and audit history | Sign the delegation and jurisdiction matrix. Check state-specific laws, notices, hearing and consent rules, deadlines, award and possession prerequisites and accessible alternatives. Software permissions do not confer statutory powers. |

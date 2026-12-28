@@ -1,6 +1,6 @@
 # BhumiSetu land acquisition register
 
-The default workspace implements a local demonstration of [problem statement 26016](https://drive.google.com/file/d/1MGq7j_LCSyvlu-3xZ_oHhXbYok6yUokx/view?usp=drivesdk). See the [proposal](output/pdf/BHUMI-SETU-Proposal.pdf) and [editable version](output/BHUMI-SETU-Proposal.docx).
+The default workspace implements a local demonstration of [problem statement 26016](https://drive.google.com/file/d/1MGq7j_LCSyvlu-3xZ_oHhXbYok6yUokx/view?usp=drivesdk). See the [proposal](../output/pdf/BHUMI-SETU-Proposal.pdf) and [editable version](../output/BHUMI-SETU-Proposal.docx).
 
 ## Start the pilot
 

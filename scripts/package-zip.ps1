@@ -19,6 +19,10 @@ if ($manifest.Count -ne $members.Count -or ($members | Where-Object {
 foreach ($name in @("bhumisetu-$ReleaseId.tar.gz",'compose.live.yaml','compose.artifact.yaml','image-audit.json','release.env','.env.example')) {
     if (-not $manifest.ContainsKey($name)) { throw "Missing release component $name" }
 }
+if ($manifest.ContainsKey('PRODUCTION-ACCEPTANCE.md') -and
+    (!$manifest.ContainsKey('check-deployment.mjs') -or !$manifest.ContainsKey('check-acceptance.mjs'))) {
+    throw 'Missing review tools'
+}
 if (-not (Test-Path -LiteralPath $destination)) {
     [System.IO.Compression.ZipFile]::CreateFromDirectory($directory,$destination,[System.IO.Compression.CompressionLevel]::NoCompression,$false)
 }

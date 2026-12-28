@@ -31,6 +31,7 @@ const placeholder=/^(?:<[^>]+>|\*+|[xX]+|redacted|placeholder|example|replace[-_
 const fixture=/(?:^|\/)(?:test-[^/]+|[^/]+\.test)\.(?:mjs|js|ts)$/
 
 function filePolicy(path){
+  if(/(?:^|\/)review\.json$|\.receipt$/i.test(path))return 'private acceptance record'
   if(privatePath.test(path))return 'private or generated file'
   if(!example.test(path)&&!releaseEnv.test(path)&&/\.env(?:\..*)?$/i.test(path))return 'environment file'
   if(dockerArchive.test(path))return 'docker'
@@ -58,6 +59,7 @@ function inspect(path,text){
   return results
 }
 function selfTest(){
+  for(const path of ['review.json','audit/review.json','audit/decision.receipt'])assert.ok(filePolicy(path))
   for(const path of ['.env','config/.env.prod','private/state','db.sqlite-wal','local.dpapi','server.pem','data.pyc','secret.key.bak','.local-data/x'])assert.ok(filePolicy(path))
   const marker='synthetic-'+'a'.repeat(30)
   for(const sample of ['SECRET_KEY = "'+marker+'"','db_password: "'+marker+'"','postgres:'+'//user:'+marker+'@example.test','ghp_'+'U'.repeat(36),'-----BEGIN '+'PRIVATE KEY-----','otpauth://totp/x?secret='+'X'.repeat(24),'whsec_'+marker,'bhumi='+'u'.repeat(43)])assert.ok(inspect('src/app.ts',sample).size>0)

@@ -12,6 +12,9 @@ This setup uses the Ubuntu WSL 2 distribution, its local Docker Engine, Compose 
 | --- | --- |
 | `npm run test:docker` | Uses synthetic staff and port 18443. Tests sign-in, role boundaries, file screening, a completed case, restart, backup and restore. Removes the test volume on exit. |
 | `npm run docker:up` | Builds and starts project `bhumisetu-rehearsal` on host loopback port 8443. Retains the database across restarts. |
+| `npm run docker:screen` | Starts the [local ClamAV services](SCREENING.md), checks official signatures and connects document screening. The choice persists across starts. |
+| `npm run docker:admin` | Opens a private Windows first-use window for the local Docker account. Requires the original WSL installation. |
+| `npm run docker:backup` | Creates a new encrypted snapshot in a root-only host directory and validates the copy. It remains on the same PC. |
 | `npm run docker:status` | Shows the service and its health. |
 | `npm run docker:verify` | Checks the published port with the local certificate and tests the app over HTTPS. |
 | `npm run docker:setup` | Privately issues or replaces a first-use code for the independent rehearsal administrator. |
@@ -22,6 +25,14 @@ The disposable test uses `compose.verification.yaml` with a network-isolated Cla
 The Windows launcher `Start-BhumiSetu-Docker.cmd` keeps an Ubuntu process active. A Windows reboot or WSL shutdown can suspend the deployment. Run the launcher again to resume it. Use a continuously running Linux host for operational service.
 
 The rehearsal generates a private, self-signed 30-day localhost certificate and a separate wrapping key under `/var/lib/bhumisetu-rehearsal` in Ubuntu. Its HTTPS checks trust only the supplied certificate in addition to the normal trust store. No system or browser trust settings are changed. Verify with the command above. For interactive HTTPS use, supply a certificate trusted by the intended browser and matching the origin. Never click through a browser certificate warning. The Windows staff workspace at [127.0.0.1:5174](http://127.0.0.1:5174/) remains available for interactive local evaluation.
+
+### Local Docker administrator and Windows trust
+
+1. Use `npm run docker:screen` from the source checkout. Verify the scanner and register before enrolling. Open [Setup-Docker-Administrator.cmd](../Setup-Docker-Administrator.cmd) on the same PC. The window pins the verified WSL server certificate. Select **Start private setup** when ready. It replaces any pending invitation for this Docker register. It cannot reset an active administrator.
+2. Scan the **BhumiSetu Docker** QR as a separate entry. Choose a unique password and finish within 15 minutes. The first-use session is signed out automatically. Keep your separate Windows entry. Run `npm run docker:verify` and confirm that setup is complete.
+3. To check certificate identity without changing Windows, run `./scripts/pilot-trust.ps1 -Action Check` in PowerShell. Compare the entire SHA-256 value with the independent WSL output of `wsl.exe -d Ubuntu --exec openssl x509 -in /var/lib/bhumisetu-rehearsal/localhost.crt -noout -fingerprint -sha256`. The check requires the exact localhost server certificate, both loopback names, a valid lifetime and a verified TLS handshake.
+4. If the operator authorises a change to the **current Windows user's Root store**, use `./scripts/pilot-trust.ps1 -Action Install -Fingerprint $sha` with the independently verified 64 hexadecimal characters (omit colons). Check Windows' own prompt before accepting it. Test [localhost](https://localhost:8443/) in a fresh browser window and sign in as `admin@bhumi.local` with the next Docker code. Stop on any warning. Remove this entry at retirement or renewal with `./scripts/pilot-trust.ps1 -Action Remove -Fingerprint $sha` using the **old** fingerprint. Local trust does not make this certificate publicly trusted.
+5. Run `npm run docker:backup` after activation and before upgrades. Snapshots and checksums are stored under `/var/lib/bhumisetu-pilot-backups`. Protect the checksum and original wrapping key separately. Do not put the folder or private activation material in Git. Move recovery copies to approved, independent storage before using live data.
 
 Protect the wrapping key separately from the volume. To renew an expired rehearsal certificate, stop the rehearsal, replace only `localhost.crt` and `localhost.key` in the private directory with a matching pair for localhost, set owner and group to 1000 and mode 0400, then run `npm run docker:up`. Preserve `wrapping.key`. Use a fresh project, certificate and key for any operational site.
 
@@ -114,7 +125,7 @@ Open the configured HTTPS origin and enter the **latest** first-use setup code p
 
 ## Release and recovery checks
 
-- On an independent, time-synchronised operator host with Node 22, export the real HTTPS origin as `BHUMI_ORIGIN`. Run `npm run check:deployment` from source or `node check-deployment.mjs` from the extracted ZIP. This read-only check requires trusted TLS with over seven days of certificate life, aligned clocks, production headers and assets, completed private setup and access denial for anonymous requests.
+- On an independent, time-synchronised operator host with Node 22, export the exact approved `BHUMI_ORIGIN`, `BHUMI_OPERATOR_NAME`, `BHUMI_SUPPORT_EMAIL` and `BHUMI_RETENTION_NOTICE`. Run `npm run check:deployment` from source or `node check-deployment.mjs` from the extracted ZIP. This read-only public check requires a publicly trusted certificate with over seven days of life, the matching hostname, approved support values, aligned clocks, production headers and assets, completed administrator setup and access denial for anonymous requests. It rejects custom trust overrides and loopback sites. Follow the [production acceptance review](PRODUCTION-ACCEPTANCE.md) separately.
 - On a fresh test volume, verify MFA activation, revocation, cross-district isolation, public disclosure and file download permissions. Confirm a restart preserves test records and rejects an incorrect wrapping key on a disposable copy.
 - Before upgrading, take a backup with a new filename. The following example temporarily uses the persistent volume as a staging directory. Replace the example filename for each run.
 

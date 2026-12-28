@@ -138,22 +138,28 @@ The Docker installation runs a separate HTTPS register with its own accounts, en
 For a local Windows rehearsal, use Ubuntu on WSL 2 with Docker Engine, Compose v2, Buildx, Bash, OpenSSL and curl installed in Ubuntu. Run these commands from the project folder. The [Windows Docker launcher](Start-BhumiSetu-Docker.cmd) also keeps Ubuntu running.
 
 ```sh
-npm run docker:up
+npm run docker:screen
 npm run docker:verify
 ```
 
+For the first sign-in on Windows, open [Setup-Docker-Administrator.cmd](Setup-Docker-Administrator.cmd). Scan the **BhumiSetu Docker** entry, choose a unique password and enter its six-digit code privately. Keep the separate Windows entry. Once setup has finished, the launcher cannot reset the account. Use `admin@bhumi.local` and the next Docker code at [localhost](https://localhost:8443/) after [verifying browser trust](docs/CONTAINER.md#local-docker-administrator-and-windows-trust).
+
 | Command | Purpose |
 | --- | --- |
+| `npm run docker:screen` | Enable [document screening](docs/SCREENING.md) with official ClamAV signatures. The first download needs network access and at least 4 GiB of available Linux memory. |
+| `npm run docker:up` | Start the register with the current settings. A fresh installation starts without screening unless you enable it above. |
 | `npm run docker:status` | Check whether the container is healthy. |
+| `npm run docker:admin` | Open the private first-use window for the local WSL Docker pilot. |
 | `npm run docker:setup` | Issue the first administrator code in a private terminal. Running it again before activation replaces the previous code. |
+| `npm run docker:backup` | Verify a new encrypted snapshot outside the container volume on the same host. |
 | `npm run test:docker` | Run an isolated nine-role test, document screening, restart and restore on a disposable volume. |
 | `npm run docker:stop` | Stop the local rehearsal and retain its database. |
 
-The rehearsal uses a self-signed certificate for `https://localhost:8443`. The verification command checks that certificate directly. For interactive HTTPS access, use a certificate your browser trusts. Keep certificate checks enabled.
+The rehearsal uses a self-signed certificate for `https://localhost:8443`. [Trust-Docker-Localhost.cmd](Trust-Docker-Localhost.cmd) verifies its identity and asks before changing the current Windows user's trust store. Review the fingerprint and approve only on your own pilot PC. Keep certificate checks enabled. The [certificate instructions](docs/CONTAINER.md#local-docker-administrator-and-windows-trust) cover removal and renewal.
 
-For a pilot on Linux AMD64, use the [reviewed Docker package](output/BhumiSetu-Docker-linux-amd64-cb9e68a23e82.zip) and its [installation guide](output/release/cb9e68a23e82/CONTAINER.md). This build includes the privacy and session revocation fixes. Older packages remain for reference only. Before extracting the ZIP, verify its checksum with `sha256sum` on Linux or `Get-FileHash` on Windows.
+For a pilot on Linux AMD64, use the [reviewed Docker package](output/BhumiSetu-Docker-linux-amd64-f4ff0f33c4c8.zip) and its [installation guide](output/release/f4ff0f33c4c8/CONTAINER.md). This package includes public HTTPS checks and the [production evidence checklist](docs/PRODUCTION-ACCEPTANCE.md). Use the source checkout for Windows-only setup and local scanning. Older packages remain for reference only. Before extracting the ZIP, verify its checksum with `sha256sum` on Linux or `Get-FileHash` on Windows.
 
-**ZIP SHA-256** `d6192149ca75f9f0589b26f85d6b22d4224816fa5fb8eb3ec6cb577281de30d2`
+**ZIP SHA-256** `8d17f3c14f028d70daa89d778591ba5ab4c235ac40b97263726687cb46037765`
 
 For a hosted installation, start with the [Linux deployment guide](docs/CONTAINER.md) and [environment template](.env.example). Hosted deployments combine `compose.yaml` and `compose.live.yaml` and require a trusted HTTPS origin, a named administrator, public support and retention details, protected keys and a maintained ClamAV scanner.
 
@@ -197,7 +203,7 @@ Browser tests use Playwright. Install Chromium with `npx playwright install chro
 | `npm run test:release` | Type checks, lint, production build, server and browser tests, accessibility checks and a small load test. |
 | `npm run test:scale` | A separate single-machine HTTPS workload and restart using synthetic records. Requires OpenSSL and replaces the local measurement report. |
 
-**Recorded results.** The [release checks](docs/RELEASE.md) passed 55 server tests, six work queue tests and sign-in for all nine roles. Automated accessibility checks covered 18 screens at two widths. Colour contrast and assistive technology use still require manual review.
+**Recorded results.** The [release checks](docs/RELEASE.md) passed 55 server tests, seven deployment tests, six work queue tests and sign-in for all nine roles. Automated accessibility checks covered 18 screens at two widths. Colour contrast and assistive technology use still require manual review.
 
 Before pushing, run `npm run check:publication -- --index` on your staged files. After committing, run `npm run check:publication -- --history` from a full clone. The GitHub workflow repeats the history check on pushes and pull requests. See [security guidance](SECURITY.md) for media, Docker archives and incident response.
 

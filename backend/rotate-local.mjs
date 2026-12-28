@@ -58,9 +58,39 @@ export function windowProtocol(rotation){
   }
 }
 
-async function run(){
+export async function showPrivateWindow(protocol,cancel=()=>{}){
   const powershell=join(process.env.SystemRoot,'System32','WindowsPowerShell','v1.0','powershell.exe')
-  let store,rotation,protocol,child
+  let child
+  try{
+    child=spawn(powershell,['-NoLogo','-NoProfile','-NonInteractive','-STA','-WindowStyle','Hidden',
+      '-File',join(root,'scripts','rotate-window.ps1')],{
+      cwd:root,windowsHide:true,stdio:['pipe','pipe','ignore'],
+    })
+    const closed=new Promise(resolve=>{
+      child.once('error',()=>resolve(1))
+      child.once('close',code=>resolve(code??1))
+    })
+    child.stdin.on('error',cancel)
+    child.once('exit',cancel)
+    const send=data=>child.stdin.write(JSON.stringify(data)+'\n')
+    const lines=createInterface({input:child.stdout,crlfDelay:Infinity})
+    send(protocol.hello)
+    protocol.hello=null
+    for await(const line of lines){
+      if(!protocol.receive)break
+      const response=await protocol.receive(line)
+      send(response)
+      if(response.stage==='blocked'||response.stage==='done')break
+    }
+    if(await closed)throw Error()
+  }finally{
+    cancel()
+    if(child?.exitCode===null&&!child.killed)child.kill()
+  }
+}
+
+async function run(){
+  let store,rotation,protocol
   try{
     try{
       store=localStore()
@@ -70,31 +100,8 @@ async function run(){
     }catch(error){
       protocol={hello:blocked(error instanceof RegisterError?error.message:unavailable)}
     }
-    child=spawn(powershell,['-NoLogo','-NoProfile','-NonInteractive','-STA','-WindowStyle','Hidden',
-      '-File',join(root,'scripts','rotate-window.ps1')],{
-      cwd:root,windowsHide:true,stdio:['pipe','pipe','ignore'],
-    })
-    const closed=new Promise(resolve=>{
-      child.once('error',()=>resolve(1))
-      child.once('close',code=>resolve(code??1))
-    })
-    child.stdin.on('error',()=>rotation?.cancel())
-    child.once('exit',()=>rotation?.cancel())
-    const send=data=>child.stdin.write(JSON.stringify(data)+'\n')
-    const lines=createInterface({input:child.stdout,crlfDelay:Infinity})
-    send(protocol.hello)
-    for await(const line of lines){
-      if(!protocol.receive)break
-      const response=await protocol.receive(line)
-      send(response)
-      if(response.stage==='blocked'||response.stage==='done')break
-    }
-    if(await closed)throw Error()
-  }finally{
-    rotation?.cancel()
-    if(child?.exitCode===null&&!child.killed)child.kill()
-    store?.close()
-  }
+    await showPrivateWindow(protocol,()=>rotation?.cancel())
+  }finally{store?.close()}
 }
 
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){

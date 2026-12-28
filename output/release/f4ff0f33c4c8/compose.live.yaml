@@ -1,0 +1,16 @@
+# Use with compose.yaml for any operational origin. Only a local scanner socket
+# is shared. No scanner TCP listener or document spool is exposed.
+services:
+  register:
+    environment:
+      BHUMI_OPERATOR_NAME: "${BHUMI_OPERATOR_NAME:?Set the responsible office}"
+      BHUMI_SUPPORT_EMAIL: "${BHUMI_SUPPORT_EMAIL:?Set the approved public contact}"
+      BHUMI_RETENTION_NOTICE: "${BHUMI_RETENTION_NOTICE:?Set the approved retention notice}"
+      BHUMI_CLAMD_SOCKET: /run/clamav/clamd.sock
+    volumes:
+      - type: bind
+        source: "${BHUMI_CLAMD_DIR:?Set the host directory containing clamd.sock}"
+        target: /run/clamav
+        read_only: true
+        bind:
+          create_host_path: false

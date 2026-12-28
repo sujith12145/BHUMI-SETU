@@ -104,7 +104,7 @@ $markup = @'
                 <Path Width="23" Height="26" Stretch="Uniform" Fill="#E3BD72" Margin="0,0,11,0"
                       Data="M2,2 L22,2 L22,12 C22,18 18,22 12,25 C6,22 2,18 2,12 Z M6,12 L10,16 L18,8 L16,6 L10,12 L8,10 Z"/>
                 <TextBlock Foreground="White" Text="BhumiSetu" FontWeight="SemiBold" FontSize="19"/>
-                <TextBlock DockPanel.Dock="Right" VerticalAlignment="Center" Foreground="#D7F0E4"
+                <TextBlock Name="EnvironmentName" DockPanel.Dock="Right" VerticalAlignment="Center" Foreground="#D7F0E4"
                            Text="Windows administrator" FontSize="13"/>
             </DockPanel>
         </Border>
@@ -175,6 +175,7 @@ $timer = [Windows.Threading.DispatcherTimer]::new()
 $timer.Interval = [TimeSpan]::FromSeconds(1)
 $script:stage = 'current'
 $script:expiresAt = 0
+$script:dockerSetup = $false
 
 function Clear-RotationInputs {
     foreach ($name in 'CurrentPassword','CurrentCode','NewPassword','ConfirmPassword','NewCode') {
@@ -207,7 +208,9 @@ function Complete-RotationForm([string]$stage, [string]$message) {
     $ui.CloseButton.Content = '_Close'
     $ui.CloseButton.IsDefault = $true
     $ui.Step.Text = 'ADMINISTRATOR SECURITY'
-    $ui.Heading.Text = if ($stage -eq 'done') { 'Sign-in details updated' } else { 'Rotation stopped' }
+    $ui.Heading.Text = if ($script:dockerSetup) {
+        if ($stage -eq 'done') { 'Docker administrator ready' } else { 'Docker setup stopped' }
+    } elseif ($stage -eq 'done') { 'Sign-in details updated' } else { 'Rotation stopped' }
     $ui.Hint.Text = $message
     $ui.Page.ScrollToTop()
     [void]$ui.CloseButton.Focus()
@@ -216,7 +219,7 @@ function Complete-RotationForm([string]$stage, [string]$message) {
 function Update-RotationClock {
     $seconds = [Math]::Ceiling(($script:expiresAt - [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()) / 1000)
     if ($seconds -le 0) {
-        Complete-RotationForm 'blocked' 'This setup expired. Your original sign-in still works. Discard the unconfirmed entry and start again.'
+        Complete-RotationForm 'blocked' 'This setup expired. Discard the unconfirmed entry and reopen the window to start again.'
         return
     }
     $ui.Countdown.Text = 'Setup expires in {0:m\:ss}' -f [TimeSpan]::FromSeconds($seconds)
@@ -249,6 +252,12 @@ function Show-RotationEnrollment($reply) {
     $ui.CurrentPanel.Visibility = 'Collapsed'
     $ui.ReplacePanel.Visibility = 'Visible'
     $ui.NextButton.Content = '_Update and sign out'
+    if ($script:dockerSetup) {
+        $ui.Step.Text = 'LOCAL DOCKER   /   HTTPS   /   LOCALHOST:8443'
+        $ui.Heading.Text = 'Activate the Docker administrator'
+        $ui.Hint.Text = 'Scan as a separate Docker entry. Keep your Windows entry. Choose a unique password, then enter a code from the new entry. Never share or save this screen.'
+        $ui.NextButton.Content = '_Activate Docker administrator'
+    }
     if ($window.WindowState -eq 'Normal') {
         $window.Width = [Math]::Min(760.0, $area.Width - 12)
         $window.Height = [Math]::Min(658.0, $area.Height - 12)
@@ -268,7 +277,9 @@ function Read-RotationResponse {
 }
 
 function Invoke-RotationStep {
-    if ($script:stage -eq 'current') {
+    if ($script:stage -eq 'start') {
+        $request = @{ action = 'start' }
+    } elseif ($script:stage -eq 'current') {
         $code = $ui.CurrentCode.Password -replace '\s',''
         if (-not $ui.CurrentPassword.Password.Length -or $code -notmatch '^[0-9]{6}$') {
             Show-RotationError 'Enter your current password and a fresh six-digit code.'
@@ -307,10 +318,14 @@ function Invoke-RotationStep {
             Complete-RotationForm 'blocked' $reply.message
         } elseif ($reply.stage -eq $script:stage -and $reply.message) {
             Show-RotationError $reply.message
-        } elseif ($script:stage -eq 'current' -and $reply.stage -eq 'replace') {
+        } elseif ($script:stage -in 'current','start' -and $reply.stage -eq 'replace') {
             Show-RotationEnrollment $reply
         } elseif ($script:stage -eq 'replace' -and $reply.stage -eq 'done') {
-            Complete-RotationForm 'done' 'All sessions have ended. Wait for the next fresh code, then sign in with your new password and authenticator. Remove the old entry only after sign-in succeeds.'
+            if ($script:dockerSetup) {
+                Complete-RotationForm 'done' 'Wait for the next Docker code. Sign in at https://localhost:8443 with admin@bhumi.local and your Docker password. Keep both Windows and Docker entries. Never bypass a certificate warning.'
+            } else {
+                Complete-RotationForm 'done' 'All sessions have ended. Wait for the next fresh code, then sign in with your new password and authenticator. Remove the old entry only after sign-in succeeds.'
+            }
         } else { throw 'Unexpected reply' }
     } finally {
         $ui.NextButton.IsEnabled = $true
@@ -335,10 +350,23 @@ $window.Add_ContentRendered({
     [void]$window.Activate()
     $window.Topmost = $false
     if ($script:stage -eq 'current') { [void]$ui.CurrentPassword.Focus() }
+    if ($script:stage -eq 'start') { [void]$ui.NextButton.Focus() }
 })
 $initial = Read-RotationResponse
+$script:dockerSetup = $initial.environment -eq 'docker'
+if ($script:dockerSetup) {
+    $window.Title='BhumiSetu | Docker administrator setup'
+    $ui.EnvironmentName.Text='Docker administrator'
+}
 if ($initial.stage -eq 'current' -and $initial.email) {
     $ui.Account.Text = $initial.email
+} elseif ($script:dockerSetup -and $initial.stage -eq 'start') {
+    $script:stage='start'
+    $ui.Step.Text = 'PRIVATE SETUP   /   LOCALHOST:8443'
+    $ui.Heading.Text = 'Set up Docker sign-in'
+    $ui.Hint.Text = "Create the first Docker administrator for admin@bhumi.local. Your Windows account will stay separate.`n`nHave your authenticator ready and choose a different password. Close screen sharing before continuing.`n`nWhen you start, any previous Docker setup invitation is replaced. You have 15 minutes to confirm the new entry."
+    $ui.CurrentPanel.Visibility = 'Collapsed'
+    $ui.NextButton.Content = '_Start private setup'
 } elseif ($initial.stage -eq 'blocked') {
     Complete-RotationForm 'blocked' $initial.message
 } else { exit 1 }

@@ -1,0 +1,13 @@
+# Private local scanner, managed separately by scripts/local-screening.sh.
+# The service can reach only the Unix socket, not the signature database.
+services:
+  register:
+    environment:
+      BHUMI_CLAMD_SOCKET: /run/clamav/clamd.sock
+    volumes:
+      - type: bind
+        source: /var/lib/bhumisetu-screening/socket
+        target: /run/clamav
+        read_only: true
+        bind:
+          create_host_path: false

@@ -121,6 +121,70 @@ test('public snapshots require explicit national approval of current totals and 
   assert.deepEqual(published(),saved)
 })
 
+test('public notices reject likely personal identifiers without echoing or replacing the approved release',t=>{
+  const {store,handle,published}=fixture(t)
+  const {tag}=handle(national,publication)
+  const submit=notice=>handle(national,publication,{tag,notice,approved:true})
+  const initial=submit('राष्ट्रीय बुलेटिन · 27 December 2026 · 12.5 hectares')
+  const audits=()=>store.db.prepare('SELECT count(*) AS n FROM audit').get().n
+  const before=audits()
+  for(const notice of [
+    'person@example.invalid','person＠example.invalid','+91 (000) 000-0000','०००० ०००० ००००',
+    '0000\u200b0000\u200b0000','000000000', 'ABCDE0000Z','TEST0000001','ABC0000000',
+    'F-01','LA-2026-ABCDE12345','22.560000, 72.940000','https://example.invalid/help',
+    'A'.repeat(43),'ULPIN: ABC45678','AB12CD34EF56GH','Treasury reference: T-011',
+  ]){
+    assert.throws(()=>submit(notice),e=>e.status===422&&!e.message.includes(notice))
+  }
+  assert.equal(audits(),before)
+  assert.deepEqual(published(),initial)
+  assert.equal(submit('').notice,'')
+})
+
+test('anonymous reads allowlist public fields and suppress legacy sensitive text without mutating storage',t=>{
+  const {store,handle,published}=fixture(t)
+  const {totals}=handle(national,publication)
+  const at=new Date().toISOString()
+  const record={at,totals:{...totals,privateDetails:['internal']},notice:'person@example.invalid',reviewer:'Private name'}
+  const insert=store.db.prepare('INSERT OR REPLACE INTO disclosures VALUES(1,?)')
+  const saved=store.seal(record,'disclosure')
+  insert.run(saved)
+  const clean={at,totals,notice:''}
+  assert.deepEqual(published(),clean)
+  const review=handle(national,publication)
+  assert.equal(review.noticeWithheld,true)
+  assert.deepEqual(review.published,clean)
+  assert.equal(store.db.prepare('SELECT data FROM disclosures').get().data,saved)
+  insert.run(store.seal({...record,totals:{...totals,projects:'private text'}},'disclosure'))
+  assert.deepEqual(published(),{at:null,totals:null,notice:''})
+})
+
+test('outbound alerts require a trusted HTTPS configuration and carry only routing and generic copy',async t=>{
+  const {store}=fixture(t)
+  const gateway={url:'https://alerts.example.invalid/send',token:'fixture-only'}
+  for(const invalid of [
+    {url:'http://alerts.example.invalid'}, {url:'https://user@alerts.example.invalid'},
+    {url:'https://alerts.example.invalid/#fragment'}, {token:' '}, {token:'bad\nvalue'},
+  ])assert.throws(()=>createServices(store,{alertGateway:{...gateway,...invalid}}),/reminder gateway/)
+  const calls=[]
+  t.mock.method(globalThis,'fetch',async(url,init)=>{
+    calls.push({url,init})
+    return new Response(null,{status:204})
+  })
+  const service=createServices(store,{alertGateway:gateway})
+  try{
+    service.startWorker()
+    await new Promise(resolve=>setImmediate(resolve))
+    assert.equal(calls.length,1)
+    const [{url,init}]=calls
+    assert.equal(url,gateway.url)
+    assert.equal(init.redirect,'error')
+    assert.deepEqual(JSON.parse(init.body),{...scope,event:'escalation',role:'State',
+      message:'There is a deadline update in BhumiSetu. Sign in to review your tasks.'})
+    assert.equal(service.handle(national,reminders).items[0].delivery,'Gateway accepted')
+  }finally{service.close()}
+})
+
 test('deadline reminders are deduplicated, scoped by jurisdiction and escalated to the state',t=>{
   const {store,handle}=fixture(t)
   const outside={...collector,district:'Other'}

@@ -29,7 +29,6 @@ export interface WebhookSubscription {
   name: string;
   url: string;
   eventTypes: StandardEventType[];
-  secret: string; // HMAC-SHA256 secret key
   headers?: Record<string, string>;
   active: boolean;
   createdBy: string;
@@ -66,9 +65,8 @@ export interface InboundWebhookPayload {
   sourceSystem: string;
   eventType: string;
   payload: Record<string, any>;
-  signature: string;
   receivedAt: string;
-  status: 'VERIFIED' | 'FAILED' | 'PROCESSED';
+  status: 'SIMULATED';
 }
 
 // 14 Domain Event Metadata & Configurations
@@ -99,8 +97,7 @@ const SEED_SUBSCRIPTIONS: WebhookSubscription[] = [
     name: 'State Public Land Portal Integration',
     url: 'https://state-portal.ap.gov.in/webhooks/land-acquisition',
     eventTypes: ['project.created', 'parcel.acquired', 'parcel.possession.taken'],
-    secret: '',
-    active: false,
+    active: true,
     createdBy: 'DoLR Admin',
     createdAt: '2026-02-01T10:00:00Z',
   },
@@ -109,8 +106,7 @@ const SEED_SUBSCRIPTIONS: WebhookSubscription[] = [
     name: 'PFMS State Treasury Disbursement Gateway',
     url: 'https://pfms.treasury.ap.gov.in/api/v2/disbursements',
     eventTypes: ['compensation.calculated', 'compensation.paid'],
-    secret: '',
-    active: false,
+    active: true,
     createdBy: 'Finance Admin',
     createdAt: '2026-02-05T14:30:00Z',
   },
@@ -119,8 +115,7 @@ const SEED_SUBSCRIPTIONS: WebhookSubscription[] = [
     name: 'High Court Litigation Monitoring Sync',
     url: 'https://highcourt.ap.gov.in/api/v1/land-cases',
     eventTypes: ['legal.case.registered', 'possession.blocked'],
-    secret: '',
-    active: false,
+    active: true,
     createdBy: 'Legal Officer',
     createdAt: '2026-02-10T09:15:00Z',
   },
@@ -160,7 +155,6 @@ const SEED_DELIVERIES: WebhookDeliveryLog[] = [
       event_type: 'parcel.acquired',
       timestamp: '2026-03-12T10:30:00Z',
       data: { parcel_id: 'ULPIN-AP-GNT-1282', project_id: 'proj-nh48', area: 2.45 },
-      signature: 'sha256=a8f9c2d1e4b3c7a90e312f4589d67b21a8c9e4f2',
     },
     responseStatus: 200,
     responseBody: '{"success":true,"status":"ACCEPTED","ack_id":"ACK-AP-9901"}',
@@ -194,25 +188,12 @@ export class WebhookEventEngine {
       sourceSystem: 'PFMS Treasury AP',
       eventType: 'payment.confirmed',
       payload: { payment_ref: 'PFMS-AP-2026-88910', amount: 4152953, status: 'SUCCESS' },
-      signature: 'sha256=b9e4d8f2a1c7',
       receivedAt: '2026-03-12T12:00:00Z',
-      status: 'VERIFIED',
+      status: 'SIMULATED',
     },
   ];
 
-  // Helper HMAC-SHA256 Signature Generator
-  public generateHmacSignature(payload: any, secret: string): string {
-    const raw = typeof payload === 'string' ? payload : JSON.stringify(payload);
-    // Simple deterministic hash simulation for web UI demo
-    let hash = 0;
-    for (let i = 0; i < raw.length; i++) {
-      hash = (hash << 5) - hash + raw.charCodeAt(i);
-      hash |= 0;
-    }
-    const hex = Math.abs(hash).toString(16).padStart(16, '0');
-    return `sha256=${hex}${secret.slice(0, 8)}`;
-  }
-
+  // This UI simulator neither stores signing material nor sends network requests.
   // Fire Event & Dispatch Webhooks (Part A, C, D & H)
   public emitEvent(
     eventType: StandardEventType,
@@ -241,13 +222,11 @@ export class WebhookEventEngine {
     const matchingSubs = this.subscriptions.filter((s) => s.active && s.eventTypes.includes(eventType));
 
     for (const sub of matchingSubs) {
-      const signature = this.generateHmacSignature(payload, sub.secret);
       const deliveryPayload = {
         event_id: eventId,
         event_type: eventType,
         timestamp: eventRecord.createdAt,
         data: payload,
-        signature,
       };
 
       const isFailure = sub.url.includes('highcourt') || sub.url.includes('fail');
@@ -313,14 +292,12 @@ export class WebhookEventEngine {
     name: string,
     url: string,
     eventTypes: StandardEventType[],
-    secret: string
   ): WebhookSubscription {
     const newSub: WebhookSubscription = {
       id: `sub-${Date.now().toString().slice(-6)}`,
       name,
       url,
       eventTypes,
-      secret: secret || `whsec_${Math.random().toString(36).slice(2, 10)}`,
       active: true,
       createdBy: 'Admin Officer',
       createdAt: new Date().toISOString(),
@@ -374,16 +351,14 @@ export class WebhookEventEngine {
     sourceSystem: string,
     eventType: string,
     payload: Record<string, any>,
-    signature: string
   ): InboundWebhookPayload {
     const log: InboundWebhookPayload = {
       id: `inbound-${Date.now().toString().slice(-6)}`,
       sourceSystem,
       eventType,
       payload,
-      signature: signature || 'sha256=verified_valid',
       receivedAt: new Date().toISOString(),
-      status: 'VERIFIED',
+      status: 'SIMULATED',
     };
 
     this.inboundLogs.unshift(log);

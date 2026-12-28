@@ -3,18 +3,18 @@
   "Trivy": {
     "Version": "0.77.0"
   },
-  "ReportID": "01a2b807-6504-7f3c-ba52-91d7cbd77aee",
-  "CreatedAt": "2026-12-27T15:03:42.085003907Z",
-  "ArtifactID": "sha256:e6b7fcf2e78a2c2d39f6e07e7722b0422c4f024c082c6de7784256baac1f6a48",
+  "ReportID": "01a2bd71-b5bf-72fa-adb8-8a6d4e111eb0",
+  "CreatedAt": "2026-12-28T16:17:55.647197051Z",
+  "ArtifactID": "sha256:28d0a7d0e49d88ddea13195cb3d1ac3ea6ac4938ddde2f399c06ac1017f63d8f",
   "ArtifactName": "/app.tar",
   "ArtifactType": "container_image",
   "Metadata": {
-    "Size": 146736640,
+    "Size": 146744832,
     "OS": {
       "Family": "alpine",
       "Name": "3.25.1"
     },
-    "ImageID": "sha256:367964d5e53fd5dfb8679047aa6041931cc164ae6e6faf4941d64e07a374ad53",
+    "ImageID": "sha256:58f815be9477014763532ae91b135c8582d40811d610783123e46edd11e13899",
     "DiffIDs": [
       "sha256:192ef72f2d77ba1ab2ecf129e48326122398b53a3b67f8b5301e97c807a02eb3",
       "sha256:e13c3843e2cd2b1744f2c841dbe94b674c3b196f63dd36978ed9431e58927b1c",
@@ -25,11 +25,11 @@
       "sha256:41d6db9e656ce4cab9b5f638dd9ae651de5731f98877142a3030eadf4e29ae1d",
       "sha256:ccbfcca7857b56e7560a1afb7982a38bdf2d1506de74708e991fa05b0b1b405e",
       "sha256:aff0e385e2b7419a12b1ecf323f5ecfe4439a6ee1d861cf2353b719dd63b4d4e",
-      "sha256:01b6e3b584351677e2b4d659f1dfa5b5ea281590f12fc23950dd0cf6b492dcea",
-      "sha256:1a4226309adb53ab197d13ec7fdbaefe5f0903822c2e884aa9673d8480da32a3",
-      "sha256:a68f05471748ac1631952321bb33ac90aa4444988981c68c74b0e1057072b753",
-      "sha256:9809a41741d18399cf65681b17ad6b1a6b87586c35ece1a00dd52d15fc5c95ae",
-      "sha256:73d437bf807ee76d41f87fef3ea7bb7b486eafcb7675f7c5178c3e47b009da01",
+      "sha256:d8f82fadd507b5f9b1ad15f2dd19f0e0d8e949aa9f5152b29631f0bc1e31b22a",
+      "sha256:56bee04c887b83fe829d0b31e1f65240af233ad5fcdf6871bbfbbf65c0899564",
+      "sha256:b08124f4f4d326952e2ff2c86976927acc041032c5cc603a74eac6f8bd631a12",
+      "sha256:41b692ab90283466456254ddf21886771695c977eb4d0dce2047fb8f93d31716",
+      "sha256:9216097057b2d228ec44a1eb02c4be8f970be3f9dbd79653d66d5aec3c448053",
       "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef"
     ],
     "RepoTags": [
@@ -38,7 +38,7 @@
     "Reference": "bhumisetu-register:rehearsal",
     "ImageConfig": {
       "architecture": "amd64",
-      "created": "2026-12-27T15:01:18.295274136Z",
+      "created": "2026-12-28T16:15:22.116608378Z",
       "history": [
         {
           "created": "2026-12-16T01:13:48.182679512Z",
@@ -98,55 +98,55 @@
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-27T15:01:17.780257618Z",
+          "created": "2026-12-28T16:15:21.633609684Z",
           "created_by": "COPY /build/dist ./dist # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-27T15:01:17.81286383Z",
+          "created": "2026-12-28T16:15:21.65923127Z",
           "created_by": "COPY backend ./backend # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-27T15:01:17.840293277Z",
+          "created": "2026-12-28T16:15:21.68918681Z",
           "created_by": "COPY src/register/ring.mjs ./src/register/ring.mjs # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-27T15:01:17.876642514Z",
+          "created": "2026-12-28T16:15:21.719187931Z",
           "created_by": "COPY scripts/check-deployment.mjs ./scripts/check-deployment.mjs # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-27T15:01:17.904796637Z",
+          "created": "2026-12-28T16:15:21.750922874Z",
           "created_by": "COPY output/pdf/BHUMI-SETU-Proposal.pdf ./output/pdf/BHUMI-SETU-Proposal.pdf # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-27T15:01:17.904796637Z",
+          "created": "2026-12-28T16:15:21.750922874Z",
           "created_by": "USER 1000:1000",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-12-27T15:01:18.295274136Z",
+          "created": "2026-12-28T16:15:22.116608378Z",
           "created_by": "RUN /bin/sh -c node --input-type=module -e \"import './backend/register/index.mjs'\" # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-27T15:01:18.295274136Z",
+          "created": "2026-12-28T16:15:22.116608378Z",
           "created_by": "EXPOSE 8443/tcp",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-12-27T15:01:18.295274136Z",
+          "created": "2026-12-28T16:15:22.116608378Z",
           "created_by": "HEALTHCHECK {Test:[CMD node -e const origin=new URL(process.env.BHUMI_ORIGIN);const r=require('node:https').get({hostname:'127.0.0.1',port:process.env.BHUMI_PORT,path:'/readyz',servername:origin.hostname,headers:{host:origin.host},timeout:3500},res=\u003e{res.resume();res.on('end',()=\u003eprocess.exit(res.statusCode===200?0:1))});r.on('timeout',()=\u003er.destroy());r.on('error',()=\u003eprocess.exit(1))] Interval:30s Timeout:5s StartPeriod:15s StartInterval:0s Retries:3}",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-12-27T15:01:18.295274136Z",
+          "created": "2026-12-28T16:15:22.116608378Z",
           "created_by": "CMD [\"node\" \"backend/server.mjs\" \"--production\"]",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
@@ -165,11 +165,11 @@
           "sha256:41d6db9e656ce4cab9b5f638dd9ae651de5731f98877142a3030eadf4e29ae1d",
           "sha256:ccbfcca7857b56e7560a1afb7982a38bdf2d1506de74708e991fa05b0b1b405e",
           "sha256:aff0e385e2b7419a12b1ecf323f5ecfe4439a6ee1d861cf2353b719dd63b4d4e",
-          "sha256:01b6e3b584351677e2b4d659f1dfa5b5ea281590f12fc23950dd0cf6b492dcea",
-          "sha256:1a4226309adb53ab197d13ec7fdbaefe5f0903822c2e884aa9673d8480da32a3",
-          "sha256:a68f05471748ac1631952321bb33ac90aa4444988981c68c74b0e1057072b753",
-          "sha256:9809a41741d18399cf65681b17ad6b1a6b87586c35ece1a00dd52d15fc5c95ae",
-          "sha256:73d437bf807ee76d41f87fef3ea7bb7b486eafcb7675f7c5178c3e47b009da01",
+          "sha256:d8f82fadd507b5f9b1ad15f2dd19f0e0d8e949aa9f5152b29631f0bc1e31b22a",
+          "sha256:56bee04c887b83fe829d0b31e1f65240af233ad5fcdf6871bbfbbf65c0899564",
+          "sha256:b08124f4f4d326952e2ff2c86976927acc041032c5cc603a74eac6f8bd631a12",
+          "sha256:41b692ab90283466456254ddf21886771695c977eb4d0dce2047fb8f93d31716",
+          "sha256:9216097057b2d228ec44a1eb02c4be8f970be3f9dbd79653d66d5aec3c448053",
           "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef"
         ]
       },
@@ -256,29 +256,29 @@
         "DiffID": "sha256:aff0e385e2b7419a12b1ecf323f5ecfe4439a6ee1d861cf2353b719dd63b4d4e"
       },
       {
-        "Size": 870912,
-        "Digest": "sha256:130d8a5ae6751fb8cfe3ccefcc0e375360eb03ad7c6b24a22aee8d908719839f",
-        "DiffID": "sha256:01b6e3b584351677e2b4d659f1dfa5b5ea281590f12fc23950dd0cf6b492dcea"
+        "Size": 873984,
+        "Digest": "sha256:d24e0ff8ad0efa48d14223118ab0b2e3160573c1f74c8b61259d48d7e591a5aa",
+        "DiffID": "sha256:d8f82fadd507b5f9b1ad15f2dd19f0e0d8e949aa9f5152b29631f0bc1e31b22a"
       },
       {
-        "Size": 119808,
-        "Digest": "sha256:7a981cca45a5ad9e51c9027a03b5dd3c0ce94959ca54c84d7f25f671e04ae7fd",
-        "DiffID": "sha256:1a4226309adb53ab197d13ec7fdbaefe5f0903822c2e884aa9673d8480da32a3"
+        "Size": 124928,
+        "Digest": "sha256:1a5aa7ebc6bc03ae8d4fdb2d2e1d65a41c044d8ef428f2c7d9a1f3c223690b9b",
+        "DiffID": "sha256:56bee04c887b83fe829d0b31e1f65240af233ad5fcdf6871bbfbbf65c0899564"
       },
       {
         "Size": 4608,
-        "Digest": "sha256:79438c810daf1b9b5f6c82d51bdcfbc2b9fcd1c12eafc15758fff0f3378045c8",
-        "DiffID": "sha256:a68f05471748ac1631952321bb33ac90aa4444988981c68c74b0e1057072b753"
+        "Digest": "sha256:dcca886439e32b10c428bed3c3180675151e30f236fbf92164d0ade8014ba3cf",
+        "DiffID": "sha256:b08124f4f4d326952e2ff2c86976927acc041032c5cc603a74eac6f8bd631a12"
       },
       {
         "Size": 6656,
-        "Digest": "sha256:4ed1c37497fbc2583f4fe5bee60a4f970683916795a130632951dd32aed5c156",
-        "DiffID": "sha256:9809a41741d18399cf65681b17ad6b1a6b87586c35ece1a00dd52d15fc5c95ae"
+        "Digest": "sha256:76ad6877b77249425e65b1beefc20eef5cc4a09bce85467e35c981352b72d9a6",
+        "DiffID": "sha256:41b692ab90283466456254ddf21886771695c977eb4d0dce2047fb8f93d31716"
       },
       {
         "Size": 124416,
-        "Digest": "sha256:62e3a3ae24a7f2563b5757fdaf8a1d86e1a557204c3e91dbcc5da85638dbde0f",
-        "DiffID": "sha256:73d437bf807ee76d41f87fef3ea7bb7b486eafcb7675f7c5178c3e47b009da01"
+        "Digest": "sha256:0b6a436ecac24d1f25d7979d6961b6b862756ccbbf3c6bcd364f9e5e5768cafa",
+        "DiffID": "sha256:9216097057b2d228ec44a1eb02c4be8f970be3f9dbd79653d66d5aec3c448053"
       },
       {
         "Size": 1024,

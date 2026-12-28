@@ -50,7 +50,6 @@ export const WebhookStudio: React.FC = () => {
   const [showNewSubModal, setShowNewSubModal] = useState(false);
   const [subName, setSubName] = useState('');
   const [subUrl, setSubUrl] = useState('');
-  const [subSecret, setSubSecret] = useState('');
   const [selectedEventTypes, setSelectedEventTypes] = useState<StandardEventType[]>([
     'project.created',
     'parcel.acquired',
@@ -81,7 +80,7 @@ export const WebhookStudio: React.FC = () => {
     e.preventDefault();
     if (!subName.trim() || !subUrl.trim()) return;
 
-    const newSub = webhookEventEngine.createSubscription(subName, subUrl, selectedEventTypes, subSecret);
+    const newSub = webhookEventEngine.createSubscription(subName, subUrl, selectedEventTypes);
     setSubscriptions(webhookEventEngine.getSubscriptions());
     setShowNewSubModal(false);
     setSubName('');
@@ -107,7 +106,7 @@ export const WebhookStudio: React.FC = () => {
     setEvents(webhookEventEngine.getEvents());
     setDeliveries(webhookEventEngine.getDeliveryLogs());
     setDlq(webhookEventEngine.getDlqItems());
-    setToastMsg(`Fired Event [${eventType}]! Outbound webhooks signed with HMAC-SHA256 & dispatched.`);
+    setToastMsg(`Fired Event [${eventType}]! Webhook delivery simulated.`);
     setTimeout(() => setToastMsg(null), 4000);
   };
 
@@ -125,12 +124,12 @@ export const WebhookStudio: React.FC = () => {
       case_id: 'case-409',
       payment_ref: 'PFMS-AP-2026-88910',
       amount: inboundAmount,
-    }, 'sha256=verified_valid_hmac');
+    });
 
     setInboundLogs(webhookEventEngine.getInboundLogs());
     setEvents(webhookEventEngine.getEvents());
     setDeliveries(webhookEventEngine.getDeliveryLogs());
-    setToastMsg(`Inbound Webhook Received & Verified from ${inboundSource}! Triggered internal action.`);
+    setToastMsg(`Simulated inbound webhook from ${inboundSource}! Triggered internal action.`);
     setTimeout(() => setToastMsg(null), 4000);
   };
 
@@ -168,7 +167,7 @@ export const WebhookStudio: React.FC = () => {
             </h2>
           </div>
           <p className="text-xs text-slate-400 mt-1">
-            14 Domain Events Bus &bull; HMAC-SHA256 Signatures &bull; 5-Attempt Backoff Retries &bull; Dead Letter Queue (DLQ) &bull; 5 Internal Consumers
+            14 Domain Events Bus &bull; Simulated delivery &bull; 5-Attempt Backoff Retries &bull; Dead Letter Queue (DLQ) &bull; 5 Internal Consumers
           </p>
         </div>
 
@@ -222,7 +221,7 @@ export const WebhookStudio: React.FC = () => {
           {[
             '1. Create Sub',
             '2. Fire Event',
-            '3. HMAC Signature',
+            '3. Preview event',
             '4. Webhook 200 OK',
             '5. Log Success',
             '6. Retry -> DLQ',
@@ -327,7 +326,6 @@ export const WebhookStudio: React.FC = () => {
                   </div>
 
                   <div className="flex items-center justify-between text-[10px] font-mono text-slate-400 pt-2 border-t border-slate-900">
-                    <span>HMAC Secret: <code className="text-slate-300">{sub.secret}</code></span>
                     <span>Created by: <strong className="text-slate-300">{sub.createdBy}</strong></span>
                   </div>
                 </div>
@@ -425,7 +423,7 @@ export const WebhookStudio: React.FC = () => {
                   <Send className="w-4 h-4 text-cyan-400" />
                   Webhook Outbound Delivery Audit Log (/admin/webhooks/logs)
                 </h3>
-                <p className="text-xs text-slate-400">Recorded HTTP delivery attempts, HMAC signatures, and response status codes</p>
+                <p className="text-xs text-slate-400">Simulated HTTP delivery attempts and response codes</p>
               </div>
             </div>
 
@@ -631,7 +629,6 @@ export const WebhookStudio: React.FC = () => {
                   <div className="bg-slate-900 p-2.5 rounded border border-slate-800 text-[11px] text-slate-300">
                     <code>{JSON.stringify(log.payload)}</code>
                   </div>
-                  <div className="text-[10px] text-slate-400">Verified Signature: <code className="text-cyan-300">{log.signature}</code></div>
                 </div>
               ))}
             </div>
@@ -677,16 +674,7 @@ export const WebhookStudio: React.FC = () => {
                 />
               </div>
 
-              <div>
-                <label className="block font-bold text-slate-300 mb-1">HMAC-SHA256 Secret Key</label>
-                <input
-                  type="text"
-                  value={subSecret}
-                  onChange={(e) => setSubSecret(e.target.value)}
-                  className="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-cyan-300 font-mono text-xs"
-                  required
-                />
-              </div>
+              <p>Simulation only. Keep signing keys and private endpoints out of this form.</p>
 
               <div>
                 <label className="block font-bold text-slate-300 mb-1">Subscribed Event Types (Multi-Select)</label>
@@ -749,7 +737,7 @@ export const WebhookStudio: React.FC = () => {
               </div>
 
               <div>
-                <span className="text-slate-400 text-[10px] uppercase block">Signed POST Payload (HMAC-SHA256):</span>
+                <span className="text-slate-400 text-[10px] uppercase block">Simulated POST payload</span>
                 <pre className="bg-slate-950 p-3 rounded border border-slate-800 text-emerald-300 text-[11px] overflow-x-auto">
                   {JSON.stringify(inspectDelivery.payload, null, 2)}
                 </pre>

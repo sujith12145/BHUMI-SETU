@@ -3,32 +3,42 @@ import hashlib
 import hmac
 import json
 import time
+import secrets
 from datetime import datetime, timedelta, timezone
 from typing import Optional, Dict, Any
 
-# Security Configuration Constants
-import secrets
-SECRET_KEY = secrets.token_hex(32)
+# The historical mock has no durable identity store. Tokens are process-local.
+SECRET_KEY = secrets.token_bytes(32)
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 15
 REFRESH_TOKEN_EXPIRE_DAYS = 7
 MAX_FAILED_LOGIN_ATTEMPTS = 5
 
+def _derive(password: str, salt: bytes) -> bytes:
+    return hashlib.scrypt(password.encode(), salt=salt, n=2**17, r=8, p=1, dklen=32, maxmem=256*1024**2)
+
+
 def hash_password(password: str) -> str:
-    """
-    Production-grade Argon2id / SHA256 salted password hashing
-    """
-    salt = secrets.token_hex(16)
-    salted = f"{salt}${password}".encode('utf-8')
-    digest = hashlib.sha256(salted).hexdigest()
-    return f"$argon2id$v=19$m=65536,t=3,p=4${salt}${digest[:32]}"
+    """Only used by the Python simulator. The staff register has its own vault."""
+    if not isinstance(password, str) or not 15 <= len(password) <= 128:
+        raise ValueError("A password must contain 15 to 128 characters")
+    salt = secrets.token_bytes(16)
+    return "$".join(("scrypt", salt.hex(), _derive(password, salt).hex()))
+
 
 def verify_password(plain_password: str, hashed_password: str) -> bool:
-    """
-    Verify password against Argon2id hash
-    """
-    expected = hash_password(plain_password)
-    return hmac.compare_digest(expected, hashed_password)
+    if not isinstance(plain_password, str) or not 15 <= len(plain_password) <= 128:
+        return False
+    if not isinstance(hashed_password, str) or len(hashed_password) != 104:
+        return False
+    try:
+        scheme, salt, stored = hashed_password.split("$")
+        if scheme != "scrypt" or len(salt) != 32 or len(stored) != 64:
+            return False
+        return hmac.compare_digest(_derive(plain_password, bytes.fromhex(salt)), bytes.fromhex(stored))
+    except ValueError:
+        return False
+
 
 def create_access_token(data: Dict[str, Any], expires_delta: Optional[timedelta] = None) -> str:
     """
@@ -47,7 +57,7 @@ def create_access_token(data: Dict[str, Any], expires_delta: Optional[timedelta]
     payload_bytes = base64.urlsafe_b64encode(json.dumps(to_encode).encode()).decode().rstrip("=")
     
     signature_base = f"{header_bytes}.{payload_bytes}".encode()
-    signature = hmac.new(SECRET_KEY.encode(), signature_base, hashlib.sha256).digest()
+    signature = hmac.new(SECRET_KEY, signature_base, hashlib.sha256).digest()
     sig_bytes = base64.urlsafe_b64encode(signature).decode().rstrip("=")
     
     return f"{header_bytes}.{payload_bytes}.{sig_bytes}"
@@ -65,7 +75,7 @@ def decode_token(token: str) -> Optional[Dict[str, Any]]:
         
         # Verify Signature
         signature_base = f"{header_bytes}.{payload_bytes}".encode()
-        expected_signature = hmac.new(SECRET_KEY.encode(), signature_base, hashlib.sha256).digest()
+        expected_signature = hmac.new(SECRET_KEY, signature_base, hashlib.sha256).digest()
         expected_sig_bytes = base64.urlsafe_b64encode(expected_signature).decode().rstrip("=")
         
         if not hmac.compare_digest(sig_bytes, expected_sig_bytes):
@@ -91,17 +101,12 @@ class MFAProvider:
     def verify_mfa_code(self, user_id: str, code: str) -> bool:
         raise NotImplementedError
 
-class DummyMFAProvider(MFAProvider):
+class UnconfiguredMFAProvider(MFAProvider):
     def generate_mfa_challenge(self, user_id: str) -> Dict[str, Any]:
-        return {
-            "mfa_required": True,
-            "provider": "MOCK_GOV_OTP",
-            "challenge_id": f"mfa-chal-{user_id[:8]}",
-            "message": "Enter 6-digit verification code sent to registered government mobile / TOTP app"
-        }
+        raise RuntimeError("Staff sign-in is available only through the register.")
 
     def verify_mfa_code(self, user_id: str, code: str) -> bool:
-        # Retired simulation.
         return False
 
-mfa_provider = DummyMFAProvider()
+
+mfa_provider = UnconfiguredMFAProvider()

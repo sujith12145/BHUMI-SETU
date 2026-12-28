@@ -23,6 +23,15 @@ offline(){
   docker run "${args[@]}" --network none -v "$source:/app.tar:ro" "$scanner" image --cache-dir /cache --no-progress --offline-scan --skip-db-update --input /app.tar "$@"
 }
 offline --format cyclonedx > output/release/review/bhumisetu.cdx.json
+# Discard all finding text, file contents and snippets before writing any
+# artifact. An incomplete or failing scan must not approve the image.
+offline --scanners secret --format json | docker run --rm -i --network none --cap-drop ALL --read-only "$image" node --input-type=commonjs -e '
+const scan=JSON.parse(require("node:fs").readFileSync(0,"utf8"))
+if(!scan.Metadata?.ImageID || !scan.Metadata?.DiffIDs?.length) throw new Error("Missing image identity")
+const findings=(scan.Results||[]).reduce((sum,result)=>sum+(result.Secrets?.length||0),0)
+console.log(JSON.stringify({image:scan.Metadata.ImageID,findings}))
+if(findings){ console.error("Release blocked by credential findings. Review privately.");process.exitCode=1 }
+else console.error("PASS offline image secret check")' > output/release/review/secret-check.json
 offline --scanners vuln --format json > output/release/review/image-audit.json
 docker run --rm -i --network none --cap-drop ALL --read-only "$image" node --input-type=commonjs -e '
 const results=JSON.parse(require("node:fs").readFileSync(0,"utf8")).Results||[]

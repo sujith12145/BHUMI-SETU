@@ -14,7 +14,7 @@ import './Services.css'
 type Props = {page: string; rows: Project[]; open: (id:string)=>void}
 type Totals = {projects:number; proposed:number; acquired:number; possession:number}
 type Snapshot = {totals:Totals|null; at:string|null; notice:string}
-type Review = {tag:string; totals:Totals; published:Snapshot}
+type Review = {tag:string; totals:Totals; published:Snapshot; noticeWithheld:boolean}
 type Batch = {
   source:string; kind:'land'|'treasury'; asOf:string; at:string; batch:string
   count:number; matched:number; rejected:{row:number;reason:string}[]
@@ -37,6 +37,12 @@ function Language({hi,change}:{hi:boolean;change:(next:boolean)=>void}){
     <Languages size={17}/>{hi?'English':'हिन्दी'}
   </button>
 }
+async function readService<T>(name:string):Promise<T>{
+  if(name!=='public')return requestJSON<T>(api+name)
+  const result=await fetch(api+'public',{credentials:'omit',cache:'no-store',redirect:'error'})
+  if(!result.ok)throw Error('Unable to load the public bulletin.')
+  return result.json()
+}
 function useData<T>(name:string){
   const [data,setData]=useState<T>()
   const [error,setError]=useState('')
@@ -44,7 +50,7 @@ function useData<T>(name:string){
   const [revision,refresh]=useState(0)
   useEffect(()=>{
     let active=true
-    requestJSON<T>(api+name).then(result=>{if(active){setData(result);setError('')}})
+    readService<T>(name).then(result=>{if(active){setData(result);setError('')}})
       .catch(e=>{if(active)setError(message(e))})
       .finally(()=>{if(active)setLoading(false)})
     return ()=>{active=false}
@@ -147,11 +153,12 @@ function Publication(){
       {data&&<form className="sv-stack" onSubmit={publish}>
         <Figures totals={data.totals}/>
         <label className="sv-field">Public notice (optional)
-          <textarea rows={4} value={notice} disabled={busy} maxLength={1000}
-            onChange={e=>{setNotice(e.target.value);approve(false);setSuccess('')}}
+          <textarea rows={4} value={notice} disabled={busy} maxLength={1000} aria-describedby="public-notice-guidance"
+            onChange={e=>{setNotice(e.target.value);approve(false);setSuccess('');setError('')}}
             placeholder="Enter only text approved for public release."/>
           <small>{number(notice.length)} / 1,000 · A blank notice clears the previous notice.</small>
         </label>
+        <p id="public-notice-guidance" className="sv-muted">Keep names, contact details, account numbers, case references, coordinates and links out of this notice. Check that small totals cannot identify a family. Automated checks can miss personal information.</p>
         <label className="sv-check"><input type="checkbox" checked={approved} required disabled={busy||!data.totals.projects}
           onChange={e=>approve(e.target.checked)}/>
           I have reviewed these figures and removed personal details. I approve replacing the public bulletin with this release.
@@ -170,6 +177,7 @@ function Publication(){
       <div className="sv-line"><h2>Current public bulletin</h2>
         <a className="bs-btn" href="/?public=1" target="_blank" rel="noopener">Open public page <ArrowUpRight size={16}/></a>
       </div>
+      {data?.noticeWithheld&&<p role="status" className="sv-warning">Part of the previous bulletin was withheld for privacy. Review the figures and publish a new release.</p>}
       {data&&<Bulletin snapshot={data.published}/>}
     </section>
   </div>

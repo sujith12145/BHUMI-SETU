@@ -104,7 +104,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
         <div className="flex items-center space-x-2 text-slate-300">
           <AlertCircle className="w-4 h-4 text-amber-400 shrink-0" />
           <span>
-            <strong>BHUMI-SETU AUTHENTICATION ARCHITECTURE:</strong> Choose between SIH Hackathon Demo Evaluation and Production OAuth2 Real Government SSO.
+            This archived demo uses fictional roles. Use the staff register for sign-in.
           </span>
         </div>
 
@@ -121,14 +121,14 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
             1. QUICK ROLE SESSION
           </button>
           <button
-            onClick={() => setAuthModeTab('REAL')}
+            disabled
             className={`px-3 py-1.5 rounded-lg font-bold text-xs transition-all ${
               authModeTab === 'REAL'
                 ? 'bg-indigo-600 text-white shadow-md font-black ring-1 ring-indigo-400'
                 : 'bg-slate-800 text-slate-400 hover:text-white'
             }`}
           >
-            2. FASTAPI / POSTGRES REAL SSO
+            Staff login unavailable here
           </button>
         </div>
       </div>
@@ -332,17 +332,6 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
                 </div>
               </div>
 
-              <div className="bg-indigo-950/40 border border-indigo-800/60 p-4 rounded-xl text-xs text-indigo-200 space-y-1">
-                <div className="font-bold text-amber-300 flex items-center gap-1.5">
-                  <KeyRound className="w-4 h-4 text-amber-400" /> Sample Real Accounts for Evaluation:
-                </div>
-                <div className="font-mono text-[11px] space-y-1 mt-1">
-                  <div>Central Officer: <span className="text-white">EMP-10928</span> / <span className="text-emerald-300">[removed]</span></div>
-                  <div>State Admin (AP): <span className="text-white">EMP-20491</span> / <span className="text-emerald-300">[removed]</span></div>
-                  <div>Revenue Officer: <span className="text-white">EMP-50821</span> / <span className="text-emerald-300">[removed]</span></div>
-                  <div>Public Citizen: <span className="text-white">CIT-99012</span> / <span className="text-emerald-300">[removed]</span></div>
-                </div>
-              </div>
             </div>
 
             {/* Right Real Login Form Column */}
@@ -386,7 +375,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
                       value={realPassword}
                       onChange={(e) => setRealPassword(e.target.value)}
                       required
-                      placeholder=""
+                      placeholder="Staff access disabled"
                       className="w-full bg-slate-800 border border-slate-700 rounded-xl pl-9 pr-3 py-2.5 text-white font-mono text-xs focus:outline-none focus:border-indigo-500"
                     />
                   </div>

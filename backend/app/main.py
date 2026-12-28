@@ -7,11 +7,11 @@ from backend.app.db.seed import SEED_AUDIT_LOGS, SEED_USERS
 
 class FastAPIApp:
     """
-    FastAPI REST Web Server Specification for BHUMI-SETU Production API Gateway
+    Archived route catalogue for the simulator. No staff service runs here.
     """
     def __init__(self):
         self.title = "BHUMI-SETU Real-Time Land Acquisition API Gateway"
-        self.version = "v2.4-PROD"
+        self.version = "v2.4-SIMULATOR"
         self.openapi_version = "3.0.3"
         self.routes = [
             {"path": "/api/v1/auth/login", "method": "POST", "summary": "OAuth2 / OIDC Username & Password Login"},
@@ -61,7 +61,7 @@ class FastAPIApp:
     def get_system_health(self):
         return {
             "status": "HEALTHY",
-            "environment": "PRODUCTION",
+            "environment": "SIMULATOR",
             "framework": "FastAPI 0.110.0 (Python 3.11)",
             "database": db_engine.get_status(),
             "active_users": len(SEED_USERS),

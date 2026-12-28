@@ -128,9 +128,25 @@ function passwordIssue(value:string,email?:string) {
   return ''
 }
 
+// Never leave a revealed credential visible when returning to a shared screen.
+function useMaskOnLeave(mask:()=>void) {
+  const latest=useRef(mask)
+  useEffect(()=>{latest.current=mask},[mask])
+  useEffect(()=>{
+    const hide=()=>latest.current()
+    const visibility=()=>{if(document.hidden)hide()}
+    window.addEventListener('blur',hide)
+    document.addEventListener('visibilitychange',visibility)
+    return ()=>{
+      window.removeEventListener('blur',hide)
+      document.removeEventListener('visibilitychange',visibility)
+    }
+  },[])
+}
 function Password({email,maskSetup}: {email?:string;maskSetup?:()=>void}) {
   const isNew = !!email
   const [shown, show] = useState(false)
+  useMaskOnLeave(()=>show(false))
   const [issue,setIssue] = useState('')
   return <div className="ba-field">
     <label htmlFor="ba-password">{isNew ? 'Create a password' : 'Password'}</label>
@@ -218,7 +234,7 @@ function Code({maskSetup,label}:{maskSetup?:()=>void;label?:string}) {
   return <label className="ba-field">Authenticator code
     <span className="ba-input">
       <Smartphone size={18}/>
-      <input name="code" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}"
+      <input type="password" name="code" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}"
         onFocus={maskSetup} onInput={e=>{e.currentTarget.value=e.currentTarget.value.replace(/\s/gu,'')}}
         maxLength={32} placeholder="6-digit code" title="Enter six digits from your authenticator app" required/>
     </span>
@@ -308,6 +324,8 @@ function SignIn({session, onSession}: Pick<Props,'session'|'onSession'>) {
   const [masked,mask] = useState(false)
   const [pair,setPair] = useState<Pairing>()
   const [showToken,toggleToken] = useState(false)
+  useMaskOnLeave(()=>{toggleToken(false);if(enrol)mask(true)})
+  const acceptEnrolment=(value:Enrolment)=>{mask(document.hidden);setEnrol(value)}
   const canPair=!!(session.setup&&session.localPairing&&activate&&!enrol)
   const [pending,setPending] = useState(false)
   const [error,setError] = useState('')
@@ -354,7 +372,7 @@ function SignIn({session, onSession}: Pick<Props,'session'|'onSession'>) {
         if(/^\d{6}$/.test(token))throw Error('The six-digit authenticator code is used in the next step. Enter the longer activation code here.')
         if(!/^[\w-]{43}$/.test(token))throw Error('Paste the full 43-character code, including any hyphens or underscores. Leave out labels and punctuation.')
         const result = await authRequest<Omit<Enrolment,'token'>>('enroll',{token})
-        setEnrol({...result,token})
+        acceptEnrolment({...result,token})
       } else {
         onSession(await authRequest<Session>('login',{email: field('email').trim(),password,code}))
       }
@@ -384,7 +402,7 @@ function SignIn({session, onSession}: Pick<Props,'session'|'onSession'>) {
           canPair ? 'Confirm this browser from your Windows terminal, then set your password and authenticator.' :
           session.setup ? 'Enter the latest setup code issued by the server operator.' :
           'Enter the one-time invitation code from your administrator.'}</p>
-        {pair?<BrowserPairing pair={pair} onEnrol={details=>{setPair(undefined);setEnrol(details)}} cancel={msg=>{setPair(undefined);setError(msg)}}/>:<>
+        {pair?<BrowserPairing pair={pair} onEnrol={details=>{setPair(undefined);acceptEnrolment(details)}} cancel={msg=>{setPair(undefined);setError(msg)}}/>:<>
         {canPair&&<section className="ba-pair-start">
           <button className="ba-btn ba-primary" type="button" disabled={pending} onClick={startPairing}>
             <ShieldCheck size={18}/>Pair this browser<ArrowRight size={18}/>
@@ -495,6 +513,7 @@ function InviteFields({initial}:{initial?:User['role']}) {
 function Receipt({invite,close}:{invite: Invitation; close:()=>void}) {
   const [copied,setCopied] = useState('')
   const [shown,reveal] = useState(false)
+  useMaskOnLeave(()=>reveal(false))
   const token = useRef<HTMLInputElement>(null)
   async function copy() {
     try {

@@ -9,14 +9,37 @@ const dueOf=p=>p.correctionDue||p.due
 const active=p=>!['Rejected','Closed'].includes(p.stage)
 const timestamp=()=>new Date().toISOString()
 const roles={land:'Collector',treasury:'Finance'}
+
+// Catch common accidental disclosures before storage and on older snapshots.
+// Reviewers must still check names, contextual clues and small-group totals.
+function noticeAllowed(value) {
+  if(typeof value!=='string'||value.length>1000)return false
+  const text=value.normalize('NFKC').replace(/\p{Cf}/gu,'')
+  return ![
+    /@|https?:\/\/|www\.|otpauth:\/\//iu,
+    /(?:\p{Nd}[\s().+\p{Pd}]*){8}\p{Nd}/u, // phone, Aadhaar, bank or other long number
+    /\b(?:[a-z]{5}\d{4}[a-z]|[a-z]{4}0[a-z\d]{6}|[a-z]{3}\d{7})\b/i, // PAN, IFSC, voter ID
+    /\b(?:la-\d{4}-[a-z\d]+|(?:family|recipient|f|r)-\d+|[a-f\d]{8}-(?:[a-f\d]{4}-){3}[a-f\d]{12})\b/i,
+    /\b(?:aadhaa?r|ulpin|ifsc|a\/c|account\s*(?:no\.?|number)|treasury\s*ref(?:erence)?)\s*[:#-]?\s*[a-z-]*\p{Nd}/iu,
+    /\b(?=[a-z\d]{14}\b)(?=[a-z]*\d)[a-z\d]+\b/i, // alphanumeric parcel number
+    /\p{Nd}{1,3}\.\p{Nd}{3,}\s*°?\s*[ns]?\s*[,;/ ]\s*[-+]?\p{Nd}{1,3}\.\p{Nd}{3,}/iu,
+    /[a-z\d_-]{40,}/i, // long invitation codes, tokens or keys
+  ].some(pattern=>pattern.test(text))
+}
+
+function validEndpoint(value){
+  if(typeof value!=='string'||!URL.canParse(value))return false
+  const target=new URL(value)
+  return target.protocol==='https:'&&!target.username&&!target.password&&!target.hash
+}
+
 function loadTrust(path) {
   const sources=path?JSON.parse(readFileSync(path,'utf8')):[]
   return sources.map(s=>{
     const key=createPublicKey(s.publicKey)
     check(key.asymmetricKeyType==='ed25519' && Object.hasOwn(roles,s.kind) && s.name && s.state && s.district,'Invalid exchange source.')
     if(s.endpoint){
-      const target=new URL(s.endpoint)
-      check(target.protocol==='https:'&&!target.username&&!target.password&&!target.hash&&s.tokenFile,'Invalid exchange endpoint.')
+      check(validEndpoint(s.endpoint)&&s.tokenFile,'Invalid exchange endpoint.')
       const token=readFileSync(s.tokenFile,'utf8').trim()
       check(token&& !/[\r\n]/.test(token),'Invalid exchange credential.')
       return {...s,key,token}
@@ -28,18 +51,32 @@ export function createServices(store,options={}) {
   const {db,seal,open,audit,vault}=store
   const sources=loadTrust(options.trustFile)
   const gateway=options.alertGateway
-  if(gateway && (!gateway.token || new URL(gateway.url).protocol!=='https:')) throw Error('A reminder gateway needs HTTPS and a secret.')
+  if(gateway && (!validEndpoint(gateway.url)||typeof gateway.token!=='string'||!gateway.token.trim()||/[\r\n]/.test(gateway.token)))
+    throw Error('A reminder gateway needs a valid HTTPS endpoint and a secret.')
   db.exec(`
     CREATE TABLE IF NOT EXISTS exchanges(id TEXT PRIMARY KEY,scope TEXT NOT NULL,data TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS disclosures(id INTEGER PRIMARY KEY CHECK(id=1),data TEXT NOT NULL);
   `)
-  function published(){
+  function publicationSnapshot(){
     const row=db.prepare('SELECT data FROM disclosures').get()
-    return row?open(row.data,'disclosure'):{at:null,totals:null,notice:''}
+    const empty={at:null,totals:null,notice:''}
+    if(!row)return {published:empty,noticeWithheld:false}
+    const {at,totals,notice}=open(row.data,'disclosure')??{}
+    // Publish only the approved four metrics. Never spread a stored object
+    // onto the anonymous response, even when the current writer is stricter.
+    if(typeof at!=='string'||!Number.isFinite(Date.parse(at))||new Date(at).toISOString()!==at||
+      !Number.isSafeInteger(totals?.projects)||totals.projects<=0||
+      ![totals.proposed,totals.acquired,totals.possession].every(n=>Number.isFinite(n)&&n>=0))
+      return {published:empty,noticeWithheld:true}
+    const {projects,proposed,acquired,possession}=totals
+    const noticeWithheld=!noticeAllowed(notice)
+    return {published:{at,totals:{projects,proposed,acquired,possession},notice:noticeWithheld?'':notice},noticeWithheld}
   }
+  const published=()=>publicationSnapshot().published
   function publish(user,body) {
     check(user.role==='National' && body.approved===true,'National approval required.',403)
     check(typeof body.notice==='string'&&body.notice.length<=1000,'Use up to 1,000 characters.')
+    check(noticeAllowed(body.notice),'Remove contact details, links, identifiers, codes, numbers with nine or more digits and coordinates before publishing.',422)
     return store.tx(()=>{
       check(body.tag===store.tag(user),'The register changed. Review the totals again.',409)
       const data={...preview(user).totals}
@@ -224,7 +261,7 @@ export function createServices(store,options={}) {
       check(user.role==='National','National officer required.',403)
       if(body)return publish(user,body)
       audit(user,'publication.review')
-      return {...preview(user),published:published()}
+      return {...preview(user),...publicationSnapshot()}
     }
     if(path==='/api/v1/pull'&&body)return pull(user,body.source)
     if(path==='/api/v1/exchange'){

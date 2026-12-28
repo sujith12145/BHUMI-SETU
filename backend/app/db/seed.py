@@ -1,8 +1,7 @@
 from backend.app.db.models import User, Role, Permission, Organization, Jurisdiction, AuditLog
-from backend.app.core.security import hash_password
 from datetime import datetime, timezone
 
-# Seed Data for 11 Government Roles & Real Auth Accounts
+# Display fixtures only. These entries have no usable password.
 SEED_USERS = [
     User(
         id="usr-central-01",

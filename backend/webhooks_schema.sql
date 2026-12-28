@@ -35,9 +35,9 @@ CREATE TABLE webhook_subscriptions (
     name VARCHAR(200) NOT NULL,
     url TEXT NOT NULL,
     event_types JSONB NOT NULL DEFAULT '[]'::jsonb, -- e.g. ["parcel.acquired", "possession.taken"]
-    secret VARCHAR(200) NOT NULL, -- HMAC-SHA256 secret key (e.g. whsec_abc123)
+    signing_key_ref VARCHAR(200), -- External key reference only
     headers JSONB DEFAULT '{}'::jsonb,
-    active BOOLEAN DEFAULT TRUE,
+    active BOOLEAN DEFAULT FALSE,
     created_by VARCHAR(100) DEFAULT 'ADMIN',
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
@@ -79,11 +79,11 @@ CREATE TABLE dead_letter_queue (
 CREATE INDEX idx_dlq_resolved ON dead_letter_queue(resolved);
 
 -- Seed Subscriptions & Events Data
-INSERT INTO webhook_subscriptions (id, name, url, event_types, secret, active)
+INSERT INTO webhook_subscriptions (id, name, url, event_types, signing_key_ref, active)
 VALUES
-('sub-001', 'State Public Land Portal Integration', 'https://state-portal.ap.gov.in/webhooks/land-acquisition', '["project.created", "parcel.acquired", "parcel.possession.taken"]'::jsonb, '', FALSE),
-('sub-002', 'PFMS State Treasury Disbursement Gateway', 'https://pfms.treasury.ap.gov.in/api/v2/disbursements', '["compensation.calculated", "compensation.paid"]'::jsonb, '', FALSE),
-('sub-003', 'High Court Litigation Monitoring Sync', 'https://highcourt.ap.gov.in/api/v1/land-cases', '["legal.case.registered", "possession.blocked"]'::jsonb, '', FALSE);
+('sub-001', 'State Public Land Portal Integration', 'https://state-portal.ap.gov.in/webhooks/land-acquisition', '["project.created", "parcel.acquired", "parcel.possession.taken"]'::jsonb, NULL, FALSE),
+('sub-002', 'PFMS State Treasury Disbursement Gateway', 'https://pfms.treasury.ap.gov.in/api/v2/disbursements', '["compensation.calculated", "compensation.paid"]'::jsonb, NULL, FALSE),
+('sub-003', 'High Court Litigation Monitoring Sync', 'https://highcourt.ap.gov.in/api/v1/land-cases', '["legal.case.registered", "possession.blocked"]'::jsonb, NULL, FALSE);
 
 INSERT INTO events (id, event_type, entity_type, entity_id, payload, triggered_by)
 VALUES

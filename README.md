@@ -149,6 +149,10 @@ npm run docker:verify
 
 The rehearsal uses a self-signed certificate for `https://localhost:8443`. The verification command checks that certificate directly. For interactive HTTPS access, use a certificate your browser trusts. Keep certificate checks enabled.
 
+For a pilot on Linux AMD64, use the [reviewed Docker package](output/BhumiSetu-Docker-linux-amd64-58f815be9477.zip) and its [installation guide](output/release/58f815be9477/CONTAINER.md). This build includes the privacy fixes. Older packages remain for reference only. Before extracting the ZIP, verify its checksum with `sha256sum` on Linux or `Get-FileHash` on Windows.
+
+**ZIP SHA-256** `d2f355ba5f180aa7996d1c86d6b8e06d57f97413c9f1fc87bb1a775e5e91ca4a`
+
 For a hosted installation, start with the [Linux deployment guide](docs/CONTAINER.md) and [environment template](.env.example). Hosted deployments combine `compose.yaml` and `compose.live.yaml` and require a trusted HTTPS origin, a named administrator, public support and retention details, protected keys and a maintained ClamAV scanner.
 
 ## How the software works
@@ -168,12 +172,13 @@ The [proposal PDF](output/pdf/BHUMI-SETU-Proposal.pdf) and [editable Word docume
 ## Security and privacy
 
 - Staff use a password and a time-based authenticator code. Sessions expire after 30 minutes of inactivity or eight hours overall. Administrators can revoke sessions.
-- The server restricts records, individual fields and supporting documents by account. It records access and changes in an encrypted audit log.
+- The server restricts records, individual fields and supporting documents by account. The agency, collector and surveyor can see exact parcel locations. Other roles receive progress information without the coordinates, cadastral boundaries or unique land parcel numbers. The server records access and changes in an encrypted audit log.
+- Before publishing a bulletin, review the totals and notice for names and identifying details. The automatic filter catches common identifiers and can miss contextual clues.
 - Hosted uploads and downloads stop if screening detects a threat or the scanner is unavailable. Local installations without a scanner check file type and size only.
 - Keep `.local-data/`, keys, backups, setup codes and QR images private. Never post credentials, case documents, coordinates or personal information in a GitHub issue.
 - Before any real deployment, arrange independent security, accessibility and privacy reviews, approved data sources, off-host backups and recovery drills. Government data feeds and outbound messages require authorised providers.
 
-[Compliance checklist](docs/COMPLIANCE.md) · [Backup and recovery](docs/RECOVERY.md) · [Accessibility review](docs/ACCESSIBILITY.md)
+[Report a security concern](SECURITY.md) · [Compliance checklist](docs/COMPLIANCE.md) · [Backup and recovery](docs/RECOVERY.md) · [Accessibility review](docs/ACCESSIBILITY.md)
 
 ## Testing and contributing
 
@@ -183,12 +188,14 @@ Browser tests use Playwright. Install Chromium with `npx playwright install chro
 
 | Command | What it checks |
 | --- | --- |
+| `npm run check:publication` | Checks local source files and staged changes for accidental credentials. Run with `-- --index` to check the exact Git snapshot before committing. |
+| `npm run test:session-privacy` | Checks credential masking, account changes across tabs, offline expiry and interrupted sign-out in a disposable browser session. Run `npm run build` first. |
 | `npm run test:work` | Which tasks appear for each role, including reassignment, stays and closure. |
 | `npm run test:roles` | All nine roles, sign-in, allowed and denied actions, district boundaries and a complete case. |
 | `npm run test:release` | Type checks, lint, production build, server and browser tests, accessibility checks and a small load test. |
 | `npm run test:scale` | A separate single-machine HTTPS workload and restart using synthetic records. Requires OpenSSL and replaces the local measurement report. |
 
-**Recorded results.** The [release checks](docs/RELEASE.md) passed 44 server tests, six work queue tests and sign-in for all nine roles. Automated accessibility checks covered 18 screens at two widths. Colour contrast and assistive technology use still require manual review.
+**Recorded results.** The [release checks](docs/RELEASE.md) passed 50 server tests, six work queue tests and sign-in for all nine roles. Automated accessibility checks covered 18 screens at two widths. Colour contrast and assistive technology use still require manual review.
 
 The [scale test](docs/SCALE-TEST.md) used 54 authenticated sessions, 10,144 projects and 20,288 parcels. All 10,256 timed requests returned the expected outcome, including 80 deliberate denials. The test ran on one machine for a short period. Nationwide capacity and failover remain unverified.
 

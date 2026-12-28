@@ -1,10 +1,11 @@
 import type { Command, NewProject, Project, Evidence, Actor } from './model'
-import {isDemo,authHeaders,checked} from './session'
+import {isDemo,authHeaders,checked,sessionSignal} from './session'
 const root=isDemo()?'/api/register':'/api/v1/register'
 const headersFor=(actor:Actor,method='GET'):Record<string,string>=>isDemo()?{'x-demo-role':actor}:authHeaders(method)
 export async function loadRegister(actor:Actor,etag:string,signal:AbortSignal){
   const headers=headersFor(actor)
   if(!isDemo()){
+    signal=AbortSignal.any([signal,sessionSignal()])
     const [validator,since]=etag.split('|')
     if(validator)headers['If-None-Match']=validator
     const list:Project[]=[]
@@ -14,9 +15,11 @@ export async function loadRegister(actor:Actor,etag:string,signal:AbortSignal){
       if(cursor)query.set('cursor',cursor)
       else if(since)query.set('since',since)
       const reply=await fetch(root+'/page?'+query,{headers,signal,cache:'no-store',redirect:'error'})
+      signal.throwIfAborted()
       if(!cursor&&reply.status===304)return null
       await checked(reply)
       const part:{projects:Project[];tag:string;sync:string;nextCursor:string|null;partial:boolean}=await reply.json()
+      signal.throwIfAborted()
       if(!cursor){
         tag=part.tag+'|'+part.sync
         partial=part.partial
@@ -37,17 +40,30 @@ export async function loadRegister(actor:Actor,etag:string,signal:AbortSignal){
 }
 export async function postChange(actor:Actor,id:string,body:Command | {proposal:NewProject;file?: Command['file'];requestId:string}):Promise<Project> {
   const url=id?root+'/'+encodeURIComponent(id):root
-  const res=await checked(await fetch(url,{method:'POST',headers:{...headersFor(actor,'POST'),'Content-Type':'application/json'}, body:JSON.stringify(body)}))
-  return res.json()
+  const signal=sessionSignal()
+  const res=await checked(await fetch(url,{method:'POST',signal,cache:'no-store',redirect:'error',headers:{...headersFor(actor,'POST'),'Content-Type':'application/json'}, body:JSON.stringify(body)}),signal)
+  const result=await res.json()
+  signal.throwIfAborted()
+  return result
 }
 export function saveBlob(name:string,data:Blob){
   const a=document.createElement('a')
   a.download=name
   a.href=URL.createObjectURL(data)
+  const signal=sessionSignal()
+  const revoke=()=>{
+    clearTimeout(timer)
+    signal.removeEventListener('abort',revoke)
+    URL.revokeObjectURL(a.href)
+  }
+  const timer=setTimeout(revoke,30000)
+  signal.addEventListener('abort',revoke,{once:true})
   a.click()
-  setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
 export async function downloadEvidence(projectId:string,file:Evidence,actor:Actor){
-  const res=await checked(await fetch(root+'/'+encodeURIComponent(projectId)+'/files/'+encodeURIComponent(file.id),{headers:headersFor(actor)}))
-  saveBlob(file.name,await res.blob())
+  const signal=sessionSignal()
+  const res=await checked(await fetch(root+'/'+encodeURIComponent(projectId)+'/files/'+encodeURIComponent(file.id),{headers:headersFor(actor),signal,cache:'no-store',redirect:'error'}),signal)
+  const blob=await res.blob()
+  signal.throwIfAborted()
+  saveBlob(file.name,blob)
 }

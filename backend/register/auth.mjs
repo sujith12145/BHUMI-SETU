@@ -92,7 +92,10 @@ export function createAuth({db, vault, audit, secure = true, localPairing = fals
   const setCookie = (res, value) => res.setHeader('Set-Cookie',
     `${cookie}=${value}; Path=/; HttpOnly; SameSite=Strict${secure ? '; Secure' : ''}${value ? '' : '; Max-Age=0'}`)
   const index = (area, value) => vault.index('auth:' + area + ':' + value)
-  const userOf = row => JSON.parse(vault.open(row.profile, 'account:' + row.id))
+  const userOf = row => {
+    const {name,email,role,state,district,agency}=JSON.parse(vault.open(row.profile, 'account:' + row.id))
+    return {id:row.id,name,email,role,state,district,agency}
+  }
   const setup = () => !db.prepare("SELECT 1 FROM auth_accounts WHERE status!='pending' LIMIT 1").get()
   const byId = id => db.prepare('SELECT * FROM auth_accounts WHERE id=?').get(id)
   const districtKey=u=>index('directory',JSON.stringify(['Surveyor',u.state,u.district.normalize('NFKC').trim().toLowerCase().replace(/\s+/gu,' ')]))
@@ -264,7 +267,7 @@ export function createAuth({db, vault, audit, secure = true, localPairing = fals
       : db.prepare("SELECT * FROM auth_accounts WHERE invite=? AND status='pending' AND valid_until>?").get(lookup,Date.now())
     if (!login) {
       if (!row) audit(null,'auth.invalid-invite',{})
-      if(!row && setup()){
+      if(!row && !secure && setup()){
         const info=setupInfo()
         const hint=info.localPairing?'Choose “Pair this browser” to continue without a long setup code.':'Ask the server operator to issue a replacement setup code.'
         const reason=!info.setupExpiresAt?'No administrator code has been issued.':
@@ -327,7 +330,7 @@ export function createAuth({db, vault, audit, secure = true, localPairing = fals
     const route = path.slice('/api/auth/'.length)
     if (req.method==='GET' && route==='time') return {serverTime:Date.now()}
     if (req.method==='GET' && route==='session') {
-      return getSession(req) ?? {user:null,csrf:'',expiresAt:0,...setupInfo()}
+      return getSession(req) ?? {user:null,csrf:'',expiresAt:0,...(secure?{setup:setup(),localPairing:false}:setupInfo())}
     }
     if(req.method==='POST'&&route==='pair-request')return beginPair(req)
     if(req.method==='POST'&&route==='pair-status')return pairStatus(req,body)

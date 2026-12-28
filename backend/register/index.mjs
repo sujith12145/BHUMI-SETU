@@ -57,6 +57,10 @@ export function createRegisterMiddleware(options={}) {
     if (!path.startsWith('/api/')) return next()
     res.setHeader('Cache-Control','private, no-store')
     res.setHeader('X-Content-Type-Options','nosniff')
+    res.setHeader('Referrer-Policy','no-referrer')
+    res.setHeader('Cross-Origin-Resource-Policy','same-origin')
+    res.setHeader('X-Frame-Options','DENY')
+    res.setHeader('Content-Security-Policy',"default-src 'none'; frame-ancestors 'none'; base-uri 'none'; sandbox")
     res.setHeader('Vary','Cookie')
     let user
     try {
@@ -155,7 +159,7 @@ export function createRegisterMiddleware(options={}) {
         if(user && [403,404].includes(error.status)) audit(user,'access.denied',{status:error.status})
         return send(res,error.status,{error:error.message})
       }
-      console.error('Register operation failed',error.code||error.name)
+      console.error('Register operation failed')
       return send(res,500,{error:'Unable to complete this request. Please retry or contact the administrator.'})
     }
   }

@@ -6,7 +6,9 @@ const fileTypes = {
 }
 
 export function decodeUpload({ name, data }) {
-  check(typeof name === 'string' && name.trim() && name.isWellFormed() && name.length <= 255 && !/[\p{Cc}\p{Cf}\\/:]/u.test(name), 'Invalid file name.')
+  check(typeof name === 'string' && name.trim() && name.isWellFormed() && name.length <= 255 &&
+    !/[\p{Cc}\p{Cf}\\/:<>|"?*]/u.test(name.normalize('NFKC')) &&
+    !/^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])\s*\./i.test(name.normalize('NFKC').trim()), 'Invalid file name.')
   const prefix = typeof data === 'string' && /^data:(application\/pdf|image\/png|image\/jpeg);base64,/.exec(data)
   check(prefix, 'Attach a PDF, JPG or PNG file.')
   const mime = prefix[1]

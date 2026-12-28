@@ -72,7 +72,11 @@ Hosted installations require a local ClamAV scanner. When configured, the server
 
 Open **Privacy & accessibility** from sign-in, activation, the administrator footer or the public bulletin. English and Hindi help includes the configured public support contact and retention notice. Contact the responsible office through an approved channel about access, correction, erasure, grievances or accessible formats. The help dialog does not file a request. Report accidental access promptly with the page and time. Never send credentials, identity numbers or case documents by ordinary email. Sync drafts and sign out before leaving shared devices.
 
-Only the national officer can replace a bulletin. Review the national totals and remove personal details from the optional notice before **Publish bulletin**. Anyone with access to the public page can read the release. A blank notice clears the previous notice. See [accessibility and public help](ACCESSIBILITY.md) and [compliance review](COMPLIANCE.md).
+Exact coordinates, unique parcel numbers and signed boundaries are visible to the agency, surveyor and collector. Other roles still receive village, survey reference, applicable totals and workflow status. The collector sees reasons for stays, objections and consultation details. Other roles see the presence of a block. Historical free-text notes are available to the originating role and the collector. Agencies also receive correction and rejection instructions. The collector, the national auditor and the author can see individual author identities in otherwise permitted entries. A hidden attachment also loses its history link.
+
+Only the national officer can replace a bulletin. Review the national totals and remove personal details from the optional notice before **Publish bulletin**. Anyone with access to the public page can read the release. A blank notice clears the previous notice. The service blocks common identifiers in new notices and withholds matching text on older notices. Check names and small groups manually. See [accessibility and public help](ACCESSIBILITY.md) and [compliance review](COMPLIANCE.md).
+
+On a shared device, wait for sign-out to finish. A failed request covers the page and asks for a retry. This protection across reloads depends on browser storage. Reconnect, retry and confirm sign-out before handing over the device. Close old tabs and do not share the same browser profile between officers.
 
 ## Field definitions
 

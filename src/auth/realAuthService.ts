@@ -2,55 +2,10 @@ import { LoginCredentials, RealAuthResponse, UserSession, ForgotPasswordInput } 
 import { auth_router } from '../backend/auth';
 
 class RealAuthService {
-  /**
-   * Perform Real Username/Employee ID & Password Authentication against Backend API
-   */
-  async loginWithCredentials(credentials: LoginCredentials): Promise<RealAuthResponse> {
-    try {
-      // Call backend auth router endpoint
-      const response = auth_router.login({
-        username: credentials.usernameOrEmpId,
-        password: credentials.password,
-      });
-
-      if (!response.success) {
-        return {
-          success: false,
-          detail: response.detail || 'Invalid login credentials',
-          status_code: response.status_code || 401,
-        };
-      }
-
-      // Check MFA Verification Step
-      if (credentials.mfaCode) {
-        if (credentials.mfaCode) {
-          return {
-            success: false,
-            detail: 'Invalid 6-digit MFA Security Code',
-            status_code: 401,
-          };
-        }
-      }
-
-      const userPayload = response.user as UserSession;
-
-      return {
-        success: true,
-        access_token: response.access_token,
-        user: userPayload,
-      };
-    } catch (err: any) {
-      return {
-        success: false,
-        detail: err.message || 'Network failure communicating with Auth Gateway',
-        status_code: 500,
-      };
-    }
+  async loginWithCredentials(_credentials: LoginCredentials): Promise<RealAuthResponse> {
+    return auth_router.login({});
   }
 
-  /**
-   * Real Logout & Invalidate JWT Session
-   */
   async logout(user: UserSession): Promise<boolean> {
     auth_router.logout(user.id);
     return true;
@@ -60,7 +15,7 @@ class RealAuthService {
    * Real Forgot Password Request
    */
   async forgotPassword(input: ForgotPasswordInput): Promise<{ success: boolean; message: string }> {
-    const res = auth_router.forgot_password(input.emailOrUsername);
+    const res = auth_router.forgot_password('');
     return {
       success: res.success,
       message: res.message,

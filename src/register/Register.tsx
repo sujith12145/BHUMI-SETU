@@ -193,7 +193,7 @@ export default function Register({logout}:{logout?:(all?:boolean)=>void}={}){
     }else dialog.current?.close()
   },[panel])
   useEffect(()=>{
-    document.title=(active?.name||titles[page])+' · BhumiSetu'
+    document.title=((isDemo()&&active?.name)||titles[page])+' · BhumiSetu'
   },[active,page])
   useEffect(()=>{if(!toast)return;const t=setTimeout(()=>setToast(''),2500);return()=>clearTimeout(t)},[toast])
 

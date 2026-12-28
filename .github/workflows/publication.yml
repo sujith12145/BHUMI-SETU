@@ -1,0 +1,35 @@
+name: Publication checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  history:
+    name: Check publication history
+    if: github.event_name != 'push' || !github.event.deleted
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check every commit reachable from the push or pull request
+        shell: bash
+        env:
+          SCANNER_REV: ${{ github.event.pull_request.base.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          # PRs contribute data only. Run the base branch scanner from outside
+          # the checkout without installing packages or invoking project scripts.
+          [[ "$SCANNER_REV" =~ ^[a-f0-9]{40}$ ]]
+          scanner="$RUNNER_TEMP/check-publication.mjs"
+          git cat-file blob "$SCANNER_REV:scripts/check-publication.mjs" > "$scanner"
+          if ! node "$scanner" --self-test 2>/dev/null || ! node "$scanner" --history 2>/dev/null; then
+            echo "::error::Publication checks failed. Review the full history privately with node scripts/check-publication.mjs --history."
+            exit 1
+          fi

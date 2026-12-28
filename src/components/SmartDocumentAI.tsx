@@ -91,8 +91,6 @@ export const SmartDocumentAI: React.FC<SmartDocumentAIProps> = ({ onNavigateTab 
   const [computedLineDiffs, setComputedLineDiffs] = useState<LineDiffItem[]>([]);
 
   // e-Sign State
-  const [signPassword, setSignPassword] = useState('admin@123');
-  const [signOtp, setSignOtp] = useState('567890');
   const [sigType, setSigType] = useState<DocumentSignatureType>('CANVAS');
   const [dscFileSimulated, setDscFileSimulated] = useState<string | null>(null);
   const [signatureSuccess, setSignatureSuccess] = useState<DocumentSignature | null>(null);
@@ -251,14 +249,13 @@ export const SmartDocumentAI: React.FC<SmartDocumentAIProps> = ({ onNavigateTab 
           ? canvasRef.current?.toDataURL() || 'CANVAS_STAMP_BASE64_MOCK'
           : `DSC_PKCS12_SERIAL_${Date.now()}`;
 
-      const { updatedDocument, signature } = DocumentVersionService.signDocument(
+      const { updatedDocument, signature } = DocumentVersionService.simulateSignature(
         selectedDoc,
         {
           signerId: 'usr-lao-guntur',
           signerName: 'Special Deputy Collector (LAO Guntur)',
           signerRole: 'Land Acquisition Officer',
         },
-        { password: signPassword, otp: signOtp },
         sigType,
         sigData
       );
@@ -975,18 +972,18 @@ export const SmartDocumentAI: React.FC<SmartDocumentAIProps> = ({ onNavigateTab 
               DIGITALLY SIGN DOCUMENT &mdash; {selectedDoc.title}
             </h3>
             <p className="text-xs text-slate-400 mt-0.5">
-              Simulated e-Sign / DSC PKCS#12 signature flow with HTML5 signature canvas, OTP authentication, and SHA-256 payload certification
+              Preview a fictional signature. This simulator cannot verify identity or issue a digital certificate.
             </p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Left: Interactive 4-Step Signing Form */}
             <div className="bg-slate-950 border border-slate-800 rounded-xl p-5 space-y-5">
-              {/* Step 1: Authentication */}
+              {/* Step 1: Demonstration identity */}
               <div className="space-y-2">
                 <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center space-x-1.5">
                   <Key className="w-4 h-4 text-amber-400" />
-                  <span>Step 1: Signer Authentication (Password + OTP)</span>
+                  <span>Step 1. Review the example signer</span>
                 </label>
 
                 <div className="grid grid-cols-2 gap-3 text-xs">
@@ -1000,15 +997,6 @@ export const SmartDocumentAI: React.FC<SmartDocumentAIProps> = ({ onNavigateTab 
                     />
                   </div>
 
-                  <div>
-                    <span className="text-[10px] text-slate-400">6-Digit Auth OTP</span>
-                    <input
-                      type="text"
-                      value={signOtp}
-                      onChange={(e) => setSignOtp(e.target.value)}
-                      className="w-full bg-slate-900 border border-indigo-600 rounded p-2 text-indigo-300 font-mono font-bold mt-1"
-                    />
-                  </div>
                 </div>
               </div>
 
@@ -1385,7 +1373,7 @@ export const SmartDocumentAI: React.FC<SmartDocumentAIProps> = ({ onNavigateTab 
                   'Officer detects a compensation discrepancy and uploads a corrected version (v2.0). The system marks v1.0 as is_current = false while preserving it in history.',
                   'Officer opens the Version History view (/documents/[id]/versions) displaying all past versions, change reasons, uploader identities, and SHA-256 hashes.',
                   'Officer launches the Diff Viewer (/documents/[id]/diff?from=v1&to=v2) showing side-by-side OCR metadata diffs and line-by-line colored text diffs (+ green additions / - red removals).',
-                  'Officer enters OTP 567890 and draws digital signature on HTML5 canvas / selects DSC .pfx file to execute SHA-256 payload certification.',
+                  'Preview a simulated signature with fictional data. No password, authenticator or real certificate is required.',
                   'System generates the certified signed PDF badge with visible signature stamp, IP address, and timestamp.',
                   'System opens Document Access Audit Logs recording UPLOAD, VIEW, and SIGN actions with user IDs and timestamps.',
                   'System displays the Statutory Retention Policy (Notifications: 30 yrs, Awards: Permanent) with non-destructive archival policy.',

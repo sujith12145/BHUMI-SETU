@@ -1,0 +1,55 @@
+name: bhumisetu
+services:
+  register:
+    build:
+      context: .
+      args:
+        NODE_IMAGE: "${BHUMI_NODE_IMAGE:-node:22.24.0-bookworm-slim@sha256:c88745c2d38bc82ba20d2bdfdb18423b1d2b8968dbcfc6dbae140044ed14b31e}"
+    init: true
+    user: "1000:1000"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 128
+    mem_limit: 1g
+    ulimits:
+      core: 0
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=64m,mode=1777
+    restart: unless-stopped
+    stop_grace_period: 45s
+    environment:
+      BHUMI_ORIGIN: "${BHUMI_ORIGIN:?Set the external HTTPS origin without a trailing slash}"
+      BHUMI_ADMIN_EMAIL: "${BHUMI_ADMIN_EMAIL:?Set the verified first administrator address}"
+      BHUMI_ADMIN_NAME: "${BHUMI_ADMIN_NAME:?Set the first administrator name}"
+    secrets:
+      - wrapping_key
+      - tls_chain
+      - tls_key
+    volumes:
+      - register_data:/var/lib/bhumisetu
+    ports:
+      - "127.0.0.1:${BHUMI_HOST_PORT:-8443}:8443"
+    networks: [register_net]
+    logging:
+      driver: local
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+volumes:
+  register_data:
+
+networks:
+  register_net:
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.enable_icc: "false"
+
+secrets:
+  wrapping_key:
+    file: "${BHUMI_KEY_FILE:?Provide the absolute path to the wrapping key file}"
+  tls_chain:
+    file: "${BHUMI_CERT_FILE:?Provide the absolute path to the certificate chain}"
+  tls_key:
+    file: "${BHUMI_TLS_KEY_FILE:?Provide the absolute path to the TLS private key}"

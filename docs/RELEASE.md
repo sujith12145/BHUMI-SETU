@@ -1,6 +1,6 @@
 # BhumiSetu release verification
 
-**28 December 2026 · Windows and Ubuntu WSL 2 · isolated synthetic data**
+**29 December 2026 · Windows and Ubuntu WSL 2 · isolated synthetic data**
 
 The local build passed the staff register and browser checks. A single Docker service on this PC can exercise production mode. A nationwide service still needs the deployment and operational approvals below.
 
@@ -22,7 +22,8 @@ The [HTTP suite](../scripts/test-nine-roles.mjs) uses password and authenticator
 
 ## Verification and recovery
 
-- `npm run test:release` passed type checking, scoped lint, a production build, 50 register tests and six work queue tests with zero skips, historical regression checks, browser sign-in, role boundaries, a complete case and the local load check.
+- `npm run test:release` passed type checking, scoped lint, a production build, 55 register tests and six work queue tests with zero skips, historical regression checks, browser sign-in, role boundaries, a complete case and the local load check.
+- The Windows rotation checks used temporary accounts to confirm that both current factors are required, old credentials and sessions stop working after a change, and cancellation or expiry preserves access. The Windows dialog was checked separately with synthetic input. Sign-out on all devices also rejects a sign-in still in progress. The Windows tool is excluded from Docker.
 - `npm run test:session-privacy` checked credential masking, multiple tabs, an interrupted sign-out and retry, and session expiry while offline. Privacy tests also checked case field selection, restricted file references, the public bulletin and outgoing alerts.
 - The image scan checked the local Linux image for embedded credentials with networking disabled. The separate `secret-check.json` contains the image identifier and finding count only. Packaging requires zero matches for that image. See the [privacy and disclosure guide](../SECURITY.md) for limitations.
 - `npm run test:docker` passed the production HTTPS listener, session cookie settings, access denials, restricted evidence, session revocation, a container restart, verified snapshot creation and an isolated restore. An incorrect wrapping key failed and session and pairing tables were empty in the snapshot. Four projects, 11 documents and 12 accounts were verified.

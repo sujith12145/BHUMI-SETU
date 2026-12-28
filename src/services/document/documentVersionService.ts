@@ -213,19 +213,14 @@ export class DocumentVersionService {
   }
 
   /**
-   * Digitally sign a document using e-Sign / DSC (Part D)
+   * Isolated simulation. Never collect staff credentials in this preview.
    */
-  static signDocument(
+  static simulateSignature(
     document: DocumentItem,
     signer: { signerId: string; signerName: string; signerRole: string },
-    authDetails: { password: string; otp: string },
     signatureType: DocumentSignatureType,
     signatureValueDataUrl: string
   ): { updatedDocument: DocumentItem; signature: DocumentSignature } {
-    if (!authDetails.otp || authDetails.otp.trim().length !== 6) {
-      throw new Error('Invalid OTP. Please enter valid 6-digit authentication OTP.');
-    }
-
     const docChecksum = document.checksumSha256 || computeSha256Hex(`${document.id}-${document.version}`);
     const certSerial = `DSC-IN-2026-${Math.floor(10000000 + Math.random() * 90000000)}`;
     const signedAtStr = new Date().toISOString().replace('T', ' ').substring(0, 19);
@@ -254,7 +249,7 @@ export class DocumentVersionService {
       action: 'SIGN',
       ipAddress: '10.240.12.89',
       userAgent: 'BHUMI-SETU e-Sign Adapter v2.1',
-      purpose: `Digitally signed ${document.title} (${document.version}) via ${signatureType} with Cert #${certSerial}`,
+      purpose: `Simulated signature on ${document.title} (${document.version}) via ${signatureType}`,
       accessedAt: signedAtStr,
     };
 

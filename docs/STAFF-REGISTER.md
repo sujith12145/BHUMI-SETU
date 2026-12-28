@@ -14,6 +14,14 @@ If setup is complete, sign in with your existing staff account. Follow the pairi
 
 For a new checkout use Node 22.16+ with built-in SQLite, `npm ci`, then `npm run build`. Rebuild after changing the frontend. `npm run start:local` runs the compiled app. `npm run setup:admin` issues a first-use code in an interactive terminal. Vite development and preview commands are for engineering only. Do not point them at operational data.
 
+### Change both factors for a sole Windows administrator
+
+Use [Rotate-Administrator.cmd](../Rotate-Administrator.cmd) or `npm run rotate:admin` from the Windows profile that created the default local register. Check the email shown in the private window. Verify the existing password and an unused code from the current authenticator. A successful check consumes the code. Keep all other tabs signed out while you change credentials.
+
+Within five minutes, scan the new QR as a separate entry, choose a different password of 15–128 characters and enter a code from the new entry. Closing before confirmation, an expired request or five incorrect replacement codes discards the pending change. A concurrent sign-in or revocation invalidates the request. The new credentials take effect together and end every session. Wait for the next code and test the new sign-in before deleting the previous authenticator entry.
+
+This window has no remote endpoint. It does not work on Docker, hosted sites or custom database paths. It cannot recover missing factors. Provision a second verified administrator for recovery. With two administrators, use **Staff → Manage → Reset access** for one another.
+
 ## Access and routing
 
 | Account | Scope | Responsibility |

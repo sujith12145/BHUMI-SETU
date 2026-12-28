@@ -5,6 +5,7 @@ import test from 'node:test'
 import { generateSync } from 'otplib'
 import { createVault } from './vault.mjs'
 import { createAuth } from './auth.mjs'
+import { windowProtocol } from '../rotate-local.mjs'
 
 const password = 'A long test passphrase for a local fixture'
 const officer = {name:'Field officer', email:'field@example.test', role:'Surveyor', state:'Gujarat', district:'Anand'}
@@ -250,4 +251,113 @@ test('per-token throttling survives creating a new handler and expires after fif
   await assert.rejects(call('enroll',invite,undefined,reopen()),denied(429))
   t.mock.timers.tick(15*minute)
   assert.ok((await call('enroll',invite)).secret)
+})
+
+test('sign out everywhere also invalidates concurrent logins',async t=>{
+  const {activate,call}=fixture(t)
+  const {session,secret}=await activate()
+  t.mock.timers.tick(minute)
+  const login=call('login',{email:session.user.email,password,code:generateSync({secret})})
+  await call('logout-all',{},session)
+  await assert.rejects(login,denied(401))
+})
+
+const localOptions={secure:false,localRotation:true}
+const freshPassword='New passphrase for a private rotation fixture'
+function replacement(secret) {
+  return {password:freshPassword,confirm:freshPassword,code:generateSync({secret})}
+}
+test('private rotation verifies both pairs, cancels sessions and rejects old credentials',async t=>{
+  const {auth,db,events,call,activate,reopen}=fixture(t,localOptions)
+  const {session,secret,code}=await activate()
+  const email=session.user.email
+  const win=auth.rotationWindow()
+  await assert.rejects(call('rotate',{},session),denied(404))
+  await assert.rejects(win.verify({password,code}),denied(401))
+  t.mock.timers.tick(minute)
+  const fresh=generateSync({secret})
+  await assert.rejects(win.verify({password:freshPassword,code:fresh}),denied(401))
+  const challenge=await win.verify({password,code:fresh})
+  const next=new URL(challenge.uri).searchParams.get('secret')
+  assert.ok(next&&next!==secret)
+  assert.equal(db.prepare('SELECT count(*) AS n FROM auth_sessions').get().n,1)
+  const valid=replacement(next)
+  await assert.rejects(win.replace({...valid,confirm:password}),denied(400))
+  await assert.rejects(win.replace({...valid,password,confirm:password}),denied(400))
+  await assert.rejects(win.replace({...valid,code:'abc'}),denied(400))
+  assert.ok((await call('session',undefined,session)).user)
+  await win.replace(valid)
+  await assert.rejects(win.replace(valid),denied(409))
+  assert.equal((await call('session',undefined,session)).user,null)
+  assert.equal((await call('session')).setup,false)
+  await assert.rejects(call('login',{email,password:freshPassword,code:valid.code}),denied(401))
+  t.mock.timers.tick(minute)
+  await assert.rejects(call('login',{email,password,code:generateSync({secret})}),denied(401))
+  await assert.rejects(call('login',{email,password,code:generateSync({secret:next})}),denied(401))
+  const renewed=await call('login',{email,password:freshPassword,code:generateSync({secret:next})},undefined,reopen())
+  assert.deepEqual(renewed.user,session.user)
+  const stored=JSON.stringify([events,db.prepare('SELECT * FROM auth_accounts').all()])
+  for(const value of [next,secret,challenge.uri,freshPassword,password])assert.equal(stored.includes(value),false)
+  assert.equal(events.filter(e=>e.action==='auth.rotation-complete').length,1)
+})
+
+test('the local window is unavailable for hosted registers and multiple active administrators',async t=>{
+  const {auth,activate,call}=fixture(t,{localRotation:true})
+  assert.equal(auth.rotationWindow,undefined)
+  const {session}=await activate()
+  await assert.rejects(call('rotate',{},session),denied(404))
+  await assert.rejects(call('login',{rotationTarget:session.user.id}),denied(401))
+})
+
+test('cancel, expiration, revocation and a second admin preserve both existing factors',async t=>{
+  const {db,auth,activate,call}=fixture(t,localOptions)
+  assert.throws(()=>auth.rotationWindow(),denied(409))
+  const {session,secret}=await activate()
+  const read=()=>db.prepare('SELECT password,otp FROM auth_accounts WHERE id=?').get(session.user.id)
+  const original=read()
+  for(const reason of ['cancel','expire','logout-all','admin']){
+    t.mock.timers.tick(minute)
+    const win=auth.rotationWindow()
+    const {uri}=await win.verify({password,code:generateSync({secret})})
+    if(reason==='cancel')win.cancel()
+    if(reason==='expire')t.mock.timers.tick(5*minute)
+    if(reason==='logout-all')await call('logout-all',{},session)
+    if(reason==='admin'){
+      t.mock.timers.tick(minute)
+      const signed=await call('login',{email:session.user.email,password,code:generateSync({secret})})
+      await activate(await call('invite',{name:'Second administrator',role:'Admin',email:'two@example.test'},signed))
+      assert.throws(()=>auth.rotationWindow(),denied(409))
+    }
+    await assert.rejects(win.replace(replacement(new URL(uri).searchParams.get('secret'))),denied(409))
+    assert.deepEqual(read(),original)
+  }
+})
+
+test('the window sends a QR image only after verification and limits replacement attempts',async t=>{
+  const {auth,activate,events}=fixture(t,localOptions)
+  const {secret}=await activate()
+  t.mock.timers.tick(minute)
+  const win=auth.rotationWindow()
+  let next
+  const protocol=windowProtocol({...win,verify:async body=>{
+    const result=await win.verify(body)
+    next=new URL(result.uri).searchParams.get('secret')
+    return result
+  }})
+  assert.deepEqual(Object.keys(protocol.hello),['stage','email'])
+  const request=body=>protocol.receive(JSON.stringify(body))
+  const reply=await request({action:'verify',password,code:generateSync({secret})})
+  assert.equal(reply.stage,'replace')
+  assert.ok(reply.qr.startsWith('iVBOR'))
+  assert.equal(Object.hasOwn(reply,'uri'),false)
+  const attempt={action:'replace',...replacement(next)}
+  const excluded=new Set([attempt.code,generateSync({secret:next,epoch:Math.floor(Date.now()/1000)-30})])
+  const wrong=['000000','111111','222222'].find(code=>!excluded.has(code))
+  for(let i=0;i<5;i++){
+    const failure=await request({...attempt,code:wrong})
+    assert.equal(failure.stage,i===4?'blocked':'replace')
+    assert.deepEqual(Object.keys(failure).sort(),['message','stage'])
+  }
+  await assert.rejects(win.replace(attempt),denied(409))
+  assert.equal(events.some(e=>e.action==='auth.rotation-complete'),false)
 })

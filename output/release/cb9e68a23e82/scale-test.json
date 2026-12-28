@@ -1,0 +1,382 @@
+{
+  "completedAt": "2026-12-27T15:00:49.539Z",
+  "runtime": {
+    "node": "v22.23.2",
+    "platform": "win32",
+    "availableParallelism": 12,
+    "memoryMiB": 16087.9
+  },
+  "setup": {
+    "seedProjects": 10080,
+    "parcelsPerProject": 2,
+    "statesAndUTs": 36,
+    "syntheticDistricts": 72,
+    "activeClients": 54,
+    "seedMs": 30393.8,
+    "startupMs": 1010.8,
+    "restartMs": 599.4
+  },
+  "measured": {
+    "requests": 10256,
+    "unexpectedResponses": 0,
+    "submissions": 64,
+    "replayedSubmissions": 64,
+    "approvals": 64,
+    "collectorVisibilityMs": {
+      "count": 64,
+      "p50": 412.3,
+      "p95": 550.1,
+      "p99": 568.7,
+      "maximum": 568.7
+    },
+    "phases": [
+      {
+        "name": "firstPage",
+        "latencyMs": {
+          "count": 216,
+          "p50": 351.5,
+          "p95": 912.2,
+          "p99": 1039,
+          "maximum": 1061.8
+        },
+        "elapsedMs": 2933.2,
+        "maxInFlight": 54,
+        "requestsPerSecond": 73.6,
+        "responseBodyBytes": 31202132,
+        "statuses": {
+          "200": 216
+        },
+        "operationLatencyMs": {
+          "list": {
+            "count": 216,
+            "p50": 351.5,
+            "p95": 912.2,
+            "p99": 1039,
+            "maximum": 1061.8
+          }
+        },
+        "resources": {
+          "serverCpuMs": 3124,
+          "endRssMiB": 118.2,
+          "cumulativePeakRssMiB": 136.5,
+          "eventLoopP99Ms": 742.9,
+          "eventLoopMaxMs": 742.9
+        }
+      },
+      {
+        "name": "unchanged",
+        "latencyMs": {
+          "count": 648,
+          "p50": 12.7,
+          "p95": 29.5,
+          "p99": 38.8,
+          "maximum": 41.5
+        },
+        "elapsedMs": 314.8,
+        "maxInFlight": 54,
+        "requestsPerSecond": 2058.3,
+        "responseBodyBytes": 0,
+        "statuses": {
+          "304": 648
+        },
+        "operationLatencyMs": {
+          "poll": {
+            "count": 648,
+            "p50": 12.7,
+            "p95": 29.5,
+            "p99": 38.8,
+            "maximum": 41.5
+          }
+        },
+        "resources": {
+          "serverCpuMs": 298,
+          "endRssMiB": 123.2,
+          "cumulativePeakRssMiB": 136.5,
+          "eventLoopP99Ms": 31.9,
+          "eventLoopMaxMs": 31.9
+        }
+      },
+      {
+        "name": "mixed",
+        "latencyMs": {
+          "count": 648,
+          "p50": 120.8,
+          "p95": 291.1,
+          "p99": 363,
+          "maximum": 399.1
+        },
+        "elapsedMs": 3604.9,
+        "maxInFlight": 54,
+        "requestsPerSecond": 179.8,
+        "responseBodyBytes": 65371816,
+        "statuses": {
+          "200": 648
+        },
+        "operationLatencyMs": {
+          "submit": {
+            "count": 64,
+            "p50": 27,
+            "p95": 76.7,
+            "p99": 99.5,
+            "maximum": 99.5
+          },
+          "list": {
+            "count": 392,
+            "p50": 192.2,
+            "p95": 313.3,
+            "p99": 381.6,
+            "maximum": 399.1
+          },
+          "duplicate": {
+            "count": 64,
+            "p50": 9.9,
+            "p95": 15.7,
+            "p99": 16.9,
+            "maximum": 16.9
+          },
+          "collectorChangedPage": {
+            "count": 64,
+            "p50": 79.5,
+            "p95": 152.2,
+            "p99": 164,
+            "maximum": 164
+          },
+          "approve": {
+            "count": 64,
+            "p50": 113.1,
+            "p95": 130.6,
+            "p99": 135.5,
+            "maximum": 135.5
+          }
+        },
+        "resources": {
+          "serverCpuMs": 3812,
+          "endRssMiB": 121.8,
+          "cumulativePeakRssMiB": 147.7,
+          "eventLoopP99Ms": 386.4,
+          "eventLoopMaxMs": 386.4
+        }
+      },
+      {
+        "name": "denials",
+        "latencyMs": {
+          "count": 80,
+          "p50": 9.1,
+          "p95": 19.5,
+          "p99": 20,
+          "maximum": 20
+        },
+        "elapsedMs": 59.8,
+        "maxInFlight": 16,
+        "requestsPerSecond": 1338,
+        "responseBodyBytes": 4704,
+        "statuses": {
+          "400": 32,
+          "403": 16,
+          "404": 16,
+          "409": 16
+        },
+        "operationLatencyMs": {
+          "roleDenied": {
+            "count": 16,
+            "p50": 12.3,
+            "p95": 20,
+            "p99": 20,
+            "maximum": 20
+          },
+          "otherDistrict": {
+            "count": 16,
+            "p50": 18.6,
+            "p95": 19.8,
+            "p99": 19.8,
+            "maximum": 19.8
+          },
+          "stale": {
+            "count": 16,
+            "p50": 10.5,
+            "p95": 16.5,
+            "p99": 16.5,
+            "maximum": 16.5
+          },
+          "otherAccountCursor": {
+            "count": 16,
+            "p50": 7.5,
+            "p95": 8.3,
+            "p99": 8.3,
+            "maximum": 8.3
+          },
+          "otherAccountSync": {
+            "count": 16,
+            "p50": 5.8,
+            "p95": 7.1,
+            "p99": 7.1,
+            "maximum": 7.1
+          }
+        },
+        "resources": {
+          "serverCpuMs": 78,
+          "endRssMiB": 123.5,
+          "cumulativePeakRssMiB": 147.7,
+          "eventLoopP99Ms": 23.6,
+          "eventLoopMaxMs": 23.6
+        }
+      },
+      {
+        "name": "changedOnly",
+        "latencyMs": {
+          "count": 54,
+          "p50": 59.5,
+          "p95": 126.3,
+          "p99": 135.9,
+          "maximum": 135.9
+        },
+        "elapsedMs": 138.8,
+        "maxInFlight": 54,
+        "requestsPerSecond": 388.9,
+        "responseBodyBytes": 972678,
+        "statuses": {
+          "200": 54
+        },
+        "operationLatencyMs": {
+          "changes": {
+            "count": 54,
+            "p50": 59.5,
+            "p95": 126.3,
+            "p99": 135.9,
+            "maximum": 135.9
+          }
+        },
+        "resources": {
+          "serverCpuMs": 125,
+          "endRssMiB": 122.2,
+          "cumulativePeakRssMiB": 147.7,
+          "eventLoopP99Ms": 128.5,
+          "eventLoopMaxMs": 128.5
+        }
+      },
+      {
+        "name": "continueAcrossWrites",
+        "latencyMs": {
+          "count": 101,
+          "p50": 7,
+          "p95": 8.1,
+          "p99": 9.6,
+          "maximum": 12.5
+        },
+        "elapsedMs": 721,
+        "maxInFlight": 1,
+        "requestsPerSecond": 140.1,
+        "responseBodyBytes": 11255635,
+        "statuses": {
+          "200": 101
+        },
+        "operationLatencyMs": {
+          "nextPage": {
+            "count": 100,
+            "p50": 6.9,
+            "p95": 8.1,
+            "p99": 9.6,
+            "maximum": 12.5
+          },
+          "refresh": {
+            "count": 1,
+            "p50": 7.8,
+            "p95": 7.8,
+            "p99": 7.8,
+            "maximum": 7.8
+          }
+        },
+        "resources": {
+          "serverCpuMs": 656,
+          "endRssMiB": 129.2,
+          "cumulativePeakRssMiB": 147.7,
+          "eventLoopP99Ms": 19.3,
+          "eventLoopMaxMs": 20.2
+        }
+      },
+      {
+        "name": "fullNationalRead",
+        "latencyMs": {
+          "count": 1,
+          "p50": 628.7,
+          "p95": 628.7,
+          "p99": 628.7,
+          "maximum": 628.7
+        },
+        "elapsedMs": 630.8,
+        "maxInFlight": 1,
+        "requestsPerSecond": 1.6,
+        "responseBodyBytes": 11282099,
+        "statuses": {
+          "200": 1
+        },
+        "operationLatencyMs": {
+          "all": {
+            "count": 1,
+            "p50": 628.7,
+            "p95": 628.7,
+            "p99": 628.7,
+            "maximum": 628.7
+          }
+        },
+        "resources": {
+          "serverCpuMs": 579,
+          "endRssMiB": 184.3,
+          "cumulativePeakRssMiB": 205.9,
+          "eventLoopP99Ms": 558.4,
+          "eventLoopMaxMs": 558.4
+        }
+      },
+      {
+        "name": "sustainedReads",
+        "latencyMs": {
+          "count": 8508,
+          "p50": 152.7,
+          "p95": 606.1,
+          "p99": 695.5,
+          "maximum": 765.5
+        },
+        "elapsedMs": 45219.7,
+        "maxInFlight": 54,
+        "requestsPerSecond": 188.1,
+        "responseBodyBytes": 425240334,
+        "statuses": {
+          "200": 2837,
+          "304": 5671
+        },
+        "operationLatencyMs": {
+          "list": {
+            "count": 2837,
+            "p50": 157.8,
+            "p95": 624.3,
+            "p99": 718.5,
+            "maximum": 765.5
+          },
+          "poll": {
+            "count": 5671,
+            "p50": 149.6,
+            "p95": 598.4,
+            "p99": 686.5,
+            "maximum": 743
+          }
+        },
+        "resources": {
+          "serverCpuMs": 43577,
+          "endRssMiB": 176.8,
+          "cumulativePeakRssMiB": 210.9,
+          "eventLoopP99Ms": 660.1,
+          "eventLoopMaxMs": 741.3
+        }
+      }
+    ]
+  },
+  "persistence": {
+    "projects": 10144,
+    "documents": 10144,
+    "receipts": 12224,
+    "audit": 16088,
+    "integrity": "ok",
+    "restartVerified": true,
+    "databaseMiB": 66.9
+  }
+}

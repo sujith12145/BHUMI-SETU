@@ -77,6 +77,8 @@ For an automated walkthrough, run `npm run test:roles`. It exercises all nine ro
 3. Return to the same tab. Scan the new QR code with your authenticator, choose a unique password of 15–128 characters and enter the current six-digit code. Select **Activate and sign in**.
 4. The default first administrator email is `admin@bhumi.local`. You choose the password during activation. The empty register is expected. Continue to [your first project](#walk-through-a-project).
 
+**Changing the only Windows administrator's sign-in.** Open [Rotate-Administrator.cmd](Rotate-Administrator.cmd) under the Windows profile that created the register. Verify your current password and a fresh authenticator code. You have five minutes to scan a new QR code, enter a different password twice and confirm with the new code. All sessions end together. Sign in with the next code from the new entry before removing the old one. This tool requires both current factors. For other staff and hosted accounts, use [administrator-managed recovery](docs/STAFF-REGISTER.md#access-and-routing).
+
 <details>
 <summary><strong>Linux or macOS without Docker</strong></summary>
 
@@ -149,9 +151,9 @@ npm run docker:verify
 
 The rehearsal uses a self-signed certificate for `https://localhost:8443`. The verification command checks that certificate directly. For interactive HTTPS access, use a certificate your browser trusts. Keep certificate checks enabled.
 
-For a pilot on Linux AMD64, use the [reviewed Docker package](output/BhumiSetu-Docker-linux-amd64-58f815be9477.zip) and its [installation guide](output/release/58f815be9477/CONTAINER.md). This build includes the privacy fixes. Older packages remain for reference only. Before extracting the ZIP, verify its checksum with `sha256sum` on Linux or `Get-FileHash` on Windows.
+For a pilot on Linux AMD64, use the [reviewed Docker package](output/BhumiSetu-Docker-linux-amd64-cb9e68a23e82.zip) and its [installation guide](output/release/cb9e68a23e82/CONTAINER.md). This build includes the privacy and session revocation fixes. Older packages remain for reference only. Before extracting the ZIP, verify its checksum with `sha256sum` on Linux or `Get-FileHash` on Windows.
 
-**ZIP SHA-256** `d2f355ba5f180aa7996d1c86d6b8e06d57f97413c9f1fc87bb1a775e5e91ca4a`
+**ZIP SHA-256** `d6192149ca75f9f0589b26f85d6b22d4224816fa5fb8eb3ec6cb577281de30d2`
 
 For a hosted installation, start with the [Linux deployment guide](docs/CONTAINER.md) and [environment template](.env.example). Hosted deployments combine `compose.yaml` and `compose.live.yaml` and require a trusted HTTPS origin, a named administrator, public support and retention details, protected keys and a maintained ClamAV scanner.
 
@@ -195,7 +197,9 @@ Browser tests use Playwright. Install Chromium with `npx playwright install chro
 | `npm run test:release` | Type checks, lint, production build, server and browser tests, accessibility checks and a small load test. |
 | `npm run test:scale` | A separate single-machine HTTPS workload and restart using synthetic records. Requires OpenSSL and replaces the local measurement report. |
 
-**Recorded results.** The [release checks](docs/RELEASE.md) passed 50 server tests, six work queue tests and sign-in for all nine roles. Automated accessibility checks covered 18 screens at two widths. Colour contrast and assistive technology use still require manual review.
+**Recorded results.** The [release checks](docs/RELEASE.md) passed 55 server tests, six work queue tests and sign-in for all nine roles. Automated accessibility checks covered 18 screens at two widths. Colour contrast and assistive technology use still require manual review.
+
+Before pushing, run `npm run check:publication -- --index` on your staged files. After committing, run `npm run check:publication -- --history` from a full clone. The GitHub workflow repeats the history check on pushes and pull requests. See [security guidance](SECURITY.md) for media, Docker archives and incident response.
 
 The [scale test](docs/SCALE-TEST.md) used 54 authenticated sessions, 10,144 projects and 20,288 parcels. All 10,256 timed requests returned the expected outcome, including 80 deliberate denials. The test ran on one machine for a short period. Nationwide capacity and failover remain unverified.
 

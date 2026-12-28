@@ -21,6 +21,13 @@ const cleanInvitation = raw=>typeof raw==='string'?raw.trim().replace(/[\s\u200B
 const cleanCode = raw=>typeof raw==='string'?raw.replace(/\s/gu,''):''
 const unauthorized = 'Your session has ended. Sign in again.'
 const emailOf = value => typeof value === 'string' ? value.normalize('NFKC').trim().toLowerCase() : ''
+const passwordOf = value => typeof value === 'string' ? value.normalize('NFC') : ''
+function checkPassword(password,user) {
+  const size = [...password].length
+  const flat = password.trim().toLowerCase()
+  check(size>=15 && size<=128 && !/^(.)\1+$/u.test(flat) && flat.length>0 &&
+    ![user.email,user.name.toLowerCase()].includes(flat), 'Choose a unique password with 15 to 128 characters.')
+}
 function field(value, label, limit) {
   const result = typeof value === 'string' ? value.normalize('NFKC').trim() : ''
   check(result && result.length <= limit && !/[\p{Cc}]/u.test(result), 'Enter a valid ' + label + '.')
@@ -60,7 +67,7 @@ function transaction(db, fn) {
   }
 }
 
-export function createAuth({db, vault, audit, secure = true, localPairing = false}) {
+export function createAuth({db, vault, audit, secure = true, localPairing = false, localRotation = false}) {
   const allowPairing = !secure && localPairing
   db.exec(`
     CREATE TABLE IF NOT EXISTS auth_accounts(
@@ -115,6 +122,11 @@ export function createAuth({db, vault, audit, secure = true, localPairing = fals
     return selected
   }
   const removeSessions = id => db.prepare('DELETE FROM auth_sessions WHERE account=?').run(id)
+  function revokeAll(id){
+    removeSessions(id)
+    // Also reject sign-ins which started before revocation and are still hashing.
+    db.prepare('UPDATE auth_accounts SET generation=generation+1 WHERE id=?').run(id)
+  }
   const tokenOf = req => {
     const cookies = (req.headers.cookie || '').split(';').map(p => p.trim()).filter(v => v.startsWith(cookie+'='))
     const raw = cookies.length === 1 && cookies[0].slice(cookie.length+1)
@@ -256,7 +268,7 @@ export function createAuth({db, vault, audit, secure = true, localPairing = fals
     } finally { hashing-- }
   }
 
-  async function signIn(req,res,route,body) {
+  async function signIn(req,res,route,body,rotationTarget) {
     const login = route==='login'
     const lookup = login ? index('email', emailOf(body.email)) :
       index('invite',cleanInvitation(body.token))
@@ -287,14 +299,8 @@ export function createAuth({db, vault, audit, secure = true, localPairing = fals
           serverTime:Date.now(),expiresAt:row.valid_until}
       }
     }
-    const password = typeof body.password==='string' ? body.password.normalize('NFC') : ''
-    if (!login) {
-      const user = userOf(row)
-      const size = [...password].length
-      const flat = password.trim().toLowerCase()
-      check(size>=15 && size<=128 && !/^(.)\1+$/u.test(flat) && flat.length>0 &&
-        ![user.email,user.name.toLowerCase()].includes(flat), 'Choose a unique password with 15 to 128 characters.')
-    }
+    const password = passwordOf(body.password)
+    if (!login) checkPassword(password,userOf(row))
     check(password.length<=256, invalid,401)
     const stored = login && row ? JSON.parse(vault.open(row.password,'password:'+row.id)) : null
     const salt = stored?.salt ?? randomBytes(16).toString('base64')
@@ -315,6 +321,13 @@ export function createAuth({db, vault, audit, secure = true, localPairing = fals
       const latest = byId(row.id)
       check(latest?.generation===row.generation && latest.status===row.status &&
         latest.last_step<verification.timeStep && (login || latest.valid_until>Date.now()),login?invalid:expired,401)
+      if(rotationTarget) {
+        check(!secure && localRotation && login && row.id===rotationTarget && soleAdmin().id===row.id,invalid,403)
+        db.prepare('UPDATE auth_accounts SET last_step=? WHERE id=?').run(verification.timeStep,row.id)
+        clearLimit(bucket)
+        audit(userOf(latest),'auth.rotation-start',{})
+        return {generation:row.generation,step:verification.timeStep}
+      }
       const credentials = login ? row.password : vault.seal(JSON.stringify({salt,hash}),'password:'+row.id)
       db.prepare(`UPDATE auth_accounts SET password=?, last_step=?, status='active',
         invite=NULL, valid_until=NULL WHERE id=?`).run(credentials,verification.timeStep,row.id)
@@ -324,6 +337,76 @@ export function createAuth({db, vault, audit, secure = true, localPairing = fals
       audit(user,login?'auth.login':'auth.activate',{})
       return openSession(req,res,user)
     })
+  }
+
+  // Private Windows process only. No HTTP route, session cookie, recovery
+  // token or invitation is created. The current two factors are mandatory.
+  function soleAdmin(){
+    const admins=db.prepare("SELECT id,profile FROM auth_accounts WHERE status='active'").all()
+      .map(userOf).filter(u=>u.role==='Admin')
+    check(admins.length===1,'This tool requires exactly one active local administrator. Otherwise ask another verified administrator to reset access.',409)
+    return admins[0]
+  }
+  function rotationWindow(){
+    check(localRotation && !secure,'Local rotation is unavailable.',403)
+    const user=soleAdmin()
+    let pending, closed=false, busy=false
+    function cancel(){pending=undefined;closed=true}
+    function current(challenge){
+      const row=byId(user.id)
+      check(!closed && pending===challenge && challenge && challenge.expiresAt>Date.now() &&
+        row?.status==='active' && row.generation===challenge.generation && row.last_step===challenge.step &&
+        soleAdmin().id===user.id,'This request expired or the account changed. Reopen the window and verify again.',409)
+      return row
+    }
+    async function verify({password,code}){
+      check(!closed&&!pending&&!busy,'Start a new rotation.',409)
+      busy=true
+      try{
+        const proof=await signIn({},null,'login',{email:user.email,password,code},user.id)
+        check(!closed,'Rotation cancelled.',409)
+        const secret=generateSecret()
+        const label=user.email+' (new '+randomBytes(3).toString('hex')+')'
+        const expiresAt=Date.now()+5*minute
+        pending={...proof,expiresAt,secret,attempts:0}
+        return {uri:generateURI({issuer:'BhumiSetu',label,secret}),label,expiresAt}
+      }finally{busy=false}
+    }
+    async function replace({password,confirm,code}){
+      check(!busy,'A request is already in progress.',409)
+      const challenge=pending
+      const row=current(challenge)
+      const next=passwordOf(password)
+      checkPassword(next,user)
+      check(next===passwordOf(confirm),'The new passwords do not match.')
+      const token=cleanCode(code)
+      check(/^\d{6}$/.test(token),'Enter the six digits from the new entry.')
+      busy=true
+      try{
+        const stored=JSON.parse(vault.open(row.password,'password:'+user.id))
+        check(!equal(await passwordHash(next,stored.salt),stored.hash),'Use a password different from your current one.')
+        const salt=randomBytes(16).toString('base64')
+        const hash=await passwordHash(next,salt)
+        transaction(db,()=>{
+          const latest=current(challenge)
+          const proof=verifySync({secret:challenge.secret,token,epochTolerance:[30,0]})
+          if(!proof?.valid){
+            challenge.attempts++
+            if(challenge.attempts>=5)cancel()
+            throw new RegisterError(closed?429:400,closed?'Too many incorrect codes. Reopen the window.':'Check the new authenticator entry and try a fresh code.')
+          }
+          const otp=vault.seal(challenge.secret,'otp:'+user.id)
+          const credential=vault.seal(JSON.stringify({salt,hash}),'password:'+user.id)
+          db.prepare('UPDATE auth_accounts SET otp=?,password=?,last_step=?,invite=NULL,valid_until=NULL WHERE id=?')
+            .run(otp,credential,proof.timeStep,user.id)
+          revokeAll(user.id)
+          clearLimit('login:'+latest.email_key)
+          audit(user,'auth.rotation-complete',{})
+        })
+        cancel()
+      }finally{busy=false}
+    }
+    return {email:user.email,verify,replace,cancel}
   }
 
   async function handle(req,res,path,body) {
@@ -353,7 +436,7 @@ export function createAuth({db, vault, audit, secure = true, localPairing = fals
     }
     if (req.method==='POST' && ['logout','logout-all'].includes(route)) {
       transaction(db,()=>{
-        if (route==='logout-all') removeSessions(actor.id)
+        if (route==='logout-all') revokeAll(actor.id)
         else db.prepare('DELETE FROM auth_sessions WHERE sid=?').run(index('sid',tokenOf(req)))
         audit(actor,'auth.'+route,{})
       })
@@ -374,17 +457,17 @@ export function createAuth({db, vault, audit, secure = true, localPairing = fals
       const row = byId(body.id)
       check(row && row.status!=='disabled','Account is unavailable.',404)
       if (route==='reset') return issue(userOf(row),actor,'auth.reset')
-      removeSessions(row.id)
       if (route==='disable') {
+        removeSessions(row.id)
         db.prepare(`UPDATE auth_accounts SET status='disabled', email_key=NULL, invite=NULL,
           valid_until=NULL, otp=NULL, password=NULL, generation=generation+1 WHERE id=?`).run(row.id)
       } else {
-        // Refuse logins which started before the revocation and are still hashing.
-        db.prepare('UPDATE auth_accounts SET generation=generation+1 WHERE id=?').run(row.id)
+        revokeAll(row.id)
       }
       audit(actor,'auth.'+route,{account:row.id})
       return {ok:true}
     })
   }
-  return {handle,principal,bootstrap,setupInfo,approvePair,surveyors}
+  return {handle,principal,bootstrap,setupInfo,approvePair,surveyors,
+    ...(!secure&&localRotation?{rotationWindow}:{})}
 }

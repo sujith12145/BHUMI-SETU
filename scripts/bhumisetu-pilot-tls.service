@@ -1,0 +1,24 @@
+[Unit]
+Description=Check and renew BhumiSetu pilot localhost TLS
+After=local-fs.target time-sync.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -I /usr/local/lib/bhumisetu-pilot/pilot-tls.py check
+UMask=0077
+TimeoutStartSec=120
+LimitCORE=0
+ProtectSystem=strict
+ReadWritePaths=/var/lib/bhumisetu-rehearsal/tls/live
+InaccessiblePaths=/var/lib/bhumisetu-rehearsal/wrapping.key -/var/lib/docker -/var/lib/bhumisetu-pilot-backups -/run/docker.sock
+PrivateTmp=true
+PrivateNetwork=true
+PrivateDevices=true
+ProtectHome=true
+NoNewPrivileges=true
+CapabilityBoundingSet=CAP_CHOWN
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictAddressFamilies=AF_UNIX

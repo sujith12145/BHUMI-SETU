@@ -6,11 +6,13 @@ import {existsSync,createReadStream,readFileSync,statSync} from 'node:fs'
 import {resolve,extname} from 'node:path'
 import {createRegisterMiddleware} from './register/index.mjs'
 import {createScreening} from './register/screening.mjs'
+import {createPilotServer,pilotDirectory} from './register/pilot-tls.mjs'
 
 const env=process.env
 const production=process.argv.includes('--production')||env.NODE_ENV==='production'
 const bootstrap=process.argv.includes('--bootstrap')
 const origin=production?env.BHUMI_ORIGIN:undefined
+const pilotTLS=pilotDirectory(env,production)
 const port=Number(env.BHUMI_PORT||5174)
 const files=resolve('dist')
 const launch=process.argv.includes('--interactive')
@@ -139,7 +141,8 @@ if(bootstrap) {
       res.writeHead(500);res.end('Service unavailable')
     })
   }
-  const server=direct?createTLS({cert:readFileSync(env.BHUMI_CERT_FILE),key:readFileSync(env.BHUMI_TLS_KEY_FILE),minVersion:'TLSv1.2'},respond):createServer(respond)
+  const server=pilotTLS?createPilotServer(pilotTLS,respond):
+    direct?createTLS({cert:readFileSync(env.BHUMI_CERT_FILE),key:readFileSync(env.BHUMI_TLS_KEY_FILE),minVersion:'TLSv1.2'},respond):createServer(respond)
   server.on('connection',socket=>socket.setTimeout(60000,()=>socket.destroy()))
   server.maxConnections=512
   server.requestTimeout=30000

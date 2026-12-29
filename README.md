@@ -152,10 +152,12 @@ For the first sign-in on Windows, open [Setup-Docker-Administrator.cmd](Setup-Do
 | `npm run docker:admin` | Open the private first-use window for the local WSL Docker pilot. |
 | `npm run docker:setup` | Issue the first administrator code in a private terminal. Running it again before activation replaces the previous code. |
 | `npm run docker:backup` | Verify a new encrypted snapshot outside the container volume on the same host. |
-| `npm run test:docker` | Run an isolated nine-role test, document screening, restart and restore on a disposable volume. |
+| `npm run docker:autorenew` | Enable automatic localhost certificate renewal on a running pilot. This takes a backup and restarts the register once. |
+| `npm run docker:tls` | Check the timer, certificate dates, live HTTPS identity and app readiness. |
+| `npm run test:docker` | Run an isolated nine-role test, document screening, live TLS renewal, restart and restore on a disposable volume. |
 | `npm run docker:stop` | Stop the local rehearsal and retain its database. |
 
-The rehearsal uses a self-signed certificate for `https://localhost:8443`. [Trust-Docker-Localhost.cmd](Trust-Docker-Localhost.cmd) verifies its identity and asks before changing the current Windows user's trust store. Review the fingerprint and approve only on your own pilot PC. Keep certificate checks enabled. The [certificate instructions](docs/CONTAINER.md#local-docker-administrator-and-windows-trust) cover removal and renewal.
+**For automatic HTTPS renewal**, run `npm run docker:autorenew` once on a healthy pilot. Follow the [Windows trust instructions](docs/CONTAINER.md#automatic-https-renewal-for-the-local-pilot) and open [Trust-Docker-Localhost.cmd](Trust-Docker-Localhost.cmd) to approve the verified private root on your own pilot PC. Ubuntu checks at startup and daily. With 30 days left on the 90-day certificate it replaces the certificate and server key while the register stays online. The account, authenticator, database and encryption key stay in place. Without this setup, the original 30-day self-signed certificate requires manual replacement.
 
 For a pilot on Linux AMD64, use the [reviewed Docker package](output/BhumiSetu-Docker-linux-amd64-f4ff0f33c4c8.zip) and its [installation guide](output/release/f4ff0f33c4c8/CONTAINER.md). This package includes public HTTPS checks and the [production evidence checklist](docs/PRODUCTION-ACCEPTANCE.md). Use the source checkout for Windows-only setup and local scanning. Older packages remain for reference only. Before extracting the ZIP, verify its checksum with `sha256sum` on Linux or `Get-FileHash` on Windows.
 

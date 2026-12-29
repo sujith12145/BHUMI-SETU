@@ -2,3 +2,6 @@
 output/release/** -text
 output/*.zip binary
 scripts/*.sh text eol=lf
+scripts/*.service text eol=lf
+scripts/*.timer text eol=lf
+scripts/*.py text eol=lf

@@ -1,0 +1,11 @@
+[Unit]
+Description=Check BhumiSetu HTTPS at Ubuntu startup and every day
+
+[Timer]
+OnBootSec=10s
+OnCalendar=*-*-* 03:00:00
+AccuracySec=10s
+Persistent=true
+
+[Install]
+WantedBy=timers.target

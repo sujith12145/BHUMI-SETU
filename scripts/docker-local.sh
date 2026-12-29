@@ -5,13 +5,14 @@ set -euo pipefail
 umask 077
 cd "$(dirname "$0")/.."
 mode=${1:-status}
-case "$mode" in test|up|screen|status|stop|setup|verify|wait) ;; *) echo 'Use test, up, screen, status, verify, setup, wait or stop.' >&2; exit 2;; esac
+case "$mode" in test|up|screen|status|stop|setup|verify|wait|autorenew|tls) ;; *) echo 'Use test, up, screen, status, verify, setup, wait, autorenew, tls or stop.' >&2; exit 2;; esac
 if [[ $(uname -s) != Linux || $EUID -ne 0 ]]; then
   echo 'Run in a local Linux Docker host as root for private secret file ownership.' >&2
   exit 1
 fi
 export DOCKER_HOST=unix:///var/run/docker.sock
-unset DOCKER_CONTEXT COMPOSE_FILE COMPOSE_PROJECT_NAME BHUMI_NODE_IMAGE
+unset DOCKER_CONTEXT COMPOSE_FILE COMPOSE_PROJECT_NAME BHUMI_NODE_IMAGE BHUMI_PILOT_LIVE
+ulimit -c 0
 for i in {1..12}; do docker info >/dev/null 2>&1 && break; sleep 1; done
 docker info >/dev/null
 docker compose version
@@ -41,11 +42,18 @@ cleanup_test(){
   for name in wrapping.key localhost.crt localhost.key; do
     if [[ -f "$dir/$name" ]]; then unlink "$dir/$name"; fi
   done
+  if [[ -d "$dir/tls" && ! -L "$dir/tls" ]]; then
+    python3 -I -c 'import shutil,sys; shutil.rmtree(sys.argv[1])' "$dir/tls"
+  fi
   rmdir "$dir"
 }
 if [[ "$mode" == test ]]; then trap cleanup_test EXIT; fi
 if [[ "$mode" == up || "$mode" == screen || "$mode" == test ]]; then
   if [[ ! -d "$dir" || "$mode" == test ]]; then
+    if [[ "$mode" != test && -e /etc/systemd/system/bhumisetu-pilot-tls.timer ]]; then
+      echo 'Missing pilot secrets. Recover the original private directory.' >&2
+      exit 1
+    fi
     if docker volume inspect "${project}_register_data" >/dev/null 2>&1; then
       echo 'A data volume already exists. Recover its original private key before continuing.' >&2
       exit 1
@@ -61,14 +69,68 @@ if [[ "$mode" == up || "$mode" == screen || "$mode" == test ]]; then
   fi
 fi
 [[ ! -L "$dir" && $(stat -c '%u:%a' "$dir") == 0:700 ]] || { echo 'Missing or unsafe rehearsal directory.' >&2; exit 1; }
-for item in "$BHUMI_KEY_FILE" "$BHUMI_CERT_FILE" "$BHUMI_TLS_KEY_FILE"; do
-  [[ -f "$item" && ! -L "$item" && $(stat -c '%u:%a' "$item") == 1000:400 ]] || { echo 'Missing or unsafe rehearsal secret.' >&2; exit 1; }
-done
+private_file(){
+  [[ -f "$1" && ! -L "$1" && $(stat -c '%u:%g:%a:%h' "$1") == 1000:1000:400:1 ]] || { echo 'Missing or unsafe rehearsal secret.' >&2; exit 1; }
+}
+private_file "$BHUMI_KEY_FILE"
+unit=bhumisetu-pilot-tls
+runner=/usr/local/lib/bhumisetu-pilot/pilot-tls.py
+trust="$BHUMI_CERT_FILE"
+leaf="$BHUMI_CERT_FILE"
+managed=false
+if [[ "$mode" == autorenew || "$mode" == test || -e "$dir/tls/enabled" ]]; then
+  managed=true
+  files+=(-f compose.pilot-tls.yaml)
+  export BHUMI_PILOT_LIVE="$dir/tls/live"
+  trust="$BHUMI_PILOT_LIVE/root.crt"
+  leaf="$BHUMI_PILOT_LIVE/current/localhost.crt"
+  if [[ "$mode" != test ]]; then
+    # Never let Compose allocate an empty database during migration or recovery.
+    volume=$(docker volume inspect -f '{{.Mountpoint}}' "${project}_register_data")
+    [[ -n "$volume" && -s "$volume/staff.sqlite" && ! -L "$volume/staff.sqlite" ]] || {
+      echo 'Restore the pilot database and original key first.' >&2; exit 1
+    }
+  fi
+  case "$mode" in
+    test)
+      python3 -I scripts/pilot-tls.py prepare --test-dir "$dir"
+      install -m 0400 /dev/null "$dir/tls/enabled";;
+    autorenew)
+      [[ -d /run/systemd/system ]] || { echo 'Enable systemd in Ubuntu first.' >&2; exit 1; }
+      if [[ -e "/etc/systemd/system/$unit.timer" && ! -f "$dir/tls/enabled" ]]; then
+        echo 'Automatic TLS state is missing. Recover the original TLS directory.' >&2; exit 1
+      fi
+      if [[ ! -e "$dir/tls/enabled" ]]; then
+        private_file "$BHUMI_CERT_FILE"
+        private_file "$BHUMI_TLS_KEY_FILE"
+        previous_image=$(docker inspect -f '{{.Image}}' "$project-register-1")
+        previous_db=$(stat -c '%d:%i' "$volume/staff.sqlite")
+        previous_key=$(sha256sum "$BHUMI_KEY_FILE")
+        bash scripts/backup-pilot.sh
+      fi
+      python3 -I scripts/pilot-tls.py prepare;;
+    up|screen) python3 -I "$runner" check;;
+    tls|verify)
+      python3 -I "$runner" status
+      systemctl is-enabled "$unit.timer"
+      systemctl is-active "$unit.timer"
+      systemctl list-timers "$unit.timer" --no-pager
+      if systemctl is-failed --quiet "$unit.service"; then
+        echo 'Last automatic renewal check failed. Inspect the Ubuntu journal.' >&2; exit 1
+      fi;;
+  esac
+else
+  if [[ "$mode" == tls || -e "/etc/systemd/system/$unit.timer" ]]; then
+    echo 'Automatic TLS unavailable. Check the pilot state and docker:autorenew instructions.' >&2; exit 1
+  fi
+  private_file "$BHUMI_CERT_FILE"
+  private_file "$BHUMI_TLS_KEY_FILE"
+fi
 screened=false
 if [[ "$mode" != test && ("$mode" == screen || -e "$dir/screening.enabled") ]]; then
   files+=(-f compose.rehearsal-screened.yaml)
   screened=true
-  if [[ "$mode" == screen || "$mode" == up ]]; then
+  if [[ "$mode" == screen || "$mode" == up || "$mode" == autorenew ]]; then
     bash scripts/local-screening.sh up
     if [[ "$mode" == screen ]]; then
       # The private marker persists across updates. If a later scanner start
@@ -79,8 +141,21 @@ if [[ "$mode" != test && ("$mode" == screen || -e "$dir/screening.enabled") ]]; 
   fi
 fi
 compose config --quiet
+verify_peer(){
+  local expected actual
+  expected=$(openssl x509 -in "$leaf" -noout -fingerprint -sha256)
+  for retry in {1..12}; do
+    actual=$(timeout 5 openssl s_client -connect "127.0.0.1:$BHUMI_HOST_PORT" -servername localhost \
+      -verify_hostname localhost -verify_return_error -CAfile "$trust" </dev/null 2>/dev/null |
+      openssl x509 -noout -fingerprint -sha256 2>/dev/null) && [[ "$actual" == "$expected" ]] && return 0
+    sleep 1
+  done
+  echo 'The running server did not load the expected certificate.' >&2
+  return 1
+}
 probe(){
-  curl --silent --show-error --fail --max-time 10 --noproxy '*' --cacert "$BHUMI_CERT_FILE" \
+  if [[ "$managed" == true ]]; then verify_peer; fi
+  curl --silent --show-error --fail --max-time 10 --noproxy '*' --cacert "$trust" \
     --connect-to "localhost:8443:127.0.0.1:$BHUMI_HOST_PORT" "$BHUMI_ORIGIN/readyz" | grep -qx ready
   echo 'PASS verified HTTPS readiness through published loopback port'
   compose exec -T register node scripts/check-deployment.mjs --rehearsal
@@ -101,9 +176,9 @@ case "$mode" in
   status) compose ps; exit;;
   wait) docker wait "$(compose ps -q register)"; exit;;
   setup) compose exec register node backend/server.mjs --bootstrap; exit;;
-  verify) probe; exit;;
+  verify|tls) probe; exit;;
 esac
-openssl x509 -in "$BHUMI_CERT_FILE" -noout -checkend 3600
+openssl x509 -in "$leaf" -noout -checkend 3600
 # Stage only the explicitly allowed source files. This avoids walking the
 # Windows dependency tree or any database directory through a WSL mount.
 inputs=(Dockerfile .dockerignore package.json package-lock.json vite.config.ts tsconfig*.json
@@ -117,6 +192,17 @@ for source in backend/register/*.mjs; do
   inputs+=("$source")
 done
 tar -cf - -- "${inputs[@]}" | docker build --progress=plain -t "$BHUMI_REHEARSAL_IMAGE" -
+if [[ "$mode" == autorenew && -n "${previous_image:-}" ]]; then
+  rollback_migration(){
+    # Restore the previously running image and mounts if initial HTTPS checks fail.
+    echo 'Initial migration failed. Restoring the previous service configuration.' >&2
+    files=(-f compose.yaml -f compose.rehearsal.yaml)
+    if [[ "$screened" == true ]]; then files+=(-f compose.rehearsal-screened.yaml); fi
+    docker image tag "$previous_image" "$BHUMI_REHEARSAL_IMAGE"
+    compose up -d --no-build --wait --wait-timeout 90 register
+  }
+  trap rollback_migration EXIT
+fi
 if ! compose up -d --no-build --wait --wait-timeout 90 register; then
   if [[ "$mode" == test ]]; then compose logs --tail 20 screening-fixture; fi
   exit 1
@@ -125,11 +211,40 @@ compose ps
 probe
 if [[ "$mode" == test ]]; then
   compose exec -T register node test-container.mjs exercise
+  original=$(compose ps -q register)
+  previous=$(readlink "$BHUMI_PILOT_LIVE/current")
+  stable=$(sha256sum "$trust" "$BHUMI_KEY_FILE")
+  python3 -I scripts/pilot-tls.py rotate --test-dir "$dir"
+  current=$(readlink "$BHUMI_PILOT_LIVE/current")
+  [[ "$previous" != "$current" ]]
+  probe
+  python3 -I scripts/pilot-tls.py check --test-dir "$dir"
+  [[ "$current" == "$(readlink "$BHUMI_PILOT_LIVE/current")" && "$original" == "$(compose ps -q register)" ]]
+  [[ "$stable" == "$(sha256sum "$trust" "$BHUMI_KEY_FILE")" ]]
+  echo 'PASS live TLS replacement without restart or change to the trust anchor or database key'
   compose restart register
   compose up -d --no-build --wait --wait-timeout 90 register
   probe
   compose exec -T register node test-container.mjs recover
   echo 'PASS production-mode Docker rehearsal with nine roles'
+elif [[ "$mode" == autorenew ]]; then
+  if [[ -n "${previous_image:-}" ]]; then
+    [[ "$previous_db" == "$(stat -c '%d:%i' "$volume/staff.sqlite")" ]]
+    [[ "$previous_key" == "$(sha256sum "$BHUMI_KEY_FILE")" ]]
+    echo 'PASS original register database and wrapping key preserved'
+  fi
+  install -d -m 0755 -o root -g root /usr/local/lib/bhumisetu-pilot
+  install -m 0644 -o root -g root scripts/pilot-tls.py "$runner"
+  for suffix in service timer; do
+    install -m 0644 -o root -g root "scripts/$unit.$suffix" "/etc/systemd/system/$unit.$suffix"
+  done
+  if [[ ! -e "$dir/tls/enabled" ]]; then install -m 0400 /dev/null "$dir/tls/enabled"; fi
+  trap - EXIT
+  systemctl daemon-reload
+  systemctl enable --now "$unit.timer"
+  systemctl start "$unit.service"
+  systemctl is-active "$unit.timer"
+  echo 'PASS automatic renewal enabled. Verify and trust the pilot root once on Windows.'
 else
   echo 'Private rehearsal running on https://localhost:8443 with a local certificate. No browser trust settings were changed.'
 fi

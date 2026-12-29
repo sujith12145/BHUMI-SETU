@@ -2,7 +2,6 @@
 // has no endpoint for issuing an administrator invitation. Only an operator
 // with control of this Docker host can invoke the normal first-use bootstrap.
 import {execFileSync} from 'node:child_process'
-import {X509Certificate} from 'node:crypto'
 import {request} from 'node:https'
 import {checkServerIdentity} from 'node:tls'
 import {join,resolve} from 'node:path'
@@ -10,6 +9,7 @@ import {fileURLToPath} from 'node:url'
 import QRCode from 'qrcode'
 import {generateURI} from 'otplib'
 import {showPrivateWindow} from './rotate-local.mjs'
+import {pilotCertificates} from './register/pilot-tls.mjs'
 
 const origin='https://localhost:8443'
 const email='admin@bhumi.local'
@@ -41,15 +41,19 @@ function issueInvitation(){
   return code
 }
 
-export function localClient(pem){
-  const cert=new X509Certificate(pem)
-  if(cert.ca||cert.subject!=='CN=localhost'||cert.issuer!==cert.subject||!cert.verify(cert.publicKey)||
-     cert.subjectAltName!=='DNS:localhost, IP Address:127.0.0.1'||!cert.checkHost('localhost')||
-     Date.parse(cert.validTo)<Date.now()+3600000||Date.parse(cert.validFrom)>Date.now())throw Error('Invalid local certificate')
+export function readPilotCertificates(){
+  const dir='/var/lib/bhumisetu-rehearsal'
+  const enabled=wsl(['find',dir,'-maxdepth','2','-path',dir+'/tls/enabled','-print'])
+  if(!enabled)return {pem:wsl(['cat',dir+'/localhost.crt']),rootPem:undefined}
+  return {pem:wsl(['cat',dir+'/tls/live/current/localhost.crt']),rootPem:wsl(['cat',dir+'/tls/live/root.crt'])}
+}
+
+export function localClient(pem,rootPem){
+  const {cert,root}=pilotCertificates(pem,rootPem)
   return (route,body,session)=>new Promise((resolve,reject)=>{
     const headers={Host:'localhost:8443',Origin:origin,'Content-Type':'application/json'}
     if(session){headers.Cookie=session.cookie;headers['x-csrf-token']=session.csrf}
-    const req=request({host:'127.0.0.1',port:8443,servername:'localhost',agent:false,ca:cert.toString(),
+    const req=request({host:'127.0.0.1',port:8443,servername:'localhost',agent:false,ca:root.toString(),
       rejectUnauthorized:true,minVersion:'TLSv1.2',
       checkServerIdentity:(_,peer)=>checkServerIdentity('localhost',peer)||
         (cert.raw.equals(peer.raw)?undefined:Error('Local certificate changed')),
@@ -130,8 +134,8 @@ async function run(){
     process.env.NODE_TLS_REJECT_UNAUTHORIZED==='0'||process.execArgv.some(s=>s.startsWith('--inspect')))throw Error()
   let protocol
   try{
-    const pem=wsl(['cat','/var/lib/bhumisetu-rehearsal/localhost.crt'])
-    protocol=await dockerProtocol(localClient(pem),issueInvitation)
+    const {pem,rootPem}=readPilotCertificates()
+    protocol=await dockerProtocol(localClient(pem,rootPem),issueInvitation)
   }catch{protocol={hello:blocked(unavailable)}}
   await showPrivateWindow(protocol,protocol.cancel)
 }

@@ -1,0 +1,18 @@
+# Private WSL pilot only. The app can read server identities and the public
+# trust anchor. No issuer key, Docker socket, or host certificate store.
+services:
+  register:
+    secrets: !override
+      - wrapping_key
+    environment:
+      BHUMI_PILOT_TLS: "1"
+      BHUMI_CERT_FILE: /run/pilot-tls/current/localhost.crt
+      BHUMI_TLS_KEY_FILE: /run/pilot-tls/current/localhost.key
+      NODE_EXTRA_CA_CERTS: /run/pilot-tls/root.crt
+    volumes:
+      - type: bind
+        source: "${BHUMI_PILOT_LIVE:?Use the private pilot launcher}"
+        target: /run/pilot-tls
+        read_only: true
+        bind:
+          create_host_path: false

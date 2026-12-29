@@ -23,6 +23,8 @@
     "docker:screen": "node scripts/docker-command.mjs screen",
     "docker:admin": "node --no-warnings backend/setup-docker.mjs",
     "docker:backup": "node scripts/docker-command.mjs backup",
+    "docker:autorenew": "node scripts/docker-command.mjs autorenew",
+    "docker:tls": "node scripts/docker-command.mjs tls",
     "docker:verify": "node scripts/docker-command.mjs verify",
     "docker:stop": "node scripts/docker-command.mjs stop",
     "docker:status": "node scripts/docker-command.mjs status",

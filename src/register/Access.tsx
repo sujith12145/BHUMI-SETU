@@ -308,7 +308,7 @@ function BrowserPairing({pair,onEnrol,cancel}:{pair:Pairing;onEnrol:(e:Enrolment
       <small>Expires in {Math.floor(left/60)}:{String(left%60).padStart(2,'0')}</small>
     </div>
     <ol>
-      <li>Open <b>Setup-Administrator.cmd</b> from your BhumiSetu folder on this PC.</li>
+      <li>In the BhumiSetu folder, open <b>scripts → windows → Setup-Administrator.cmd</b>.</li>
       <li>Enter these eight characters in the terminal. Keep this tab open.</li>
       <li>This page will show the authenticator QR code after you approve.</li>
     </ol>
@@ -407,7 +407,7 @@ function SignIn({session, onSession}: Pick<Props,'session'|'onSession'>) {
           <button className="ba-btn ba-primary" type="button" disabled={pending} onClick={startPairing}>
             <ShieldCheck size={18}/>Pair this browser<ArrowRight size={18}/>
           </button>
-          <span>Use <strong>Setup-Administrator.cmd</strong> on this PC. No staff invitation needed.</span>
+          <span>Open <strong>Setup-Administrator.cmd</strong> in the scripts/windows folder on this PC. No staff invitation needed.</span>
           <div className="ba-or">or use a setup code</div>
         </section>}
         <form onSubmit={submit} onInput={()=>{if(error)setError('')}} key={title} aria-busy={pending}>

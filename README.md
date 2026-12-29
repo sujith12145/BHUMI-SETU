@@ -57,6 +57,8 @@ See the [role and document access rules](docs/STAFF-REGISTER.md#access-and-routi
 
 ## Quick start
 
+**Presenting the configured Docker pilot on Windows?** Double-click [Start-BhumiSetu-Docker.cmd](Start-BhumiSetu-Docker.cmd) in the project folder. It checks the existing containers and opens [BhumiSetu](https://localhost:8443/) automatically. Keep the launcher open or minimized and sign in with your Docker account password and a fresh **BhumiSetu Docker** authenticator code. No commands are needed.
+
 **Already invited?** Open the address your administrator provided and select **Activate account**. Returning users choose **Sign in**. You can skip installation.
 
 **Running your own copy?** Install Git and Node.js **22.16 or later** with npm. Have a browser and an authenticator app that generates six-digit codes. Run the following in a terminal.
@@ -72,12 +74,12 @@ For an automated walkthrough, run `npm run test:roles`. It exercises all nine ro
 
 ### Windows
 
-1. Double-click [Start-BhumiSetu.cmd](Start-BhumiSetu.cmd) in the project folder. Keep the terminal open and visit [127.0.0.1:5174](http://127.0.0.1:5174/).
-2. On a fresh register, choose **Pair this browser**. Enter the eight characters from **your own tab** in the terminal within five minutes. If the service is already running without a pairing prompt, open [Setup-Administrator.cmd](Setup-Administrator.cmd).
+1. Double-click [Start-BhumiSetu.cmd](scripts/windows/Start-BhumiSetu.cmd) in `scripts/windows` to open the separate Windows register. Keep the terminal open and visit [127.0.0.1:5174](http://127.0.0.1:5174/).
+2. On a fresh register, choose **Pair this browser**. Enter the eight characters from **your own tab** in the terminal within five minutes. If the service is already running without a pairing prompt, open [Setup-Administrator.cmd](scripts/windows/Setup-Administrator.cmd).
 3. Return to the same tab. Scan the new QR code with your authenticator, choose a unique password of 15–128 characters and enter the current six-digit code. Select **Activate and sign in**.
 4. The default first administrator email is `admin@bhumi.local`. You choose the password during activation. The empty register is expected. Continue to [your first project](#walk-through-a-project).
 
-**Changing the only Windows administrator's sign-in.** Open [Rotate-Administrator.cmd](Rotate-Administrator.cmd) under the Windows profile that created the register. Verify your current password and a fresh authenticator code. You have five minutes to scan a new QR code, enter a different password twice and confirm with the new code. All sessions end together. Sign in with the next code from the new entry before removing the old one. This tool requires both current factors. For other staff and hosted accounts, use [administrator-managed recovery](docs/STAFF-REGISTER.md#access-and-routing).
+**Changing the only Windows administrator's sign-in.** Open [Rotate-Administrator.cmd](scripts/windows/Rotate-Administrator.cmd) under the Windows profile that created the register. Verify your current password and a fresh authenticator code. You have five minutes to scan a new QR code, enter a different password twice and confirm with the new code. All sessions end together. Sign in with the next code from the new entry before removing the old one. This tool requires both current factors. For other staff and hosted accounts, use [administrator-managed recovery](docs/STAFF-REGISTER.md#access-and-routing).
 
 <details>
 <summary><strong>Linux or macOS without Docker</strong></summary>
@@ -135,14 +137,14 @@ The active register checks for updates every 15 seconds while the tab is visible
 
 The Docker installation runs a separate HTTPS register with its own accounts, encryption key and persistent volume. The Windows app on port `5174` and the Docker app on port `8443` do not share data.
 
-For a local Windows rehearsal, use Ubuntu on WSL 2 with Docker Engine, Compose v2, Buildx, Bash, OpenSSL and curl installed in Ubuntu. Run these commands from the project folder. The [Windows Docker launcher](Start-BhumiSetu-Docker.cmd) also keeps Ubuntu running.
+For first-time setup on Windows, use Ubuntu on WSL 2 with Docker Engine, Compose v2, Buildx, Bash, OpenSSL and curl installed in Ubuntu. Run these commands from the project folder. The setup and maintenance tools are in `scripts/windows`.
 
 ```sh
 npm run docker:screen
 npm run docker:verify
 ```
 
-For the first sign-in on Windows, open [Setup-Docker-Administrator.cmd](Setup-Docker-Administrator.cmd). Scan the **BhumiSetu Docker** entry, choose a unique password and enter its six-digit code privately. Keep the separate Windows entry. Once setup has finished, the launcher cannot reset the account. Use `admin@bhumi.local` and the next Docker code at [localhost](https://localhost:8443/) after [verifying browser trust](docs/CONTAINER.md#local-docker-administrator-and-windows-trust).
+To activate the first Docker administrator, open [Setup-Docker-Administrator.cmd](scripts/windows/Setup-Docker-Administrator.cmd). Scan the **BhumiSetu Docker** entry, choose a unique password and enter its six-digit code privately. Keep the separate Windows entry. The setup tool cannot reset an active account. Use `admin@bhumi.local` and the next Docker code at [localhost](https://localhost:8443/) after [verifying browser trust](docs/CONTAINER.md#local-docker-administrator-and-windows-trust).
 
 | Command | Purpose |
 | --- | --- |
@@ -157,7 +159,7 @@ For the first sign-in on Windows, open [Setup-Docker-Administrator.cmd](Setup-Do
 | `npm run test:docker` | Run an isolated nine-role test, document screening, live TLS renewal, restart and restore on a disposable volume. |
 | `npm run docker:stop` | Stop the local rehearsal and retain its database. |
 
-**For automatic HTTPS renewal**, run `npm run docker:autorenew` once on a healthy pilot. Follow the [Windows trust instructions](docs/CONTAINER.md#automatic-https-renewal-for-the-local-pilot) and open [Trust-Docker-Localhost.cmd](Trust-Docker-Localhost.cmd) to approve the verified private root on your own pilot PC. Ubuntu checks at startup and daily. With 30 days left on the 90-day certificate it replaces the certificate and server key while the register stays online. The account, authenticator, database and encryption key stay in place. Without this setup, the original 30-day self-signed certificate requires manual replacement.
+**For automatic HTTPS renewal**, run `npm run docker:autorenew` once on a healthy pilot. Follow the [Windows trust instructions](docs/CONTAINER.md#automatic-https-renewal-for-the-local-pilot) and open [Trust-Docker-Localhost.cmd](scripts/windows/Trust-Docker-Localhost.cmd) to approve the verified private root on your own pilot PC. Ubuntu checks at startup and daily. With 30 days left on the 90-day certificate it replaces the certificate and server key while the register stays online. The account, authenticator, database and encryption key stay in place. Without this setup, the original 30-day self-signed certificate requires manual replacement.
 
 For a pilot on Linux AMD64, use the [reviewed Docker package](output/BhumiSetu-Docker-linux-amd64-f4ff0f33c4c8.zip) and its [installation guide](output/release/f4ff0f33c4c8/CONTAINER.md). This package includes public HTTPS checks and the [production evidence checklist](docs/PRODUCTION-ACCEPTANCE.md). Use the source checkout for Windows-only setup and local scanning. Older packages remain for reference only. Before extracting the ZIP, verify its checksum with `sha256sum` on Linux or `Get-FileHash` on Windows.
 
@@ -219,7 +221,7 @@ For a change, start from a branch, use fictional records and include a test for 
 | --- | --- |
 | I signed in but cannot add a project | Only a **Project agency** account has **New proposal**. An administrator must invite a separate agency account. |
 | My invitation expired | Ask the administrator to choose **Manage → Reset access** for your account. Use the newest invitation within 24 hours. |
-| I cannot find a setup code on Windows | On a fresh register choose **Pair this browser** and use the launcher terminal. Once setup is complete, use **Sign in**. |
+| I cannot find a setup code on Windows | For the [Windows register](#windows) choose **Pair this browser** during first use. For [Docker setup](#docker) open the private Docker administrator tool. Returning staff choose **Sign in**. |
 | My authenticator code fails | Use the entry for the most recent QR code. Enable automatic time on your phone and computer, select **Recheck** and wait for the next six digits. |
 | My survey is missing | Check the account’s state and district, proposal approval, assignment, active stays and queue filters. A disabled surveyor’s parcels need [reassignment](docs/STAFF-REGISTER.md#reassign-an-open-survey). |
 | My projects disappeared after switching to Docker | Return to the installation where you created them. Windows and Docker have independent databases. |

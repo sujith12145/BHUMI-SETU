@@ -4,9 +4,11 @@ BhumiSetu records proposals, evidence and district decisions from submission to 
 
 ## First use on this Windows machine
 
+For the Docker pilot, use the [Docker launcher](../Start-BhumiSetu-Docker.cmd) and follow the [Docker administrator guide](CONTAINER.md#local-docker-administrator-and-windows-trust) for initial setup. The instructions below apply to the separate Windows register. Its tools are in `scripts/windows`.
+
 If setup is complete, sign in with your existing staff account. Follow the pairing steps only on a fresh Windows register. For a disclosed password or authenticator secret, have another verified administrator use **Reset access** and enrol with a new password and a fresh QR code.
 
-1. If the server is running, go to [BhumiSetu](http://127.0.0.1:5174/) and choose **Pair this browser**. Open [Setup-Administrator.cmd](../Setup-Administrator.cmd) on the same PC under the Windows account that started the server. If the server is stopped, [Start-BhumiSetu.cmd](../Start-BhumiSetu.cmd) starts it and displays the same terminal prompt.
+1. If the server is running, go to [BhumiSetu](http://127.0.0.1:5174/) and choose **Pair this browser**. Open [Setup-Administrator.cmd](../scripts/windows/Setup-Administrator.cmd) on the same PC under the Windows account that started the server. If the server is stopped, [Start-BhumiSetu.cmd](../scripts/windows/Start-BhumiSetu.cmd) starts it and displays the same terminal prompt.
 2. Type the eight characters from your own browser into the terminal within five minutes. Never approve a code sent by another person. Approval authorises only that browser to begin activation and replaces earlier setup codes. Finish in the same tab within 15 minutes. Scan the QR image with a time-based authenticator, set a unique 15-128 character password, and enter the six-digit authenticator code. Keep the server window open.
 3. The default first account is **admin@bhumi.local**. Set BHUMI_ADMIN_EMAIL and BHUMI_ADMIN_NAME before first issuance to change it. Local restarts leave a pending invitation alone. As a fallback, run **npm run setup:admin** in a private terminal and paste only the latest 43-character code into the web form, with hyphens and underscores intact. This explicitly cancels older codes. Production supports only the long-code route. Once an administrator has activated, neither route can grant another administrator access. Never send a QR image or code over chat.
 4. Use **Invite staff** to assign each verified staff member a role and jurisdiction. Pass the 24-hour code through an approved private channel. Each person selects **Activate account** to pair their own authenticator. Verify the recipient independently. Account email is an identifier. The application does not verify ownership of the email address. Provision a second administrator for recovery.
@@ -16,7 +18,7 @@ For a new checkout use Node 22.16+ with built-in SQLite, `npm ci`, then `npm run
 
 ### Change both factors for a sole Windows administrator
 
-Use [Rotate-Administrator.cmd](../Rotate-Administrator.cmd) or `npm run rotate:admin` from the Windows profile that created the default local register. Check the email shown in the private window. Verify the existing password and an unused code from the current authenticator. A successful check consumes the code. Keep all other tabs signed out while you change credentials.
+Use [Rotate-Administrator.cmd](../scripts/windows/Rotate-Administrator.cmd) or `npm run rotate:admin` from the Windows profile that created the default local register. Check the email shown in the private window. Verify the existing password and an unused code from the current authenticator. A successful check consumes the code. Keep all other tabs signed out while you change credentials.
 
 Within five minutes, scan the new QR as a separate entry, choose a different password of 15–128 characters and enter a code from the new entry. Closing before confirmation, an expired request or five incorrect replacement codes discards the pending change. A concurrent sign-in or revocation invalidates the request. The new credentials take effect together and end every session. Wait for the next code and test the new sign-in before deleting the previous authenticator entry.
 

@@ -4,7 +4,9 @@ The default workspace implements a local demonstration of [problem statement 260
 
 ## Start the pilot
 
-Use Node 22.13 or newer with built-in SQLite. Run `npm ci` on a fresh checkout. On Windows double-click **Start-BhumiSetu.cmd** or run `npm run dev -- --host 127.0.0.1 --port 5174`. Open the URL shown by Vite. The API runs alongside the UI. Static hosting of the dist folder alone does not include the API. To exercise the production service worker locally, run `npm run build` followed by `npm run preview`.
+For the current Docker pilot, use the [quick start](../README.md#quick-start). The example below describes the archived demo.
+
+Use Node 22.13 or newer with built-in SQLite. Run `npm ci` on a fresh checkout. On Windows double-click [Start-BhumiSetu.cmd](../scripts/windows/Start-BhumiSetu.cmd) in `scripts/windows` or run `npm run dev -- --host 127.0.0.1 --port 5174`. Open the URL shown by Vite. The API runs alongside the UI. Static hosting of the dist folder alone does not include the API. To exercise the production service worker locally, run `npm run build` followed by `npm run preview`.
 
 ## Try a case
 

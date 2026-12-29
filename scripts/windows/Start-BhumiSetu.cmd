@@ -1,6 +1,6 @@
 @echo off
 setlocal
-cd /d "%~dp0"
+cd /d "%~dp0..\.." || exit /b 1
 if not exist "node_modules\.bin\vite.cmd" (
   echo Install dependencies with npm ci from the project folder first.
   pause

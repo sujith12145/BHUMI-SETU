@@ -5,7 +5,7 @@ set -euo pipefail
 umask 077
 cd "$(dirname "$0")/.."
 mode=${1:-status}
-case "$mode" in test|up|screen|status|stop|setup|verify|wait|autorenew|tls) ;; *) echo 'Use test, up, screen, status, verify, setup, wait, autorenew, tls or stop.' >&2; exit 2;; esac
+case "$mode" in test|up|screen|demo|status|stop|setup|verify|wait|autorenew|tls) ;; *) echo 'Use test, up, screen, demo, status, verify, setup, wait, autorenew, tls or stop.' >&2; exit 2;; esac
 if [[ $(uname -s) != Linux || $EUID -ne 0 ]]; then
   echo 'Run in a local Linux Docker host as root for private secret file ownership.' >&2
   exit 1
@@ -13,7 +13,7 @@ fi
 export DOCKER_HOST=unix:///var/run/docker.sock
 unset DOCKER_CONTEXT COMPOSE_FILE COMPOSE_PROJECT_NAME BHUMI_NODE_IMAGE BHUMI_PILOT_LIVE
 ulimit -c 0
-for i in {1..12}; do docker info >/dev/null 2>&1 && break; sleep 1; done
+for i in {1..30}; do docker info >/dev/null 2>&1 && break; sleep 1; done
 docker info >/dev/null
 docker compose version
 export BHUMI_ORIGIN=https://localhost:8443 BHUMI_HOST_PORT=8443
@@ -78,19 +78,19 @@ runner=/usr/local/lib/bhumisetu-pilot/pilot-tls.py
 trust="$BHUMI_CERT_FILE"
 leaf="$BHUMI_CERT_FILE"
 managed=false
+if [[ "$mode" == demo || "$mode" == autorenew || -e "$dir/tls/enabled" ]]; then
+  # Never let a demo or migration open an empty replacement database.
+  volume=$(docker volume inspect -f '{{.Mountpoint}}' "${project}_register_data")
+  [[ -n "$volume" && -s "$volume/staff.sqlite" && ! -L "$volume/staff.sqlite" ]] || {
+    echo 'Restore the pilot database and original key first.' >&2; exit 1
+  }
+fi
 if [[ "$mode" == autorenew || "$mode" == test || -e "$dir/tls/enabled" ]]; then
   managed=true
   files+=(-f compose.pilot-tls.yaml)
   export BHUMI_PILOT_LIVE="$dir/tls/live"
   trust="$BHUMI_PILOT_LIVE/root.crt"
   leaf="$BHUMI_PILOT_LIVE/current/localhost.crt"
-  if [[ "$mode" != test ]]; then
-    # Never let Compose allocate an empty database during migration or recovery.
-    volume=$(docker volume inspect -f '{{.Mountpoint}}' "${project}_register_data")
-    [[ -n "$volume" && -s "$volume/staff.sqlite" && ! -L "$volume/staff.sqlite" ]] || {
-      echo 'Restore the pilot database and original key first.' >&2; exit 1
-    }
-  fi
   case "$mode" in
     test)
       python3 -I scripts/pilot-tls.py prepare --test-dir "$dir"
@@ -109,7 +109,7 @@ if [[ "$mode" == autorenew || "$mode" == test || -e "$dir/tls/enabled" ]]; then
         bash scripts/backup-pilot.sh
       fi
       python3 -I scripts/pilot-tls.py prepare;;
-    up|screen) python3 -I "$runner" check;;
+    up|screen|demo) python3 -I "$runner" check;;
     tls|verify)
       python3 -I "$runner" status
       systemctl is-enabled "$unit.timer"
@@ -153,10 +153,13 @@ verify_peer(){
   echo 'The running server did not load the expected certificate.' >&2
   return 1
 }
-probe(){
-  if [[ "$managed" == true ]]; then verify_peer; fi
+ready(){
   curl --silent --show-error --fail --max-time 10 --noproxy '*' --cacert "$trust" \
     --connect-to "localhost:8443:127.0.0.1:$BHUMI_HOST_PORT" "$BHUMI_ORIGIN/readyz" | grep -qx ready
+}
+probe(){
+  if [[ "$managed" == true ]]; then verify_peer; fi
+  ready
   echo 'PASS verified HTTPS readiness through published loopback port'
   compose exec -T register node scripts/check-deployment.mjs --rehearsal
   if [[ "$screened" == true ]]; then
@@ -172,6 +175,27 @@ JS
   fi
 }
 case "$mode" in
+  demo)
+    # Resume existing containers only. No builds, downloads or new register.
+    id=$(compose ps --all --quiet register)
+    [[ -n "$id" ]] || { echo 'The Docker pilot needs its initial setup. See docs/CONTAINER.md.' >&2; exit 1; }
+    if [[ "$screened" == true ]]; then
+      docker compose --progress quiet --env-file /dev/null -p bhumisetu-screening -f compose.screening.yaml start
+    fi
+    if [[ $(docker inspect -f '{{.State.Running}}' "$id") != true ]]; then
+      docker start "$id"
+    fi
+    # A cold WSL start can take a while to load the local ClamAV signatures.
+    deadline=$((SECONDS+180))
+    until ready 2>/dev/null; do
+      if (( SECONDS >= deadline )); then
+        echo 'The pilot is still unavailable. Check Docker and the document scanner before retrying.' >&2
+        exit 1
+      fi
+      sleep 2
+    done
+    probe
+    exit;;
   stop) compose stop; exit;;
   status) compose ps; exit;;
   wait) docker wait "$(compose ps -q register)"; exit;;
